@@ -56,11 +56,11 @@ msgstr "电脑"
 msgid "Aucun deuxième écran branché."
 msgstr "未连接第二块屏幕。"
 
-msgid "Imprimantes et scanner"
-msgstr "打印机和扫描仪"
+msgid "Rechercher les imprimantes à proximité"
+msgstr "搜索附近的打印机"
 
-msgid "↻ Rechercher"
-msgstr "↻ 搜索"
+msgid "Cherche les imprimantes branchées en USB ou sur le même réseau"
+msgstr "搜索通过 USB 连接或在同一网络中的打印机"
 
 msgid "Numériser un document"
 msgstr "扫描文档"
@@ -68,14 +68,11 @@ msgstr "扫描文档"
 msgid "Imprimantes"
 msgstr "打印机"
 
-msgid "Bluetooth"
-msgstr "蓝牙"
-
 msgid "↻ Rechercher des appareils"
 msgstr "↻ 搜索设备"
 
-msgid "Deuxième écran"
-msgstr "第二块屏幕"
+msgid "Bluetooth"
+msgstr "蓝牙"
 
 msgid "Écran"
 msgstr "屏幕"
@@ -89,8 +86,8 @@ msgstr "正在开启…"
 msgid "Désactivation…"
 msgstr "正在关闭…"
 
-msgid "Recherche d'autres imprimantes à proximité…"
-msgstr "正在搜索附近的其他打印机…"
+msgid "Recherche en cours (quelques secondes)…"
+msgstr "正在搜索（几秒钟）…"
 
 msgid "L'impression n'est pas installée sur ce système."
 msgstr "此系统未安装打印功能。"
@@ -98,8 +95,8 @@ msgstr "此系统未安装打印功能。"
 msgid "Le service d'impression ne répond pas."
 msgstr "打印服务没有响应。"
 
-msgid "Aucune imprimante trouvée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau, puis « Rechercher »."
-msgstr "未找到打印机。请打开打印机并连接（USB）或连接到同一网络，然后点击“搜索”。"
+msgid "Aucune imprimante ajoutée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau : elle apparaîtra ci-dessous."
+msgstr "尚未添加打印机。请打开打印机并通过 USB 连接或连接到同一网络：它会显示在下方。"
 
 msgid "Mes imprimantes"
 msgstr "我的打印机"
@@ -116,17 +113,35 @@ msgstr "打印测试页"
 msgid "Par défaut"
 msgstr "设为默认"
 
+msgid "Propriétés"
+msgstr "属性"
+
 msgid "✕"
 msgstr "✕"
 
 msgid "Retirer cette imprimante"
 msgstr "移除此打印机"
 
-msgid "Page de test envoyée."
-msgstr "测试页已发送。"
+msgid "Page de test déjà envoyée : regardez l'imprimante (elle peut mettre un moment)."
+msgstr "测试页已发送：请查看打印机（可能需要一点时间）。"
 
-msgid "Trouvées à proximité"
-msgstr "在附近找到"
+msgid "Envoi…"
+msgstr "正在发送…"
+
+msgid "✓ Envoyée"
+msgstr "✓ 已发送"
+
+msgid "Page de test envoyée à l'imprimante."
+msgstr "测试页已发送到打印机。"
+
+msgid "Échec : {e}"
+msgstr "失败：{e}"
+
+msgid "erreur inconnue"
+msgstr "未知错误"
+
+msgid "Aucune autre imprimante à proximité."
+msgstr "附近没有其他打印机。"
 
 msgid "Ajouter"
 msgstr "添加"
@@ -142,12 +157,6 @@ msgstr "…"
 
 msgid "Ajout de « {nom} »…"
 msgstr "正在添加“{nom}”…"
-
-msgid "Échec : {e}"
-msgstr "失败：{e}"
-
-msgid "erreur inconnue"
-msgstr "未知错误"
 
 msgid "Lecture…"
 msgstr "正在读取…"
@@ -455,6 +464,12 @@ msgstr "无法创建 Debian 空间。详情：{detail}"
 msgid "Démarrage de l'espace Debian impossible. Détail : {detail}"
 msgstr "无法启动 Debian 空间。详情：{detail}"
 
+msgid "Pas de connexion à Internet : réessayez plus tard."
+msgstr "没有网络连接：请稍后再试。"
+
+msgid "L'installation de {nom} a échoué. Détail : {detail}"
+msgstr "{nom} 安装失败。详情：{detail}"
+
 msgid "Nom de fichier invalide."
 msgstr "文件名无效。"
 
@@ -617,6 +632,27 @@ msgstr "现在请选择新密码，它将替换您忘记的那个。"
 msgid "Choisissez maintenant un nouveau mot de passe : il remplacera celui que vous avez oublié."
 msgstr "现在请选择新密码，它将替换您忘记的那个。"
 
+msgid "Vos applications arriveront ici"
+msgstr "你的应用将显示在这里"
+
+msgid "Choisissez-les dans la sélection SoleOS : vérifiées, installées en un clic, sans rien risquer."
+msgstr "从 SoleOS 精选中挑选：经过检查，一键安装，没有风险。"
+
+msgid "Ajouter des applications"
+msgstr "添加应用"
+
+msgid "Ou commencez par une envie :"
+msgstr "或者从一个想法开始："
+
+msgid "Bureautique"
+msgstr "办公"
+
+msgid "Photos"
+msgstr "照片"
+
+msgid "Musique"
+msgstr "音乐"
+
 msgid "Aucune application ajoutée pour l'instant. Touchez « Ajouter » pour en choisir."
 msgstr "还没有添加任何应用。点击“添加”来选择。"
 
@@ -652,6 +688,9 @@ msgstr "使用 Google Chrome 和您的 Google 帐户：书签、密码和扩展�
 
 msgid "Logiciels libres et rapides, écrits en Rust par l'équipe ArtCraft. Encore jeunes : gardez Bureautique pour les documents importants."
 msgstr "由 ArtCraft 团队用 Rust 编写的自由、快速的软件。目前还比较新：重要文档请使用“办公”。"
+
+msgid "✦ Version complète, avec ses outils"
+msgstr "✦ 完整版，附带工具"
 
 msgid "Installation…"
 msgstr "正在安装…"
@@ -748,9 +787,6 @@ msgstr "安装已下载的文件…"
 
 msgid "Sélection SoleOS : des applications vérifiées, installées en un clic."
 msgstr "SoleOS 精选：经过检查的应用，一键安装。"
-
-msgid "Ajouter des applications"
-msgstr "添加应用"
 
 msgid "Installer une application"
 msgstr "安装应用"
@@ -1109,6 +1145,9 @@ msgstr "设置"
 msgid "Garder la barre affichée"
 msgstr "保持显示栏"
 
+msgid "Sauvegarde"
+msgstr "备份"
+
 msgid "Corbeille"
 msgstr "回收站"
 
@@ -1192,9 +1231,6 @@ msgstr "今天"
 
 msgid "hier"
 msgstr "昨天"
-
-msgid "Bureautique"
-msgstr "办公"
 
 msgid "Créer un document ou en ouvrir un"
 msgstr "新建或打开文档"
@@ -1430,6 +1466,66 @@ msgstr "使用此协议时，请选择打印机驱动（品牌和型号）。"
 msgid "Cette imprimante ne fonctionne pas sans pilote, ou ne répond pas. Vérifiez l'adresse, puis choisissez son modèle dans la liste."
 msgstr "此打印机无法免驱使用或无响应。请检查地址，然后在列表中选择型号。"
 
+msgid "Papier"
+msgstr "纸张"
+
+msgid "Couleur"
+msgstr "彩色"
+
+msgid "Recto-verso"
+msgstr "双面"
+
+msgid "Qualité"
+msgstr "质量"
+
+msgid "Noir et blanc"
+msgstr "黑白"
+
+msgid "Oui (bord long)"
+msgstr "是（长边）"
+
+msgid "Oui (bord court)"
+msgstr "是（短边）"
+
+msgid "Brouillon"
+msgstr "草稿"
+
+msgid "Normale"
+msgstr "普通"
+
+msgid "Haute"
+msgstr "高"
+
+msgid "presque vide"
+msgstr "即将用完"
+
+msgid "inconnu"
+msgstr "未知"
+
+msgid "Lecture des propriétés…"
+msgstr "正在读取属性…"
+
+msgid "Niveaux d'encre"
+msgstr "墨水量"
+
+msgid "Cette imprimante n'indique pas ses niveaux d'encre (ou n'est pas allumée)."
+msgstr "此打印机不报告墨水量（或未开机）。"
+
+msgid "Réglages par défaut (pour toutes vos impressions)"
+msgstr "默认设置（用于所有打印）"
+
+msgid "Enregistré."
+msgstr "已保存。"
+
+msgid "Informations"
+msgstr "信息"
+
+msgid "Adresse : {adresse}"
+msgstr "地址：{adresse}"
+
+msgid "Ouvrir la page de l'imprimante (réglages avancés)"
+msgstr "打开打印机页面（高级设置）"
+
 msgid "Français (AZERTY)"
 msgstr "法语（AZERTY）"
 
@@ -1484,9 +1580,6 @@ msgstr "在此输入以试用键盘"
 msgid "Choisissez votre langue et votre clavier"
 msgstr "请选择语言和键盘"
 
-msgid "Langue et clavier"
-msgstr "语言和键盘"
-
 msgid "Le clavier change tout de suite. Le bureau et les applications passeront dans la nouvelle langue au prochain démarrage de l'ordinateur."
 msgstr "键盘立即更改。桌面和应用将在下次启动电脑时切换到新语言。"
 
@@ -1505,11 +1598,26 @@ msgstr "上网"
 msgid "Fichiers"
 msgstr "文件"
 
+msgid "Gardien de sécurité"
+msgstr "安全守护"
+
+msgid "C'est moi, garder"
+msgstr "是我做的，保留"
+
+msgid "Retirer"
+msgstr "移除"
+
 msgid "↻ Mise à jour prête"
 msgstr "↻ 更新已就绪"
 
 msgid "Elle s'installera toute seule au prochain redémarrage."
 msgstr "下次重启时将自动安装。"
+
+msgid "Redémarrez quand vous voulez"
+msgstr "请在方便时重启"
+
+msgid "Une mise à jour de sécurité est prête depuis plus d'une semaine. Elle s'installera au prochain redémarrage."
+msgstr "一项安全更新已准备好超过一周，将在下次重启时安装。"
 
 msgid "Installer SoleOS sur cet ordinateur"
 msgstr "将 SoleOS 安装到这台电脑"
@@ -1715,6 +1823,9 @@ msgstr "从桌面移除"
 msgid "Mettre à la corbeille"
 msgstr "移到回收站"
 
+msgid "Dossier personnel"
+msgstr "个人文件夹"
+
 msgid "Paris, Bruxelles, Genève, Luxembourg"
 msgstr "巴黎、布鲁塞尔、日内瓦、卢森堡"
 
@@ -1808,14 +1919,77 @@ msgstr "悉尼"
 msgid "Temps universel (UTC)"
 msgstr "协调世界时（UTC）"
 
+msgid "Imprimantes et scanner"
+msgstr "打印机和扫描仪"
+
+msgid "Imprimer, numériser, suivre les encres."
+msgstr "打印、扫描、查看墨水。"
+
+msgid "Casques, enceintes, souris et claviers sans fil."
+msgstr "无线耳机、音箱、鼠标和键盘。"
+
+msgid "Luminosité, mode nuit et deuxième écran."
+msgstr "亮度、夜间模式和第二屏幕。"
+
+msgid "Taille d'affichage"
+msgstr "显示大小"
+
+msgid "Agrandit tout l'écran : textes, boutons et fenêtres."
+msgstr "放大整个屏幕：文字、按钮和窗口。"
+
+msgid "Date et heure"
+msgstr "日期和时间"
+
+msgid "Réglées toutes seules par Internet."
+msgstr "通过互联网自动设置。"
+
+msgid "Code et verrouillage"
+msgstr "密码与锁屏"
+
+msgid "Vos fichiers protégés quand vous vous absentez."
+msgstr "离开时保护你的文件。"
+
+msgid "Navigateur"
+msgstr "浏览器"
+
+msgid "Le navigateur du bouton Internet."
+msgstr "“互联网”按钮使用的浏览器。"
+
+msgid "Fond d'écran"
+msgstr "壁纸"
+
+msgid "Une image de SoleOS ou l'une de vos photos."
+msgstr "SoleOS 图片或你的照片。"
+
+msgid "Batterie"
+msgstr "电池"
+
+msgid "SoleOS économise tout seul sur batterie."
+msgstr "使用电池时 SoleOS 会自动省电。"
+
+msgid "Langue et clavier"
+msgstr "语言和键盘"
+
+msgid "La langue de SoleOS et la disposition du clavier."
+msgstr "SoleOS 的语言和键盘布局。"
+
+msgid "Rail des applications"
+msgstr "应用栏"
+
+msgid "Les applications ouvertes, la batterie et le bouton marche/arrêt."
+msgstr "已打开的应用、电池和电源按钮。"
+
+msgid "Caméra"
+msgstr "摄像头"
+
+msgid "La webcam intégrée ou branchée en USB."
+msgstr "内置或 USB 网络摄像头。"
+
+msgid "Vos fichiers à l'abri sur une clé ou un disque."
+msgstr "把你的文件安全保存在 U 盘或硬盘上。"
+
 msgid "Luminosité"
 msgstr "亮度"
-
-msgid "Mode nuit"
-msgstr "夜间模式"
-
-msgid "Couleurs plus chaudes, plus reposantes le soir."
-msgstr "色调更暖，夜间更护眼。"
 
 msgid "Fermer (Échap)"
 msgstr "关闭（Esc）"
@@ -1823,35 +1997,8 @@ msgstr "关闭（Esc）"
 msgid "Écran et luminosité"
 msgstr "显示与亮度"
 
-msgid "Fond d'écran"
-msgstr "壁纸"
-
-msgid "Taille d'affichage"
-msgstr "显示大小"
-
-msgid "Date et heure"
-msgstr "日期和时间"
-
-msgid "Rail des applications"
-msgstr "应用栏"
-
-msgid "Batterie"
-msgstr "电池"
-
-msgid "Code et verrouillage"
-msgstr "密码与锁屏"
-
-msgid "Navigateur"
-msgstr "浏览器"
-
 msgid "Console (avancé)"
 msgstr "终端（高级）"
-
-msgid "Caméra"
-msgstr "摄像头"
-
-msgid "Sauvegarde"
-msgstr "备份"
 
 msgid "À propos de SoleOS"
 msgstr "关于 SoleOS"
@@ -1898,23 +2045,23 @@ msgstr "未检测到电池"
 msgid "Consommation actuelle : {w} W"
 msgstr "当前功耗：{w} W"
 
-msgid "Autonomie restante estimée : {h} h {m}"
-msgstr "预计剩余续航：{h} 小时 {m} 分"
+msgid "Autonomie restante : environ {m} min"
+msgstr "剩余续航：约 {m} 分钟"
+
+msgid "Autonomie restante : environ {h} h"
+msgstr "剩余续航：约 {h} 小时"
+
+msgid "Autonomie restante : environ {h} h {m}"
+msgstr "剩余续航：约 {h} 小时 {m} 分钟"
+
+msgid "Calcul de l'autonomie… (quelques minutes)"
+msgstr "正在估算续航…（需要几分钟）"
 
 msgid "Consommation : non mesurée pendant la charge complète."
 msgstr "功耗：充满电时不测量。"
 
 msgid "Consommation : non disponible sur cet ordinateur."
 msgstr "功耗：此电脑不支持。"
-
-msgid "Baisser la luminosité sur batterie"
-msgstr "使用电池时降低亮度"
-
-msgid "Quand le chargeur est débranché, l'écran baisse de 30 % ; il revient à sa luminosité en le rebranchant."
-msgstr "拔下充电器时，屏幕亮度降低 30%；重新接上后恢复原亮度。"
-
-msgid "Sur batterie, SoleOS passe automatiquement le processeur en mode économie, et le navigateur réduit le travail des onglets en arrière-plan. Les vidéos sont décodées par la carte graphique."
-msgstr "使用电池时，SoleOS 会自动将处理器切换到节能模式，浏览器也会减少后台标签页的工作。视频由显卡解码。"
 
 msgid "Créé par Giuseppe D'Arco"
 msgstr "由 Giuseppe D'Arco 创建"
@@ -1931,12 +2078,6 @@ msgstr "您的隐私"
 msgid "SoleOS n'envoie aucune donnée sur vous : aucun suivi, aucune publicité, aucun compte obligatoire. Vos fichiers sont chiffrés sur le disque et protégés par votre code."
 msgstr "SoleOS 不发送任何关于您的数据：无跟踪、无广告、无需账户。您的文件在磁盘上加密，并由您的密码保护。"
 
-msgid "Lire la licence"
-msgstr "阅读许可证"
-
-msgid "Cet ordinateur"
-msgstr "这台电脑"
-
 msgid "Utilisateur : {prenom}"
 msgstr "用户：{prenom}"
 
@@ -1949,20 +2090,20 @@ msgstr "更改"
 msgid "Prénom changé."
 msgstr "名字已更改。"
 
-msgid "inconnu"
-msgstr "未知"
-
 msgid "inconnue"
 msgstr "未知"
 
-msgid "Processeur : {processeur}"
-msgstr "处理器：{processeur}"
+msgid "Processeur"
+msgstr "处理器"
 
-msgid "Mémoire : {memoire}"
-msgstr "内存：{memoire}"
+msgid "Mémoire"
+msgstr "内存"
 
-msgid "Disque : {go} Go ({mo} Mo), libre : {libre_go} Go ({libre_mo} Mo)"
-msgstr "磁盘：{go} GB（{mo} MB），可用：{libre_go} GB（{libre_mo} MB）"
+msgid "Disque"
+msgstr "磁盘"
+
+msgid "{n} Go libres"
+msgstr "剩余 {n} GB"
 
 msgid ", {d} pouces"
 msgstr "，{d} 英寸"
@@ -1972,6 +2113,9 @@ msgstr "{l} × {h}{pouces}，显示比例 {z}%"
 
 msgid "Noyau Linux : {v}"
 msgstr "Linux 内核：{v}"
+
+msgid "Lire la licence"
+msgstr "阅读许可证"
 
 msgid "Vos Documents, Images, Musique, Vidéos, Téléchargements et Bureau sont copiés sur une clé USB, un disque ou un dossier du NAS. Rien n'est jamais effacé dans la sauvegarde : un fichier supprimé par erreur s'y retrouve."
 msgstr "您的文档、图片、音乐、视频、下载和桌面会复制到 U 盘、磁盘或 NAS 文件夹。备份中的内容永不删除：误删的文件可在其中找回。"
@@ -2015,12 +2159,6 @@ msgstr "备份完成。"
 msgid "La sauvegarde n'a pas pu se faire : {e}"
 msgstr "备份未能完成：{e}"
 
-msgid "Aucune caméra détectée. Une webcam USB fonctionne dès qu'on la branche."
-msgstr "未检测到摄像头。USB 摄像头插入即可使用。"
-
-msgid "{nom} : prête (pilote standard)"
-msgstr "{nom}：就绪（标准驱动）"
-
 msgid "Tester la caméra"
 msgstr "测试摄像头"
 
@@ -2033,14 +2171,17 @@ msgstr "无法安装相机应用（请检查网络连接）。"
 msgid "Les applications (navigateur, visio) demandent la permission avant d'utiliser la caméra."
 msgstr "应用（浏览器、视频通话）使用摄像头前会请求许可。"
 
+msgid "intégré à SoleOS"
+msgstr "SoleOS 内置"
+
+msgid "installé depuis Applications"
+msgstr "从“应用”安装"
+
 msgid "Navigateur du bouton Internet"
 msgstr "“互联网”按钮使用的浏览器"
 
 msgid "Vous préférez Google Chrome, Firefox ou Edge ? Installez-le depuis « Applications » : il apparaîtra ici."
 msgstr "更喜欢 Google Chrome、Firefox 或 Edge？请从“应用程序”中安装，它会显示在这里。"
-
-msgid "Remettre à neuf"
-msgstr "重置"
 
 msgid "{n} extensions installées"
 msgstr "已安装 {n} 个扩展"
@@ -2069,44 +2210,29 @@ msgstr "重置浏览器"
 msgid "Fermeture du navigateur et remise à neuf…"
 msgstr "正在关闭并重置浏览器…"
 
-msgid "Les applications ouvertes, la batterie et le bouton marche/arrêt."
-msgstr "已打开的应用、电池和电源按钮。"
+msgid "comme à l'origine"
+msgstr "默认位置"
 
-msgid "Position"
-msgstr "位置"
+msgid "le long du bord droit"
+msgstr "沿右侧边缘"
 
 msgid "En bas"
 msgstr "底部"
 
-msgid "Masquer quand une application occupe l'écran"
-msgstr "应用占满屏幕时隐藏"
+msgid "comme une barre des tâches"
+msgstr "像任务栏一样"
 
-msgid "Le rail se replie en une fine languette contre le bord de l'écran : approchez la souris pour le faire revenir. En plein écran (vidéo, présentation), il disparaît complètement."
-msgstr "应用栏会收起为屏幕边缘的一条细边：将鼠标移过去即可让它重新出现。全屏时（视频、演示）它会完全隐藏。"
+msgid "selon l'écran"
+msgstr "根据屏幕"
 
-msgid "Agrandit tout l'écran : textes, boutons et fenêtres."
-msgstr "放大整个屏幕：文字、按钮和窗口。"
+msgid "Grande"
+msgstr "大"
 
-msgid "Mode grand confort"
-msgstr "舒适模式"
+msgid "Très grande"
+msgstr "特大"
 
-msgid "Textes plus grands et curseur plus visible, dans toutes les applications."
-msgstr "所有应用中文字更大、指针更醒目。"
-
-msgid "Automatique (selon l'écran)"
-msgstr "自动（根据屏幕）"
-
-msgid "Normale (100 %)"
-msgstr "正常（100%）"
-
-msgid "Grande (125 %)"
-msgstr "大（125%）"
-
-msgid "Très grande (150 %)"
-msgstr "特大（150%）"
-
-msgid "Maximale (200 %)"
-msgstr "最大（200%）"
+msgid "Maximale"
+msgstr "最大"
 
 msgid "Personnalisée"
 msgstr "自定义"
@@ -2132,23 +2258,14 @@ msgstr "保留此分辨率？15 秒后将恢复为之前的分辨率。"
 msgid "Garder"
 msgstr "保留"
 
-msgid "%A %e %B %Y, %H:%M"
-msgstr "%Y年%-m月%-d日 %A %H:%M"
-
-msgid "Réglage automatique (par Internet)"
-msgstr "自动设置（通过网络）"
+msgid "%A %e %B %Y"
+msgstr "%Y年%B%e日 %A"
 
 msgid "Année-mois-jour heure:minutes"
 msgstr "年-月-日 时:分"
 
 msgid "Régler"
 msgstr "设置"
-
-msgid "Fuseau horaire"
-msgstr "时区"
-
-msgid "Verrouiller l'écran après"
-msgstr "多久后锁屏"
 
 msgid "5 min"
 msgstr "5 分钟"
@@ -2165,11 +2282,8 @@ msgstr "1 小时"
 msgid "Jamais"
 msgstr "从不"
 
-msgid "L'écran se verrouille aussi quand l'ordinateur se met en veille (capot fermé). Raccourci : touche Windows + L."
-msgstr "电脑进入睡眠（合上盖子）时也会锁屏。快捷键：Windows 键 + L。"
-
-msgid "🔒  Verrouiller maintenant"
-msgstr "🔒  立即锁定"
+msgid "Verrouiller maintenant"
+msgstr "立即锁定"
 
 msgid "Essai depuis la clé USB : le code se choisit après l'installation de SoleOS."
 msgstr "正在通过 U 盘试用：安装 SoleOS 后才能设置密码。"
@@ -2293,6 +2407,99 @@ msgstr "已有备份正在进行。"
 
 msgid "La destination n'est pas disponible (clé débranchée ou NAS non ouvert ?)."
 msgstr "目标位置不可用（U 盘已拔出或 NAS 未打开？）。"
+
+msgid "Aujourd'hui"
+msgstr "今天"
+
+msgid "Hier"
+msgstr "昨天"
+
+msgid "Il y a {n} jours"
+msgstr "{n} 天前"
+
+msgid "le %-e %B"
+msgstr "%-m月%-d日"
+
+msgid "Pas de sauvegarde depuis {n} jours"
+msgstr "已有 {n} 天没有备份"
+
+msgid "{jour} à {heure}"
+msgstr "{jour} {heure}"
+
+msgid "Tout est à l'abri : dernière sauvegarde {quand}, sur « {nom} »"
+msgstr "一切安全：最近一次备份 {quand}，位于“{nom}”"
+
+msgid "Sauvegarde en cours… {p} % · vous pouvez continuer à travailler"
+msgstr "正在备份… {p} % · 您可以继续工作"
+
+msgid "Pas branchée en ce moment : branchez-la pour sauvegarder."
+msgstr "当前未连接：请连接后再备份。"
+
+msgid "Une clé USB, un disque externe ou un dossier du NAS."
+msgstr "U 盘、外接硬盘或 NAS 文件夹。"
+
+msgid "Changer…"
+msgstr "更改…"
+
+msgid "Choisir…"
+msgstr "选择…"
+
+msgid "⚠  C'est la clé d'installation de SoleOS : si vous y copiez une nouvelle version, la sauvegarde sera effacée. Choisissez plutôt une autre clé ou un disque."
+msgstr "⚠  这是 SoleOS 安装 U 盘：如果向其中写入新版本，备份将被清除。请改用其他 U 盘或硬盘。"
+
+msgid "Chaque semaine, automatiquement"
+msgstr "每周自动"
+
+msgid "Quand la destination est branchée. Rien à faire."
+msgstr "目标设备接入时自动进行，无需操作。"
+
+msgid "Destination enregistrée."
+msgstr "已保存目标位置。"
+
+msgid "Lecture de la sauvegarde…"
+msgstr "正在读取备份…"
+
+msgid "Vos fichiers tels qu'ils étaient :"
+msgstr "您的文件当时的样子："
+
+msgid "‹ Dossier parent"
+msgstr "‹ 上级文件夹"
+
+msgid "Reprendre"
+msgstr "恢复"
+
+msgid "… et {n} autres fichiers (ouvrez la sauvegarde dans Fichiers pour tout voir)."
+msgstr "… 以及另外 {n} 个文件（在“文件”中打开备份以查看全部）。"
+
+msgid "sauvegarde"
+msgstr "备份"
+
+msgid "Repris : {f}"
+msgstr "已恢复：{f}"
+
+msgid "Sauvegarder"
+msgstr "备份"
+
+msgid "maintenant"
+msgstr "立即"
+
+msgid "Restaurer"
+msgstr "恢复"
+
+msgid "reprendre un fichier"
+msgstr "找回文件"
+
+msgid "Destination et fréquence"
+msgstr "位置和频率"
+
+msgid "Vos Documents, Images, Musique, Vidéos, Téléchargements et Bureau sont copiés sur une clé USB, un disque ou un dossier du NAS. Rien n'est jamais effacé dans la sauvegarde, et les anciennes versions de vos fichiers sont gardées 3 mois."
+msgstr "您的文档、图片、音乐、视频、下载和桌面会复制到 U 盘、硬盘或 NAS 文件夹。备份中的内容永不删除，文件的旧版本会保留 3 个月。"
+
+msgid "‹ Retour"
+msgstr "‹ 返回"
+
+msgid "« Reprendre » remet le fichier dans votre dossier ; s'il y est déjà, la copie porte la date, par exemple « Devis (hier).docx »."
+msgstr "“恢复”会把文件放回您的文件夹；如果已存在，副本名称会带上日期，例如“报价（昨天）.docx”。"
 
 msgid "Outil de sécurité introuvable ({e})."
 msgstr "找不到安全工具（{e}）。"
@@ -2674,4 +2881,22 @@ msgstr "未知语言。"
 
 msgid "Clavier inconnu."
 msgstr "未知键盘。"
+
+msgid "Démarrage automatique retiré"
+msgstr "已移除自动启动项"
+
+msgid "Il ne se lancera plus. Il est gardé de côté dans {dossier}."
+msgstr "它不会再启动，已另存于 {dossier}。"
+
+msgid "Démarrage automatique modifié"
+msgstr "自动启动项已更改"
+
+msgid "« {nom} » a changé : il se lance à l'ouverture de la session. Si vous n'y êtes pour rien, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)."
+msgstr "“{nom}”已更改：它会在登录时启动。如果不是您所为，请选择“移除”并寻求帮助（设置 → 关于 SoleOS → 报告问题）。"
+
+msgid "Nouveau démarrage automatique"
+msgstr "新的自动启动项"
+
+msgid "« {nom} » se lancera désormais à l'ouverture de la session. Si vous ne l'avez pas installé vous-même, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)."
+msgstr "“{nom}”今后会在登录时启动。如果不是您自己安装的，请选择“移除”并寻求帮助（设置 → 关于 SoleOS → 报告问题）。"
 

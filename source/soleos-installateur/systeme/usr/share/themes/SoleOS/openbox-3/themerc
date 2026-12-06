@@ -1,0 +1,18 @@
+# SoleOS (v1.3) : barres de titre sombres, boutons _ □ × en pastilles rondes, × rouge
+border.width: 0
+padding.height: 7
+window.button.width: 30
+window.button.spacing: 2
+window.active.title.bg.color: #0e1430
+window.inactive.title.bg.color: #0b1020
+window.active.label.text.color: #e8ecf6
+window.inactive.label.text.color: #8d97b3
+window.label.text.justify: center
+window.active.button.unpressed.image.color: #e8ecf6
+window.inactive.button.unpressed.image.color: #8d97b3
+window.active.border.color: #0e1430
+window.inactive.border.color: #0b1020
+window.active.shadow.size: 26
+window.inactive.shadow.size: 16
+window.active.shadow.color: #00000070
+window.inactive.shadow.color: #00000045

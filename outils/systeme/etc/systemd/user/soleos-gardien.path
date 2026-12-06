@@ -1,0 +1,14 @@
+# SoleOS (v1.3) : gardien des démarrages automatiques, relancé quand ces endroits changent
+# (démarré avec la session, voir /etc/xdg/labwc/autostart ; rien ne tourne en permanence)
+[Unit]
+Description=SoleOS : surveille les démarrages automatiques de la session
+
+[Path]
+PathChanged=%h/.config/autostart
+PathChanged=%h/.config/systemd/user
+PathChanged=%h/.config/labwc
+PathChanged=%h/.config/environment.d
+PathChanged=%h/.bashrc
+PathChanged=%h/.profile
+PathChanged=%h/.bash_profile
+Unit=soleos-gardien.service

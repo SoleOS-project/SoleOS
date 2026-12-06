@@ -56,11 +56,11 @@ msgstr "Computer"
 msgid "Aucun deuxième écran branché."
 msgstr "Nessun secondo schermo collegato."
 
-msgid "Imprimantes et scanner"
-msgstr "Stampanti e scanner"
+msgid "Rechercher les imprimantes à proximité"
+msgstr "Cerca stampanti nelle vicinanze"
 
-msgid "↻ Rechercher"
-msgstr "↻ Cerca"
+msgid "Cherche les imprimantes branchées en USB ou sur le même réseau"
+msgstr "Cerca le stampanti collegate via USB o sulla stessa rete"
 
 msgid "Numériser un document"
 msgstr "Scansiona un documento"
@@ -68,14 +68,11 @@ msgstr "Scansiona un documento"
 msgid "Imprimantes"
 msgstr "Stampanti"
 
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
 msgid "↻ Rechercher des appareils"
 msgstr "↻ Cerca dispositivi"
 
-msgid "Deuxième écran"
-msgstr "Secondo schermo"
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 msgid "Écran"
 msgstr "Schermo"
@@ -89,8 +86,8 @@ msgstr "Attivazione…"
 msgid "Désactivation…"
 msgstr "Disattivazione…"
 
-msgid "Recherche d'autres imprimantes à proximité…"
-msgstr "Ricerca di altre stampanti nelle vicinanze…"
+msgid "Recherche en cours (quelques secondes)…"
+msgstr "Ricerca in corso (qualche secondo)…"
 
 msgid "L'impression n'est pas installée sur ce système."
 msgstr "La stampa non è installata su questo sistema."
@@ -98,8 +95,8 @@ msgstr "La stampa non è installata su questo sistema."
 msgid "Le service d'impression ne répond pas."
 msgstr "Il servizio di stampa non risponde."
 
-msgid "Aucune imprimante trouvée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau, puis « Rechercher »."
-msgstr "Nessuna stampante trovata. Accendila e collegala (USB) o alla stessa rete, poi «Cerca»."
+msgid "Aucune imprimante ajoutée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau : elle apparaîtra ci-dessous."
+msgstr "Nessuna stampante aggiunta. Accendila e collegala (USB) o alla stessa rete: apparirà qui sotto."
 
 msgid "Mes imprimantes"
 msgstr "Le mie stampanti"
@@ -116,17 +113,35 @@ msgstr "Stampa una pagina di prova"
 msgid "Par défaut"
 msgstr "Predefinita"
 
+msgid "Propriétés"
+msgstr "Proprietà"
+
 msgid "✕"
 msgstr "✕"
 
 msgid "Retirer cette imprimante"
 msgstr "Rimuovi questa stampante"
 
-msgid "Page de test envoyée."
-msgstr "Pagina di prova inviata."
+msgid "Page de test déjà envoyée : regardez l'imprimante (elle peut mettre un moment)."
+msgstr "Pagina di prova già inviata: controlla la stampante (può volerci un momento)."
 
-msgid "Trouvées à proximité"
-msgstr "Trovate nelle vicinanze"
+msgid "Envoi…"
+msgstr "Invio…"
+
+msgid "✓ Envoyée"
+msgstr "✓ Inviata"
+
+msgid "Page de test envoyée à l'imprimante."
+msgstr "Pagina di prova inviata alla stampante."
+
+msgid "Échec : {e}"
+msgstr "Errore: {e}"
+
+msgid "erreur inconnue"
+msgstr "errore sconosciuto"
+
+msgid "Aucune autre imprimante à proximité."
+msgstr "Nessun'altra stampante nelle vicinanze."
 
 msgid "Ajouter"
 msgstr "Aggiungi"
@@ -142,12 +157,6 @@ msgstr "…"
 
 msgid "Ajout de « {nom} »…"
 msgstr "Aggiunta di «{nom}»…"
-
-msgid "Échec : {e}"
-msgstr "Errore: {e}"
-
-msgid "erreur inconnue"
-msgstr "errore sconosciuto"
 
 msgid "Lecture…"
 msgstr "Lettura…"
@@ -455,6 +464,12 @@ msgstr "Impossibile creare lo spazio Debian. Dettagli: {detail}"
 msgid "Démarrage de l'espace Debian impossible. Détail : {detail}"
 msgstr "Impossibile avviare lo spazio Debian. Dettagli: {detail}"
 
+msgid "Pas de connexion à Internet : réessayez plus tard."
+msgstr "Nessuna connessione a Internet: riprova più tardi."
+
+msgid "L'installation de {nom} a échoué. Détail : {detail}"
+msgstr "L'installazione di {nom} non è riuscita. Dettagli: {detail}"
+
 msgid "Nom de fichier invalide."
 msgstr "Nome di file non valido."
 
@@ -617,6 +632,27 @@ msgstr "Ora scegli un nuovo codice: sostituirà quello che hai dimenticato."
 msgid "Choisissez maintenant un nouveau mot de passe : il remplacera celui que vous avez oublié."
 msgstr "Ora scegli una nuova password: sostituirà quella che hai dimenticato."
 
+msgid "Vos applications arriveront ici"
+msgstr "Le tue applicazioni appariranno qui"
+
+msgid "Choisissez-les dans la sélection SoleOS : vérifiées, installées en un clic, sans rien risquer."
+msgstr "Sceglile nella selezione SoleOS: verificate, installate con un clic, senza rischi."
+
+msgid "Ajouter des applications"
+msgstr "Aggiungi applicazioni"
+
+msgid "Ou commencez par une envie :"
+msgstr "Oppure inizia da un desiderio:"
+
+msgid "Bureautique"
+msgstr "Ufficio"
+
+msgid "Photos"
+msgstr "Foto"
+
+msgid "Musique"
+msgstr "Musica"
+
 msgid "Aucune application ajoutée pour l'instant. Touchez « Ajouter » pour en choisir."
 msgstr "Nessuna applicazione aggiunta per ora. Tocca «Aggiungi» per sceglierne."
 
@@ -652,6 +688,9 @@ msgstr "Con Google Chrome e il tuo account Google: preferiti, password ed estens
 
 msgid "Logiciels libres et rapides, écrits en Rust par l'équipe ArtCraft. Encore jeunes : gardez Bureautique pour les documents importants."
 msgstr "Software libero e veloce, scritto in Rust dal team ArtCraft. Ancora giovane: usa Ufficio per i documenti importanti."
+
+msgid "✦ Version complète, avec ses outils"
+msgstr "✦ Versione completa, con i suoi strumenti"
 
 msgid "Installation…"
 msgstr "Installazione…"
@@ -748,9 +787,6 @@ msgstr "Installa un file scaricato…"
 
 msgid "Sélection SoleOS : des applications vérifiées, installées en un clic."
 msgstr "Selezione SoleOS: applicazioni verificate, installate con un clic."
-
-msgid "Ajouter des applications"
-msgstr "Aggiungi applicazioni"
 
 msgid "Installer une application"
 msgstr "Installa un'applicazione"
@@ -1109,6 +1145,9 @@ msgstr "Impostazioni"
 msgid "Garder la barre affichée"
 msgstr "Mostra sempre la barra"
 
+msgid "Sauvegarde"
+msgstr "Backup"
+
 msgid "Corbeille"
 msgstr "Cestino"
 
@@ -1192,9 +1231,6 @@ msgstr "oggi"
 
 msgid "hier"
 msgstr "ieri"
-
-msgid "Bureautique"
-msgstr "Ufficio"
 
 msgid "Créer un document ou en ouvrir un"
 msgstr "Crea un documento o aprine uno"
@@ -1430,6 +1466,66 @@ msgstr "Con questo protocollo, scegliete il driver della stampante (marca e mode
 msgid "Cette imprimante ne fonctionne pas sans pilote, ou ne répond pas. Vérifiez l'adresse, puis choisissez son modèle dans la liste."
 msgstr "Questa stampante non funziona senza driver o non risponde. Verificate l'indirizzo, poi scegliete il modello nell'elenco."
 
+msgid "Papier"
+msgstr "Carta"
+
+msgid "Couleur"
+msgstr "Colore"
+
+msgid "Recto-verso"
+msgstr "Fronte-retro"
+
+msgid "Qualité"
+msgstr "Qualità"
+
+msgid "Noir et blanc"
+msgstr "Bianco e nero"
+
+msgid "Oui (bord long)"
+msgstr "Sì (lato lungo)"
+
+msgid "Oui (bord court)"
+msgstr "Sì (lato corto)"
+
+msgid "Brouillon"
+msgstr "Bozza"
+
+msgid "Normale"
+msgstr "Normale"
+
+msgid "Haute"
+msgstr "Alta"
+
+msgid "presque vide"
+msgstr "quasi vuoto"
+
+msgid "inconnu"
+msgstr "sconosciuto"
+
+msgid "Lecture des propriétés…"
+msgstr "Lettura delle proprietà…"
+
+msgid "Niveaux d'encre"
+msgstr "Livelli d'inchiostro"
+
+msgid "Cette imprimante n'indique pas ses niveaux d'encre (ou n'est pas allumée)."
+msgstr "Questa stampante non indica i livelli d'inchiostro (o non è accesa)."
+
+msgid "Réglages par défaut (pour toutes vos impressions)"
+msgstr "Impostazioni predefinite (per tutte le stampe)"
+
+msgid "Enregistré."
+msgstr "Salvato."
+
+msgid "Informations"
+msgstr "Informazioni"
+
+msgid "Adresse : {adresse}"
+msgstr "Indirizzo: {adresse}"
+
+msgid "Ouvrir la page de l'imprimante (réglages avancés)"
+msgstr "Apri la pagina della stampante (impostazioni avanzate)"
+
 msgid "Français (AZERTY)"
 msgstr "Francese (AZERTY)"
 
@@ -1484,9 +1580,6 @@ msgstr "Scrivi qui per provare la tastiera"
 msgid "Choisissez votre langue et votre clavier"
 msgstr "Scegli la lingua e la tastiera"
 
-msgid "Langue et clavier"
-msgstr "Lingua e tastiera"
-
 msgid "Le clavier change tout de suite. Le bureau et les applications passeront dans la nouvelle langue au prochain démarrage de l'ordinateur."
 msgstr "La tastiera cambia subito. Il desktop e le app passeranno alla nuova lingua al prossimo avvio del computer."
 
@@ -1505,11 +1598,26 @@ msgstr "Internet"
 msgid "Fichiers"
 msgstr "File"
 
+msgid "Gardien de sécurité"
+msgstr "Guardiano di sicurezza"
+
+msgid "C'est moi, garder"
+msgstr "Sono stato io, mantieni"
+
+msgid "Retirer"
+msgstr "Rimuovi"
+
 msgid "↻ Mise à jour prête"
 msgstr "↻ Aggiornamento pronto"
 
 msgid "Elle s'installera toute seule au prochain redémarrage."
 msgstr "Si installerà da solo al prossimo riavvio."
+
+msgid "Redémarrez quand vous voulez"
+msgstr "Riavvia quando vuoi"
+
+msgid "Une mise à jour de sécurité est prête depuis plus d'une semaine. Elle s'installera au prochain redémarrage."
+msgstr "Un aggiornamento di sicurezza è pronto da più di una settimana. Verrà installato al prossimo riavvio."
 
 msgid "Installer SoleOS sur cet ordinateur"
 msgstr "Installa SoleOS su questo computer"
@@ -1715,6 +1823,9 @@ msgstr "Rimuovi dal desktop"
 msgid "Mettre à la corbeille"
 msgstr "Sposta nel cestino"
 
+msgid "Dossier personnel"
+msgstr "Cartella personale"
+
 msgid "Paris, Bruxelles, Genève, Luxembourg"
 msgstr "Parigi, Bruxelles, Ginevra, Lussemburgo"
 
@@ -1808,14 +1919,77 @@ msgstr "Sydney"
 msgid "Temps universel (UTC)"
 msgstr "Tempo universale (UTC)"
 
+msgid "Imprimantes et scanner"
+msgstr "Stampanti e scanner"
+
+msgid "Imprimer, numériser, suivre les encres."
+msgstr "Stampare, scansionare, controllare l'inchiostro."
+
+msgid "Casques, enceintes, souris et claviers sans fil."
+msgstr "Cuffie, altoparlanti, mouse e tastiere senza fili."
+
+msgid "Luminosité, mode nuit et deuxième écran."
+msgstr "Luminosità, modalità notte e secondo schermo."
+
+msgid "Taille d'affichage"
+msgstr "Dimensione dello schermo"
+
+msgid "Agrandit tout l'écran : textes, boutons et fenêtres."
+msgstr "Ingrandisce tutto lo schermo: testi, pulsanti e finestre."
+
+msgid "Date et heure"
+msgstr "Data e ora"
+
+msgid "Réglées toutes seules par Internet."
+msgstr "Impostate da sole tramite Internet."
+
+msgid "Code et verrouillage"
+msgstr "Codice e blocco"
+
+msgid "Vos fichiers protégés quand vous vous absentez."
+msgstr "I tuoi file protetti quando ti allontani."
+
+msgid "Navigateur"
+msgstr "Browser"
+
+msgid "Le navigateur du bouton Internet."
+msgstr "Il browser del pulsante Internet."
+
+msgid "Fond d'écran"
+msgstr "Sfondo"
+
+msgid "Une image de SoleOS ou l'une de vos photos."
+msgstr "Un'immagine di SoleOS o una delle tue foto."
+
+msgid "Batterie"
+msgstr "Batteria"
+
+msgid "SoleOS économise tout seul sur batterie."
+msgstr "SoleOS risparmia da solo a batteria."
+
+msgid "Langue et clavier"
+msgstr "Lingua e tastiera"
+
+msgid "La langue de SoleOS et la disposition du clavier."
+msgstr "La lingua di SoleOS e il layout della tastiera."
+
+msgid "Rail des applications"
+msgstr "Barra delle applicazioni"
+
+msgid "Les applications ouvertes, la batterie et le bouton marche/arrêt."
+msgstr "Le applicazioni aperte, la batteria e il pulsante di accensione."
+
+msgid "Caméra"
+msgstr "Fotocamera"
+
+msgid "La webcam intégrée ou branchée en USB."
+msgstr "La webcam integrata o collegata via USB."
+
+msgid "Vos fichiers à l'abri sur une clé ou un disque."
+msgstr "I tuoi file al sicuro su una chiavetta o un disco."
+
 msgid "Luminosité"
 msgstr "Luminosità"
-
-msgid "Mode nuit"
-msgstr "Modalità notte"
-
-msgid "Couleurs plus chaudes, plus reposantes le soir."
-msgstr "Colori più caldi, più riposanti la sera."
 
 msgid "Fermer (Échap)"
 msgstr "Chiudi (Esc)"
@@ -1823,35 +1997,8 @@ msgstr "Chiudi (Esc)"
 msgid "Écran et luminosité"
 msgstr "Schermo e luminosità"
 
-msgid "Fond d'écran"
-msgstr "Sfondo"
-
-msgid "Taille d'affichage"
-msgstr "Dimensione dello schermo"
-
-msgid "Date et heure"
-msgstr "Data e ora"
-
-msgid "Rail des applications"
-msgstr "Barra delle applicazioni"
-
-msgid "Batterie"
-msgstr "Batteria"
-
-msgid "Code et verrouillage"
-msgstr "Codice e blocco"
-
-msgid "Navigateur"
-msgstr "Browser"
-
 msgid "Console (avancé)"
 msgstr "Console (avanzato)"
-
-msgid "Caméra"
-msgstr "Fotocamera"
-
-msgid "Sauvegarde"
-msgstr "Backup"
 
 msgid "À propos de SoleOS"
 msgstr "Informazioni su SoleOS"
@@ -1898,23 +2045,23 @@ msgstr "Nessuna batteria rilevata"
 msgid "Consommation actuelle : {w} W"
 msgstr "Consumo attuale: {w} W"
 
-msgid "Autonomie restante estimée : {h} h {m}"
-msgstr "Autonomia residua stimata: {h} h {m}"
+msgid "Autonomie restante : environ {m} min"
+msgstr "Autonomia residua: circa {m} min"
+
+msgid "Autonomie restante : environ {h} h"
+msgstr "Autonomia residua: circa {h} h"
+
+msgid "Autonomie restante : environ {h} h {m}"
+msgstr "Autonomia residua: circa {h} h {m}"
+
+msgid "Calcul de l'autonomie… (quelques minutes)"
+msgstr "Calcolo dell'autonomia… (qualche minuto)"
 
 msgid "Consommation : non mesurée pendant la charge complète."
 msgstr "Consumo: non misurato a carica completa."
 
 msgid "Consommation : non disponible sur cet ordinateur."
 msgstr "Consumo: non disponibile su questo computer."
-
-msgid "Baisser la luminosité sur batterie"
-msgstr "Riduci la luminosità a batteria"
-
-msgid "Quand le chargeur est débranché, l'écran baisse de 30 % ; il revient à sa luminosité en le rebranchant."
-msgstr "Quando il caricabatterie è scollegato, lo schermo si abbassa del 30%; torna alla sua luminosità quando lo ricolleghi."
-
-msgid "Sur batterie, SoleOS passe automatiquement le processeur en mode économie, et le navigateur réduit le travail des onglets en arrière-plan. Les vidéos sont décodées par la carte graphique."
-msgstr "A batteria, SoleOS passa automaticamente il processore in modalità risparmio e il browser riduce il lavoro delle schede in background. I video sono decodificati dalla scheda grafica."
 
 msgid "Créé par Giuseppe D'Arco"
 msgstr "Creato da Giuseppe D'Arco"
@@ -1931,12 +2078,6 @@ msgstr "La tua privacy"
 msgid "SoleOS n'envoie aucune donnée sur vous : aucun suivi, aucune publicité, aucun compte obligatoire. Vos fichiers sont chiffrés sur le disque et protégés par votre code."
 msgstr "SoleOS non invia alcun dato su di te: nessun tracciamento, nessuna pubblicità, nessun account obbligatorio. I tuoi file sono cifrati sul disco e protetti dal tuo codice."
 
-msgid "Lire la licence"
-msgstr "Leggi la licenza"
-
-msgid "Cet ordinateur"
-msgstr "Questo computer"
-
 msgid "Utilisateur : {prenom}"
 msgstr "Utente: {prenom}"
 
@@ -1949,20 +2090,20 @@ msgstr "Cambia"
 msgid "Prénom changé."
 msgstr "Nome cambiato."
 
-msgid "inconnu"
-msgstr "sconosciuto"
-
 msgid "inconnue"
 msgstr "sconosciuta"
 
-msgid "Processeur : {processeur}"
-msgstr "Processore: {processeur}"
+msgid "Processeur"
+msgstr "Processore"
 
-msgid "Mémoire : {memoire}"
-msgstr "Memoria: {memoire}"
+msgid "Mémoire"
+msgstr "Memoria"
 
-msgid "Disque : {go} Go ({mo} Mo), libre : {libre_go} Go ({libre_mo} Mo)"
-msgstr "Disco: {go} GB ({mo} MB), libero: {libre_go} GB ({libre_mo} MB)"
+msgid "Disque"
+msgstr "Disco"
+
+msgid "{n} Go libres"
+msgstr "{n} GB liberi"
 
 msgid ", {d} pouces"
 msgstr ", {d} pollici"
@@ -1972,6 +2113,9 @@ msgstr "{l} × {h}{pouces}, visualizzazione al {z}%"
 
 msgid "Noyau Linux : {v}"
 msgstr "Kernel Linux: {v}"
+
+msgid "Lire la licence"
+msgstr "Leggi la licenza"
 
 msgid "Vos Documents, Images, Musique, Vidéos, Téléchargements et Bureau sont copiés sur une clé USB, un disque ou un dossier du NAS. Rien n'est jamais effacé dans la sauvegarde : un fichier supprimé par erreur s'y retrouve."
 msgstr "Documenti, Immagini, Musica, Video, Download e Scrivania vengono copiati su una chiavetta USB, un disco o una cartella del NAS. Nel backup non viene mai cancellato nulla: un file eliminato per errore si ritrova lì."
@@ -2015,12 +2159,6 @@ msgstr "Backup completato."
 msgid "La sauvegarde n'a pas pu se faire : {e}"
 msgstr "Il backup non è riuscito: {e}"
 
-msgid "Aucune caméra détectée. Une webcam USB fonctionne dès qu'on la branche."
-msgstr "Nessuna fotocamera rilevata. Una webcam USB funziona appena collegata."
-
-msgid "{nom} : prête (pilote standard)"
-msgstr "{nom}: pronta (driver standard)"
-
 msgid "Tester la caméra"
 msgstr "Prova la fotocamera"
 
@@ -2033,14 +2171,17 @@ msgstr "Impossibile installare l'app Fotocamera (connessione a Internet?)."
 msgid "Les applications (navigateur, visio) demandent la permission avant d'utiliser la caméra."
 msgstr "Le applicazioni (browser, videochiamate) chiedono il permesso prima di usare la fotocamera."
 
+msgid "intégré à SoleOS"
+msgstr "integrato in SoleOS"
+
+msgid "installé depuis Applications"
+msgstr "installato da Applicazioni"
+
 msgid "Navigateur du bouton Internet"
 msgstr "Browser del pulsante Internet"
 
 msgid "Vous préférez Google Chrome, Firefox ou Edge ? Installez-le depuis « Applications » : il apparaîtra ici."
 msgstr "Preferisci Google Chrome, Firefox o Edge? Installalo da «Applicazioni»: apparirà qui."
-
-msgid "Remettre à neuf"
-msgstr "Ripristina"
 
 msgid "{n} extensions installées"
 msgstr "{n} estensioni installate"
@@ -2069,44 +2210,29 @@ msgstr "Rimetti a nuovo il browser"
 msgid "Fermeture du navigateur et remise à neuf…"
 msgstr "Chiusura del browser e ripristino…"
 
-msgid "Les applications ouvertes, la batterie et le bouton marche/arrêt."
-msgstr "Le applicazioni aperte, la batteria e il pulsante di accensione."
+msgid "comme à l'origine"
+msgstr "come all'origine"
 
-msgid "Position"
-msgstr "Posizione"
+msgid "le long du bord droit"
+msgstr "lungo il bordo destro"
 
 msgid "En bas"
 msgstr "In basso"
 
-msgid "Masquer quand une application occupe l'écran"
-msgstr "Nascondi quando un'applicazione occupa lo schermo"
+msgid "comme une barre des tâches"
+msgstr "come una barra delle applicazioni"
 
-msgid "Le rail se replie en une fine languette contre le bord de l'écran : approchez la souris pour le faire revenir. En plein écran (vidéo, présentation), il disparaît complètement."
-msgstr "La barra si riduce a una sottile linguetta sul bordo dello schermo: avvicina il mouse per farla tornare. A schermo intero (video, presentazione) scompare del tutto."
+msgid "selon l'écran"
+msgstr "secondo lo schermo"
 
-msgid "Agrandit tout l'écran : textes, boutons et fenêtres."
-msgstr "Ingrandisce tutto lo schermo: testi, pulsanti e finestre."
+msgid "Grande"
+msgstr "Grande"
 
-msgid "Mode grand confort"
-msgstr "Modalità comfort"
+msgid "Très grande"
+msgstr "Molto grande"
 
-msgid "Textes plus grands et curseur plus visible, dans toutes les applications."
-msgstr "Testi più grandi e puntatore più visibile, in tutte le applicazioni."
-
-msgid "Automatique (selon l'écran)"
-msgstr "Automatica (in base allo schermo)"
-
-msgid "Normale (100 %)"
-msgstr "Normale (100%)"
-
-msgid "Grande (125 %)"
-msgstr "Grande (125%)"
-
-msgid "Très grande (150 %)"
-msgstr "Molto grande (150%)"
-
-msgid "Maximale (200 %)"
-msgstr "Massima (200%)"
+msgid "Maximale"
+msgstr "Massima"
 
 msgid "Personnalisée"
 msgstr "Personalizzata"
@@ -2132,23 +2258,14 @@ msgstr "Mantenere questa risoluzione? Ritorno alla precedente tra 15 secondi."
 msgid "Garder"
 msgstr "Mantieni"
 
-msgid "%A %e %B %Y, %H:%M"
-msgstr "%A %e %B %Y, %H:%M"
-
-msgid "Réglage automatique (par Internet)"
-msgstr "Impostazione automatica (via Internet)"
+msgid "%A %e %B %Y"
+msgstr "%A %e %B %Y"
 
 msgid "Année-mois-jour heure:minutes"
 msgstr "Anno-mese-giorno ore:minuti"
 
 msgid "Régler"
 msgstr "Imposta"
-
-msgid "Fuseau horaire"
-msgstr "Fuso orario"
-
-msgid "Verrouiller l'écran après"
-msgstr "Blocca lo schermo dopo"
 
 msgid "5 min"
 msgstr "5 min"
@@ -2165,11 +2282,8 @@ msgstr "1 h"
 msgid "Jamais"
 msgstr "Mai"
 
-msgid "L'écran se verrouille aussi quand l'ordinateur se met en veille (capot fermé). Raccourci : touche Windows + L."
-msgstr "Lo schermo si blocca anche quando il computer va in sospensione (coperchio chiuso). Scorciatoia: tasto Windows + L."
-
-msgid "🔒  Verrouiller maintenant"
-msgstr "🔒  Blocca ora"
+msgid "Verrouiller maintenant"
+msgstr "Blocca ora"
 
 msgid "Essai depuis la clé USB : le code se choisit après l'installation de SoleOS."
 msgstr "Prova dalla chiavetta USB: il codice si sceglie dopo l'installazione di SoleOS."
@@ -2293,6 +2407,99 @@ msgstr "Un backup è già in corso."
 
 msgid "La destination n'est pas disponible (clé débranchée ou NAS non ouvert ?)."
 msgstr "La destinazione non è disponibile (chiavetta scollegata o NAS non aperto?)."
+
+msgid "Aujourd'hui"
+msgstr "Oggi"
+
+msgid "Hier"
+msgstr "Ieri"
+
+msgid "Il y a {n} jours"
+msgstr "{n} giorni fa"
+
+msgid "le %-e %B"
+msgstr "%-e %B"
+
+msgid "Pas de sauvegarde depuis {n} jours"
+msgstr "Nessun backup da {n} giorni"
+
+msgid "{jour} à {heure}"
+msgstr "{jour} alle {heure}"
+
+msgid "Tout est à l'abri : dernière sauvegarde {quand}, sur « {nom} »"
+msgstr "Tutto è al sicuro: ultimo backup {quand}, su «{nom}»"
+
+msgid "Sauvegarde en cours… {p} % · vous pouvez continuer à travailler"
+msgstr "Backup in corso… {p} % · puoi continuare a lavorare"
+
+msgid "Pas branchée en ce moment : branchez-la pour sauvegarder."
+msgstr "Non collegata in questo momento: collegala per fare il backup."
+
+msgid "Une clé USB, un disque externe ou un dossier du NAS."
+msgstr "Una chiavetta USB, un disco esterno o una cartella del NAS."
+
+msgid "Changer…"
+msgstr "Cambia…"
+
+msgid "Choisir…"
+msgstr "Scegli…"
+
+msgid "⚠  C'est la clé d'installation de SoleOS : si vous y copiez une nouvelle version, la sauvegarde sera effacée. Choisissez plutôt une autre clé ou un disque."
+msgstr "⚠  È la chiavetta di installazione di SoleOS: se ci copi una nuova versione, il backup verrà cancellato. Scegli piuttosto un'altra chiavetta o un disco."
+
+msgid "Chaque semaine, automatiquement"
+msgstr "Ogni settimana, automaticamente"
+
+msgid "Quand la destination est branchée. Rien à faire."
+msgstr "Quando la destinazione è collegata. Nient'altro da fare."
+
+msgid "Destination enregistrée."
+msgstr "Destinazione salvata."
+
+msgid "Lecture de la sauvegarde…"
+msgstr "Lettura del backup…"
+
+msgid "Vos fichiers tels qu'ils étaient :"
+msgstr "I tuoi file com'erano:"
+
+msgid "‹ Dossier parent"
+msgstr "‹ Cartella superiore"
+
+msgid "Reprendre"
+msgstr "Recupera"
+
+msgid "… et {n} autres fichiers (ouvrez la sauvegarde dans Fichiers pour tout voir)."
+msgstr "… e altri {n} file (apri il backup in File per vedere tutto)."
+
+msgid "sauvegarde"
+msgstr "backup"
+
+msgid "Repris : {f}"
+msgstr "Recuperato: {f}"
+
+msgid "Sauvegarder"
+msgstr "Esegui backup"
+
+msgid "maintenant"
+msgstr "ora"
+
+msgid "Restaurer"
+msgstr "Ripristina"
+
+msgid "reprendre un fichier"
+msgstr "recupera un file"
+
+msgid "Destination et fréquence"
+msgstr "Destinazione e frequenza"
+
+msgid "Vos Documents, Images, Musique, Vidéos, Téléchargements et Bureau sont copiés sur une clé USB, un disque ou un dossier du NAS. Rien n'est jamais effacé dans la sauvegarde, et les anciennes versions de vos fichiers sont gardées 3 mois."
+msgstr "Documenti, Immagini, Musica, Video, Download e Scrivania vengono copiati su una chiavetta USB, un disco o una cartella del NAS. Nel backup non viene mai cancellato nulla e le versioni precedenti dei file sono conservate per 3 mesi."
+
+msgid "‹ Retour"
+msgstr "‹ Indietro"
+
+msgid "« Reprendre » remet le fichier dans votre dossier ; s'il y est déjà, la copie porte la date, par exemple « Devis (hier).docx »."
+msgstr "«Recupera» rimette il file nella tua cartella; se c'è già, la copia porta la data, ad esempio «Preventivo (ieri).docx»."
 
 msgid "Outil de sécurité introuvable ({e})."
 msgstr "Strumento di sicurezza non trovato ({e})."
@@ -2674,4 +2881,22 @@ msgstr "Lingua sconosciuta."
 
 msgid "Clavier inconnu."
 msgstr "Tastiera sconosciuta."
+
+msgid "Démarrage automatique retiré"
+msgstr "Avvio automatico rimosso"
+
+msgid "Il ne se lancera plus. Il est gardé de côté dans {dossier}."
+msgstr "Non si avvierà più. È stato messo da parte in {dossier}."
+
+msgid "Démarrage automatique modifié"
+msgstr "Avvio automatico modificato"
+
+msgid "« {nom} » a changé : il se lance à l'ouverture de la session. Si vous n'y êtes pour rien, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)."
+msgstr "«{nom}» è cambiato: si avvia all'apertura della sessione. Se non sei stato tu, scegli «Rimuovi» e chiedi aiuto (Impostazioni → Informazioni su SoleOS → Segnala un problema)."
+
+msgid "Nouveau démarrage automatique"
+msgstr "Nuovo avvio automatico"
+
+msgid "« {nom} » se lancera désormais à l'ouverture de la session. Si vous ne l'avez pas installé vous-même, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)."
+msgstr "«{nom}» ora si avvierà all'apertura della sessione. Se non l'hai installato tu, scegli «Rimuovi» e chiedi aiuto (Impostazioni → Informazioni su SoleOS → Segnala un problema)."
 

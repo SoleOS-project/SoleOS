@@ -383,7 +383,14 @@ confirmer() {
   local a; a="$(slot_actif)"
   [ -n "$a" ] || exit 0
   confirmer_noyau
-  [ "$(valeur_env saved_entry)" = "$a" ] && exit 0
+  if [ "$(valeur_env saved_entry)" = "$a" ]; then
+    # (v1.3) Tout est validé (et pas d'essai de noyau en cours) : plus besoin de vérifier chaque
+    # minute jusqu'au prochain démarrage (batterie)
+    if ! grep -qwE '(soleos|flashos).noyau=essai' /proc/cmdline || [ "$(valeur_env noyau)" = recent ]; then
+      systemctl stop soleos-confirmer.timer >/dev/null 2>&1
+    fi
+    exit 0
+  fi
   # Démarrage d'essai : on ne valide que si l'interface SoleOS a bien démarré
   if pgrep -x plasmashell >/dev/null || pgrep -x labwc >/dev/null || [ -n "${SOLEOS_CONFIRMER_SANS_INTERFACE:-}" ]; then
     grub-editenv "$ENV_GRUB" set "saved_entry=$a"
@@ -448,6 +455,28 @@ maj_applis() {
   done
 }
 
+# (v1.3) Applications installées dans la boîte Debian (DBeaver…) : leurs correctifs de sécurité
+# aussi, sans rien demander. Seulement si l'utilisateur a une session ouverte (la boîte en a besoin).
+maj_boites() {
+  command -v distrobox >/dev/null || return 0
+  alimentation_suffisante || return 0
+  local h u uid c
+  for h in /home/*/.local/share/containers/storage/overlay-containers/containers.json; do
+    [ -f "$h" ] || continue
+    u="$(stat -c %U "$h")"; [ -n "$u" ] && [ "$u" != root ] || continue
+    uid="$(id -u "$u" 2>/dev/null)"; [ -n "$uid" ] && [ -d "/run/user/$uid" ] || continue
+    for c in soleos-debian flashos-debian; do
+      grep -qs "\"$c\"" "$h" || continue
+      dire "Mise à jour de la boîte Debian de $u…"
+      runuser -u "$u" -- env HOME="/home/$u" XDG_RUNTIME_DIR="/run/user/$uid" \
+        timeout 1800 distrobox enter "$c" -- sudo env DEBIAN_FRONTEND=noninteractive \
+        sh -c 'apt-get update -qq && apt-get -y -q -o Dpkg::Options::=--force-confold upgrade && apt-get clean' >> "$JOURNAL_MAJ" 2>&1 \
+        && dire "Boîte Debian de $u à jour." || dire "Mise à jour de la boîte Debian de $u : échec (réessai plus tard)."
+      break
+    done
+  done
+}
+
 nettoyer_maj() {
   mountpoint -q /run/soleos-maj/cible && umount -R -l /run/soleos-maj/cible
   mountpoint -q /run/soleos-maj/source && umount -l /run/soleos-maj/source
@@ -459,6 +488,7 @@ maj() {
   a="$(slot_actif)"; [ -n "$a" ] || { echo "Pas un SoleOS installé."; exit 0; }
   b="$(autre_slot "$a")"
   maj_applis
+  maj_boites
   if [ "$(valeur_env saved_entry)" != "$a" ]; then
     dire "Démarrage d'essai en cours sur $a : mise à jour reportée."; exit 0
   fi

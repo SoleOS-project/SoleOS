@@ -98,6 +98,7 @@ pub fn barre_magique(app: &gtk::Application) -> (gtk::Window, Vec<(&'static Appl
     colonne.append(&sep);
     let reglages = lanceur("reglages-tuile", &tr("Réglages"), petit);
     colonne.append(&reglages);
+    colonne.append(&sauvegarde(petit));
     colonne.append(&corbeille(petit));
     // SoleOS v1.0.1 : quand une fenêtre agrandie est devant, la barre recule (les fenêtres
     // prennent tout l'écran) ; une fine poignée invisible au bord gauche la fait revenir
@@ -280,6 +281,45 @@ pub fn magique_fenetres(agrandie: bool) {
             }
         }
     });
+}
+
+/// (v1.3) Sauvegarde, entre Réglages et la Corbeille : ouvre la petite app ; point orange sur
+/// l'icône quand il est temps de sauvegarder (plus de 2 semaines, ou aucune destination).
+/// Relu quand ses réglages changent, et toutes les heures (rien ne tourne en permanence).
+fn sauvegarde(petit: bool) -> gtk::Button {
+    let b = lanceur("sauvegarde", &tr("Sauvegarde"), petit);
+    let image = b.child().and_then(|c| c.first_child()).and_downcast::<gtk::Image>();
+    let maj: Rc<dyn Fn()> = {
+        let (b, image) = (b.clone(), image.clone());
+        Rc::new(move || {
+            let (abri, phrase) = crate::sauvegarde::etat();
+            if let Some(i) = &image {
+                icones::changer(i, if abri { "sauvegarde" } else { "sauvegarde-alerte" });
+            }
+            b.set_tooltip_text(Some(&format!("{}\n{}", tr("Sauvegarde"), phrase)));
+        })
+    };
+    maj();
+    {
+        let maj = maj.clone();
+        glib::timeout_add_seconds_local(3600, move || {
+            maj();
+            glib::ControlFlow::Continue
+        });
+    }
+    if let Some(d) = glib::user_config_dir().join("soleos").to_str().map(gio::File::for_path) {
+        if let Ok(m) = d.monitor_directory(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE) {
+            let maj = maj.clone();
+            m.connect_changed(move |_, f, _, _| {
+                if f.basename().is_some_and(|n| n.to_string_lossy().starts_with("sauvegarde")) {
+                    maj();
+                }
+            });
+            std::mem::forget(m);
+        }
+    }
+    b.connect_clicked(|_| lancer(&["soleos-accueil", "--sauvegarde"]));
+    b
 }
 
 /// Corbeille (v13.2), en bas de la barre magique : clic → ouverte dans Fichiers (« Restaurer ») ;

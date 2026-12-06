@@ -8,6 +8,10 @@ Never forces 100% volume.
 Differences from the fork's original: handles SIGTERM (DACs get muted on
 `systemctl stop`), survives codec errors / resume by reconnecting instead of
 dying, default poll interval 0.2 s.
+SoleOS v1.3 (battery): while no playback stream is open, only the PCM status
+files are polled (/proc/asound/cardN/pcm*p/sub*/status). They do not wake the
+codec, unlike reading codec#N (which powers it up every time, so the codec
+never reached runtime power-save and ~4 % CPU was spent parsing it).
 Usage: maintain-stream.py [interval_seconds]
 """
 import os, re, sys, time, struct, fcntl, glob, signal
@@ -18,15 +22,29 @@ def _stop(*_):
     STOP = True
 
 def find_hwdep():
-    for proc in sorted(glob.glob('/proc/asound/card[0-9]*/codec#*')):
+    for proc in sorted(glob.glob(os.path.join(ASOUND, 'card[0-9]*/codec#*'))):
         try:
             head = open(proc, errors='ignore').read(4000)
         except OSError:
             continue
         if 'SN6180' in head or 'Conexant' in head:
-            card = proc.split('/')[3].replace('card', '')
+            card = os.path.basename(os.path.dirname(proc)).replace('card', '')
             return f'/dev/snd/hwC{card}D0', proc
     return None, None
+
+ASOUND = os.environ.get('SOLEOS_ASOUND', '/proc/asound')
+
+def lecture_active(proc):
+    """True if a playback substream of this card is open (prepared/running/paused).
+    Reads only the small PCM status files: the codec stays asleep."""
+    carte = os.path.dirname(proc)
+    for st in glob.glob(os.path.join(carte, 'pcm*p', 'sub*', 'status')):
+        try:
+            if open(st, errors='ignore').read(200).strip() != 'closed':
+                return True
+        except OSError:
+            return True        # unsure: behave as before
+    return False
 
 PVERSION, VERB_WRITE = 0x80044810, 0xC0084811
 
@@ -81,6 +99,16 @@ def run_once(interval):
     last = None
     try:
         while not STOP:
+            # Nothing playing (every playback substream closed): don't touch the codec.
+            # The HDA driver may keep 0x11's stream tag after close (lazy cleanup), so the
+            # codec dump can't tell us it is idle: release the I2S DACs once, then just wait.
+            if not lecture_active(proc):
+                if last is None or last[0] != 0:
+                    mute_dacs(c)
+                    last = (0, 0, 0, True)
+                    print('idle - I2S DACs disconnected/muted', flush=True)
+                time.sleep(interval)
+                continue
             text = open(proc, errors='ignore').read()
             src = parse_node(text, '0x11')
             if src:

@@ -1,6 +1,90 @@
-SoleOS v1.2
+SoleOS v1.3
 Créé par Giuseppe D'Arco – © 2026 GDH
 Licence non commerciale (PolyForm Noncommercial 1.0.0 + autorisations supplémentaires) : voir LICENSE
+
+v1.3 : sauvegarde avec historique, sécurité, batterie, applications complètes
+-----------------------------------------------------------------------------
+  Corrections de la v1.2
+  - « Fermer la session » ferme toute la session (le menu S ne clignote plus) ; à l'ouverture,
+    les programmes restés d'une session précédente sont arrêtés.
+  - Copier/coller : plus besoin de copier deux fois (le gardien du presse-papiers n'écrase
+    plus une nouvelle copie).
+  - Mise à jour / réparation : la boîte Debian n'est plus cassée (propriétaires gardés).
+  - Applications .deb de la boîte Debian (DBeaver…) : leur vraie icône.
+  - Chuwi : le correctif du son ne réveille plus la puce son quand rien ne joue, même quand
+    la puce garde la trace d'une lecture terminée (python3 ne tourne plus à 4 %).
+  - Bureau : une icône ajoutée pendant que le bureau est ouvert se déplace ; petit journal
+    des icônes glissées dans soleos-diagnostic.
+  - Fenêtres Sauvegarde et Réglages : barre de titre avec _ □ × et leur propre icône dans
+    la barre du bas.
+
+  Batterie et démarrage
+  - Sur batterie : l'écran baisse à 40 % après 1 minute sans rien toucher (il revient au
+    moindre mouvement), puis l'ordinateur se met en veille après 20 minutes. Sur secteur :
+    rien ne change.
+  - Sur batterie : économie d'énergie du Wi-Fi et pas de « turbo » du processeur ; tout
+    revient au branchement du chargeur (et à chaque connexion Wi-Fi).
+  - Le contrôle « nouveau noyau » ne tourne plus toutes les minutes une fois le démarrage
+    validé.
+  - Pas de veille pendant une sauvegarde.
+  - soleos-diagnostic : parties « Énergie » (consommation, luminosité, Wi-Fi, programmes qui
+    travaillent le plus) et « Démarrage » (durée, étapes les plus lentes).
+
+  Nouveautés
+  - Sauvegarde : petite app dans la barre magique (entre Réglages et la Corbeille), état en
+    couleur (point orange quand il est temps de sauvegarder), « Sauvegarder » avec avancement,
+    « Restaurer » avec frise du temps (fichiers tels qu'ils étaient à chaque sauvegarde, repris
+    sans jamais écraser l'actuel). Anciennes versions gardées 3 mois : des documents chiffrés
+    par un rançongiciel ne remplacent plus les bons. « Destination et fréquence » : carte de la
+    destination avec « Changer… », alerte si la destination est la clé d'installation de SoleOS.
+  - Sécurité : gardien des démarrages automatiques (alerte « C'est moi, garder » / « Retirer »,
+    mise en quarantaine sans rien effacer) ; la boîte Debian est mise à jour avec le reste
+    (toutes les 12 h) ; rappel « Redémarrez quand vous voulez » si une mise à jour de sécurité
+    attend depuis plus de 7 jours ; soleos-diagnostic liste les services réseau ouverts.
+  - Applications complètes : DBeaver arrive avec les outils PostgreSQL, MySQL et SQLite ;
+    Visual Studio Code avec git, Python et les outils de compilation (pastille « ✦ Version
+    complète, avec ses outils »). Installées dans la boîte Debian, en un clic.
+  - Imprimantes : page « Propriétés » en couleurs (cartouches dessinées avec leur niveau,
+    orange quand une est presque vide ; papier, couleur ou noir et blanc, recto-verso,
+    qualité ; « Ouvrir la page de l'imprimante (réglages avancés) »).
+  - Bureau : icône du dossier personnel au prénom de l'utilisateur.
+  - Fichiers : Téléchargements et Documents triés par date (le plus récent en haut).
+  - Console : texte vert sur fond noir.
+  - Le compte peut LIRE le journal du système (rien modifier).
+  - Paquets ajoutés : cups-ipp-utils (encres), libglib2.0-bin (alertes).
+  - GitHub : README avec « Démarrage rapide », nouvelle capture de la Sauvegarde ; correctif
+    du son Chuwi rangé dans source/materiel/chuwi-son.
+
+  Après les essais de la v1.3-rc sur le Chuwi
+  - Batterie : 3 W au repos (écran à 32) au lieu de 5 à 6 W. Le processeur passe lui-même en
+    économie sur batterie (préférence « power ») et en « balance_performance » sur secteur,
+    même quand la gestion d'énergie de Debian échoue (cas du Chuwi) ; turbo coupé sur batterie
+    sur les cœurs qui l'acceptent.
+  - Autonomie réaliste dans Réglages → Batterie : moyenne des 10 dernières minutes, marge de
+    prudence, chiffre arrondi (« environ 4 h 45 » au lieu de « 7 h 41 »).
+  - Icônes des fichiers au logo du logiciel choisi (« Ouvrir avec… → Toujours »), comme Windows.
+  - Applications de l'espace Debian : vrai nom et vraie icône dans le menu (DBeaver).
+  - Boutique : les modules d'une autre application (clients PostgreSQL/MariaDB de DBeaver
+    Flathub) ne sont plus proposés.
+  - Barre du bas : vrai logo de Chrome, Firefox, Edge et Brave (Chromium, l'« Internet » de
+    SoleOS, garde le globe).
+  - Imprimantes : interrupteur « Rechercher les imprimantes à proximité » (éteint quand une
+    imprimante est ajoutée) ; plus jamais la même imprimante deux fois ; Propriétés qui restent
+    ouvertes ; bouton Test qui répond tout de suite (« ✓ Envoyée ») et une seule page en 30 s.
+  - Sauvegarde : plus de fausse alerte « clé d'installation » quand la destination n'est pas
+    branchée ; titre « Destination et fréquence ».
+  - Plus beau : barres de titre sombres avec _ □ × en pastilles (× rouge) ; pages des Réglages
+    avec en-tête (grande icône de couleur, titre, phrase) et cartes à petites icônes ; Batterie
+    avec jauge dessinée ; À propos en carte de visite (logo, version, vie privée, processeur,
+    mémoire, disque avec sa jauge) ; Date et heure avec grande horloge ; Code et verrouillage avec
+    encadré vert ou orange ; choix en vignettes (taille d'affichage, position du rail,
+    navigateur) ; Caméra et Bluetooth illustrés ; Applications en sombre, avec une page
+    d'accueil illustrée et des envies (Bureautique, Photos, Musique, Jeux) ; alerte du gardien
+    avec bandeau et bouclier ; boutons en pilules.
+  - Connu : dans « Mettre à jour SoleOS » depuis la clé, le pavé numérique ne tape pas le code ;
+    utilisez les chiffres du haut du clavier (avec Maj). À corriger dans la v1.3.1.
+
+  Tests : rapport de la v1.3 (banc) ; v1.3-rc validée sur le Chuwi (10 points, mesures).
 
 v1.2 : mise à jour depuis la clé, notifications, navigateur au choix
 --------------------------------------------------------------------------------------
@@ -179,9 +263,10 @@ Construction
 ------------
   1. Copier tout le contenu du paquet dans un même dossier de la VM Debian 13.
   2. En root :  bash construire-iso-soleos.sh
-  3. Résultat : SoleOS-v1.1.iso et SoleOS-v1.1.iso.sha256 dans le dossier personnel.
+  3. Résultat : SoleOS-<version>.iso et son .sha256 dans le dossier personnel.
 
-Passer un PC en SoleOS v1.1 : « Installer SoleOS » depuis la clé (le disque est effacé :
-sauvegardez d'abord vos fichiers). « Réparer » remet à neuf la version déjà installée.
+Passer un PC en SoleOS : depuis la clé, « Mettre à jour SoleOS » si SoleOS est déjà installé
+(tout est gardé), sinon « Installer SoleOS » (le disque est effacé : sauvegardez d'abord vos
+fichiers). « Réparer » remet à neuf la version déjà installée.
 
-GitHub : ne rien publier avant le dépôt de la marque SoleOS à l'INPI.
+Version stable.

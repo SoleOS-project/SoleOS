@@ -104,6 +104,8 @@ enum Genre {
     Lanceur,
     /// Adresse (réseau, site)
     Lien(String),
+    /// (v1.3) Dossier personnel de l'utilisateur (icône à son prénom, comme sous Windows)
+    Maison,
     Dossier,
     Fichier,
 }
@@ -128,6 +130,12 @@ fn lire(chemin: &Path) -> Option<Element> {
         let texte = std::fs::read_to_string(chemin).ok()?;
         let nom = champ(&texte, "Name").unwrap_or_else(|| nom_fichier.trim_end_matches(".desktop").to_string());
         let icone = champ(&texte, "Icon");
+        // (v1.3) Dossier personnel : au prénom de l'utilisateur (suit un changement de prénom),
+        // sauf s'il a été renommé (« Name= » écrit par Renommer)
+        if champ(&texte, "X-SoleOS-Maison").is_some() {
+            let nom = champ(&texte, "Name").unwrap_or_else(nom_maison);
+            return Some(Element { chemin: chemin.to_path_buf(), nom, genre: Genre::Maison, icone: None, raccourci: true });
+        }
         let genre = if let Some(id) = champ(&texte, "X-SoleOS-Appli").or_else(|| champ(&texte, "X-FlashOS-Appli")) {
             Genre::Appli(id)
         } else if champ(&texte, "Type").as_deref() == Some("Link") {
@@ -158,6 +166,7 @@ fn image_element(e: &Element) -> gtk::Image {
     match &e.genre {
         Genre::Dossier => return icones::image("fichiers", T),
         Genre::Lien(_) => return icones::image("r-filaire", T),
+        Genre::Maison => return icones::image("dossier-personne", T),
         Genre::Appli(_) | Genre::Lanceur => {
             if let Some(i) = &e.icone {
                 if i.starts_with('/') {
@@ -278,6 +287,8 @@ fn deplacer_position(ancien: &str, nouveau: &str) {
 pub struct Bureau {
     pub racine: gtk::Fixed,
     _moniteur: Option<gio::FileMonitor>,
+    /// (v1.3) /etc/passwd : le prénom a changé → nom de l'icône du dossier personnel
+    _moniteur_prenom: Option<gio::FileMonitor>,
     ouvrir_appli: Box<dyn Fn(&str)>,
     colonnes: u32,
     rangees: u32,
@@ -300,10 +311,13 @@ impl Bureau {
             .unwrap_or((1366, 768));
         let rangees = ((hauteur - 56 - 60) / 120).max(3) as u32;
         let colonnes = ((largeur - 118 - 40) / CASE_L).max(3) as u32;
+        creer_maison_une_fois();
         let moniteur = gio::File::for_path(dossier()).monitor_directory(gio::FileMonitorFlags::WATCH_MOVES, gio::Cancellable::NONE).ok();
+        let moniteur_prenom = gio::File::for_path("/etc/passwd").monitor_file(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE).ok();
         let b = Rc::new(Bureau {
             racine,
             _moniteur: moniteur,
+            _moniteur_prenom: moniteur_prenom,
             ouvrir_appli: Box::new(ouvrir_appli),
             colonnes,
             rangees,
@@ -323,7 +337,7 @@ impl Bureau {
             });
             b.racine.add_controller(depot);
         }
-        if let Some(m) = &b._moniteur {
+        for m in [&b._moniteur, &b._moniteur_prenom].into_iter().flatten() {
             let moi = Rc::downgrade(&b);
             // Plusieurs changements d'un coup : un seul rafraîchissement
             let prevu = Rc::new(std::cell::Cell::new(false));
@@ -346,8 +360,17 @@ impl Bureau {
 
     /// Met l'icône `nom` dans la case `case` ; celle qui y était prend l'ancienne place
     fn deplacer(self: &Rc<Self>, nom: &str, case: (u32, u32)) {
+        journal(&format!("lâchée : {nom} → case {case:?}"));
+        // (v1.3) Icône pas encore dans l'affichage en cours (ajoutée à l'instant) : on relit le dossier
+        if !self.cases.borrow().contains_key(nom) {
+            journal(&format!("inconnue de l'affichage, relecture du bureau : {nom}"));
+            self.remplir();
+        }
         let mut cases = self.cases.borrow().clone();
-        let Some(&avant) = cases.get(nom) else { return };
+        let Some(&avant) = cases.get(nom) else {
+            journal(&format!("refusée (absente du bureau) : {nom}"));
+            return;
+        };
         if avant == case {
             return;
         }
@@ -371,9 +394,10 @@ impl Bureau {
         // Applications d'abord, puis dossiers, puis fichiers ; par nom
         elements.sort_by_key(|e| {
             let rang = match e.genre {
-                Genre::Appli(_) | Genre::Lanceur => 0,
-                Genre::Lien(_) | Genre::Dossier => 1,
-                Genre::Fichier => 2,
+                Genre::Maison => 0,
+                Genre::Appli(_) | Genre::Lanceur => 1,
+                Genre::Lien(_) | Genre::Dossier => 2,
+                Genre::Fichier => 3,
             };
             (rang, e.nom.to_lowercase())
         });
@@ -396,6 +420,7 @@ impl Bureau {
             Genre::Lien(url) if !url.is_empty() && !url.starts_with("http") => crate::lancer(&["nautilus", "--new-window", url]),
             Genre::Lien(url) if !url.is_empty() => crate::lancer(&["gio", "open", url]),
             Genre::Lanceur => crate::lancer(&["gio", "launch", &e.chemin.to_string_lossy()]),
+            Genre::Maison => crate::lancer(&["nautilus", "--new-window", &glib::home_dir().to_string_lossy()]),
             _ => crate::lancer(&["gio", "open", &e.chemin.to_string_lossy()]),
         }
     }
@@ -426,7 +451,10 @@ impl Bureau {
             let glisser = gtk::DragSource::new();
             glisser.set_actions(gdk::DragAction::MOVE);
             let nom = format!("soleos-bureau:{}", nom_fichier(&e.chemin));
-            glisser.connect_prepare(move |_, _, _| Some(gdk::ContentProvider::for_value(&nom.to_value())));
+            glisser.connect_prepare(move |_, _, _| {
+                journal(&format!("glissée : {nom}"));
+                Some(gdk::ContentProvider::for_value(&nom.to_value()))
+            });
             let im = image.clone();
             glisser.connect_drag_begin(move |g, _| {
                 let p = gtk::WidgetPaintable::new(Some(&im));
@@ -523,6 +551,41 @@ impl Bureau {
         }
         crate::attacher_menu_contextuel(&b, &bulle);
         b.upcast()
+    }
+}
+
+/// (v1.3) Nom de l'icône du dossier personnel : le prénom (sinon « Dossier personnel »)
+fn nom_maison() -> String {
+    crate::systeme::prenom().unwrap_or_else(|| tr("Dossier personnel"))
+}
+
+/// (v1.3) Icône du dossier personnel posée une seule fois sur le bureau (comme « Mes documents »
+/// sous Windows) ; retirée par l'utilisateur, elle ne revient pas
+fn creer_maison_une_fois() {
+    let repere = glib::user_config_dir().join("soleos/icone-maison");
+    if repere.exists() {
+        return;
+    }
+    let f = dossier().join("soleos-dossier-personnel.desktop");
+    if !f.exists() {
+        let _ = std::fs::write(&f, "[Desktop Entry]\nType=Link\nX-SoleOS-Maison=true\nIcon=user-home\n");
+    }
+    let _ = std::fs::create_dir_all(repere.parent().unwrap_or(Path::new("/tmp")));
+    let _ = std::fs::write(&repere, "");
+}
+
+/// (v1.3) Petit journal des icônes glissées (assistance : « soleos-diagnostic ») :
+/// ~/.cache/soleos/bureau.log, jamais plus de 64 Ko
+fn journal(texte: &str) {
+    use std::io::Write;
+    let f = glib::user_cache_dir().join("soleos/bureau.log");
+    let _ = std::fs::create_dir_all(f.parent().unwrap_or(Path::new("/tmp")));
+    if std::fs::metadata(&f).map(|m| m.len() > 65536).unwrap_or(false) {
+        let _ = std::fs::rename(&f, f.with_extension("log.1"));
+    }
+    let heure = glib::DateTime::now_local().ok().and_then(|d| d.format("%F %T").ok()).map(|g| g.to_string()).unwrap_or_default();
+    if let Ok(mut o) = std::fs::OpenOptions::new().create(true).append(true).open(&f) {
+        let _ = writeln!(o, "{heure} {texte}");
     }
 }
 

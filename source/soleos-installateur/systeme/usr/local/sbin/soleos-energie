@@ -17,8 +17,32 @@ if [ "$secteur" = 1 ]; then profil=balanced; alpm=max_performance; else profil=p
 for h in /sys/class/scsi_host/host*/link_power_management_policy; do
   [ -w "$h" ] && echo "$alpm" > "$h" 2>/dev/null
 done
+# (v1.3) Wi-Fi : économie d'énergie sur batterie (réveils de la carte espacés), pleine vitesse
+# sur secteur. Réappliqué à chaque connexion (NetworkManager, 90-soleos-energie).
+if [ "$secteur" = 1 ]; then ps=off; boost=1; else ps=on; boost=0; fi
+for w in /sys/class/net/*/wireless; do
+  [ -d "$w" ] || continue
+  i="$(basename "$(dirname "$w")")"
+  iw dev "$i" set power_save "$ps" 2>/dev/null
+done
+# (v1.3) Processeur : pas d'accélération « turbo » sur batterie (Internet et bureautique ne
+# la sentent pas, la batterie si). Ancien et nouveau réglage du noyau ; certains processeurs
+# refusent sur une partie des cœurs (Chuwi : cœur 11) : on règle ceux qui acceptent.
+for f in /sys/devices/system/cpu/cpufreq/boost /sys/devices/system/cpu/cpu*/cpufreq/boost; do
+  [ -w "$f" ] && { echo "$boost" > "$f"; } 2>/dev/null
+done
+# Profil de Debian (power-profiles-daemon)
 for nom in org.freedesktop.UPower.PowerProfiles net.hadess.PowerProfiles; do
   chemin="/$(echo "$nom" | tr . /)"
-  busctl set-property "$nom" "$chemin" "$nom" ActiveProfile s "$profil" 2>/dev/null && exit 0
+  busctl set-property "$nom" "$chemin" "$nom" ActiveProfile s "$profil" 2>/dev/null && break
+done
+# (v1.3) Préférence d'énergie du processeur, réglée directement (après le profil de Debian) :
+# sur le Chuwi, power-profiles-daemon échoue (« boost » refusé sur un cœur) et laissait le
+# processeur sur « performance », sa préférence la plus gourmande, même sur batterie.
+if [ "$secteur" = 1 ]; then epp=balance_performance; else epp=power; fi
+for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do
+  [ -w "$f" ] || continue
+  grep -qw "$epp" "$(dirname "$f")/energy_performance_available_preferences" 2>/dev/null || continue
+  { echo "$epp" > "$f"; } 2>/dev/null
 done
 exit 0

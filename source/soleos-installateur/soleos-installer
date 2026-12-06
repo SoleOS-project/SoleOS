@@ -375,7 +375,8 @@ installer_systeme() {
   # Pas d'administrateur dans la version particulier (ANSSI : compte de tous les jours séparé
   # de l'administration). En cas de problème : outil de réparation.
   chroot "$CIBLE" gpasswd -d "$compte" sudo >/dev/null 2>&1
-  for g in audio video plugdev netdev render input lpadmin bluetooth scanner; do
+  # (v1.3) systemd-journal : LIRE le journal du système (démarrage, batterie, erreurs), sans rien modifier
+  for g in audio video plugdev netdev render input lpadmin bluetooth scanner systemd-journal; do
     chroot "$CIBLE" getent group "$g" >/dev/null && lancer chroot "$CIBLE" usermod -aG "$g" "$compte"
   done
   # Mot de passe : aucun pour l'instant (connexion automatique). Le code choisi au premier
@@ -383,7 +384,9 @@ installer_systeme() {
   lancer chroot "$CIBLE" usermod -p '!' "$compte"
   rm -f "$CIBLE/etc/sudoers.d/soleos-provisoire"
   [ "$garder" = 1 ] || touch "$CIBLE/home/$compte/.hushlogin"
-  chroot "$CIBLE" chown -R "$compte": "/home/$compte" 2>/dev/null
+  # (v1.3) Le dossier lui-même seulement : son contenu est déjà à l'utilisateur. Un « chown -R »
+  # cassait la boîte Debian (stockage des conteneurs : ses fichiers ont d'autres propriétaires)
+  chroot "$CIBLE" chown "$compte": "/home/$compte" 2>/dev/null
   chmod 700 "$CIBLE/home/$compte"
 
   # Réseaux Wi-Fi : conservés dans la partition des données

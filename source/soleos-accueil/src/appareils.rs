@@ -107,6 +107,11 @@ fn petit_bouton(texte: &str, classe: &str) -> gtk::Button {
 
 /// Ligne : icône, nom, détail en dessous, et des boutons à droite.
 fn ligne(icone: &str, nom: &str, detail: &str, actif: bool, boutons: &[gtk::Button]) -> gtk::Box {
+    ligne_avec_detail(icone, nom, detail, actif, boutons).0
+}
+
+/// Même ligne, avec son texte de détail (pour y afficher un message : « Page de test envoyée »…)
+fn ligne_avec_detail(icone: &str, nom: &str, detail: &str, actif: bool, boutons: &[gtk::Button]) -> (gtk::Box, gtk::Label) {
     let image = icones::image(icone, 20);
     let titre = gtk::Label::new(Some(&tr(nom)));
     titre.set_xalign(0.0);
@@ -116,13 +121,12 @@ fn ligne(icone: &str, nom: &str, detail: &str, actif: bool, boutons: &[gtk::Butt
     textes.set_hexpand(true);
     textes.set_valign(gtk::Align::Center);
     textes.append(&titre);
-    if !detail.is_empty() {
-        let d = gtk::Label::new(Some(&tr(detail)));
-        d.set_xalign(0.0);
-        d.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        d.add_css_class("texte-info");
-        textes.append(&d);
-    }
+    let d = gtk::Label::new(Some(&tr(detail)));
+    d.set_xalign(0.0);
+    d.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    d.add_css_class("texte-info");
+    d.set_visible(!detail.is_empty());
+    textes.append(&d);
     let l = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     l.add_css_class("appareil-ligne");
     if actif {
@@ -133,7 +137,7 @@ fn ligne(icone: &str, nom: &str, detail: &str, actif: bool, boutons: &[gtk::Butt
     for b in boutons {
         l.append(b);
     }
-    l
+    (l, d)
 }
 
 // =====================================================================
@@ -287,10 +291,59 @@ pub fn lire_imprimantes(chercher: bool) -> EtatImpression {
         let trouvees = sortie("lpinfo", &["--timeout", "8", "--include-schemes", "dnssd,usb,driverless", "-l", "-v"]).unwrap_or_default();
         etat.trouvees = analyser_lpinfo(&trouvees)
             .into_iter()
-            .filter(|t| !etat.installees.iter().any(|i| i.uri == t.uri))
+            .filter(|t| !etat.installees.iter().any(|i| meme_imprimante(i, t)))
             .collect();
     }
     etat
+}
+
+fn fichier_recherche() -> Option<std::path::PathBuf> {
+    std::env::var_os("HOME").map(|h| std::path::PathBuf::from(h).join(".config/soleos/recherche-imprimantes"))
+}
+
+/// Interrupteur « Rechercher les imprimantes à proximité » : choix retenu, sinon allumé tant
+/// qu'aucune imprimante n'est ajoutée
+pub fn recherche_active(aucune_imprimante: bool) -> bool {
+    match fichier_recherche().and_then(|f| std::fs::read_to_string(f).ok()).as_deref().map(str::trim) {
+        Some("1") => true,
+        Some("0") => false,
+        _ => aucune_imprimante,
+    }
+}
+
+fn retenir_recherche(oui: bool) {
+    if let Some(f) = fichier_recherche() {
+        if let Some(d) = f.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        let _ = std::fs::write(f, if oui { "1\n" } else { "0\n" });
+    }
+}
+
+/// (v1.3) Même imprimante, même si CUPS la connaît par deux adresses différentes
+/// (Chuwi : « ipp://BRW30C9AB7FE1D1.local:631/ipp/print » ajoutée, et
+/// « dnssd://Brother%20DCP-L3550CDW%20series._ipp._tcp.local/… » trouvée sur le réseau)
+pub fn meme_imprimante(i: &Imprimante, t: &Trouvee) -> bool {
+    if i.uri == t.uri {
+        return true;
+    }
+    // Nom de file donné à l'ajout (« Brother_DCP-L3550CDW_series », ou « …_2 » pour une deuxième)
+    let file = nom_file(&nom_lisible(t));
+    let nom = i.nom.as_str();
+    if nom.eq_ignore_ascii_case(&file)
+        || nom
+            .get(..file.len())
+            .is_some_and(|debut| debut.eq_ignore_ascii_case(&file) && nom[file.len()..].strip_prefix('_').is_some_and(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit())))
+    {
+        return true;
+    }
+    // Même machine sur le réseau (« BRW30C9AB7FE1D1.local »)
+    let hote = |u: &str| -> Option<String> {
+        let reste = u.split_once("://")?.1;
+        let h = reste.split(['/', '?']).next()?.split(':').next()?.to_lowercase();
+        (!h.is_empty() && !u.starts_with("dnssd://")).then_some(h)
+    };
+    matches!((hote(&i.uri), hote(&t.uri)), (Some(a), Some(b)) if a == b)
 }
 
 /// Ajoute une imprimante trouvée. Sans pilote si elle le permet, sinon pilote installé correspondant.
@@ -955,7 +1008,17 @@ pub struct Panneau {
     pile: gtk::Stack,
     // Imprimantes
     info_impr: gtk::Label,
-    liste_impr: gtk::Box,
+    /// (v1.3) Deux parties séparées : la recherche ne redessine jamais « Mes imprimantes »
+    liste_installees: gtk::Box,
+    liste_trouvees: gtk::Box,
+    info_trouvees: gtk::Label,
+    inter_recherche: gtk::Switch,
+    maj_recherche: std::cell::Cell<bool>,
+    recherche: std::cell::Cell<u32>,
+    /// Imprimante dont les Propriétés sont ouvertes (gardées ouvertes si la liste change)
+    ouverte: RefCell<Option<String>>,
+    /// Dernières pages de test (une seule toutes les 30 secondes par imprimante)
+    tests: RefCell<Vec<(String, std::time::Instant)>>,
     etat_impr: RefCell<EtatImpression>,
     // Bluetooth
     info_bt: gtk::Label,
@@ -995,23 +1058,39 @@ impl Panneau {
 
         // --- Imprimantes ---
         let page_impr = gtk::Box::new(gtk::Orientation::Vertical, 6);
-        page_impr.append(&etiquette(&tr("Imprimantes et scanner"), "nom-appareil"));
         let info_impr = etiquette("", "texte-info");
         let liste_impr = gtk::Box::new(gtk::Orientation::Vertical, 4);
+        let liste_installees = gtk::Box::new(gtk::Orientation::Vertical, 4);
+        let liste_trouvees = gtk::Box::new(gtk::Orientation::Vertical, 4);
+        // (v1.3) L'interrupteur de recherche dans sa carte, avec une icône
+        let entete_trouvees = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+        entete_trouvees.add_css_class("carte-recherche");
+        entete_trouvees.set_margin_top(10);
+        entete_trouvees.append(&icones::image("r-wifi", 34));
+        let titre_trouvees = etiquette(&tr("Rechercher les imprimantes à proximité"), "titre-rangee");
+        titre_trouvees.set_hexpand(true);
+        titre_trouvees.set_valign(gtk::Align::Center);
+        let inter_recherche = gtk::Switch::new();
+        inter_recherche.set_valign(gtk::Align::Center);
+        inter_recherche.set_tooltip_text(Some(&tr("Cherche les imprimantes branchées en USB ou sur le même réseau")));
+        entete_trouvees.append(&titre_trouvees);
+        entete_trouvees.append(&inter_recherche);
+        let info_trouvees = etiquette("", "texte-info");
+        info_trouvees.set_visible(false);
+        liste_impr.append(&liste_installees);
+        liste_impr.append(&entete_trouvees);
+        liste_impr.append(&info_trouvees);
+        liste_impr.append(&liste_trouvees);
         let defil = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
             .propagate_natural_height(true)
-            .max_content_height(360)
+            .max_content_height(480)
             .child(&liste_impr)
             .build();
         let bas = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        let actualiser = gtk::Button::with_label(&tr("↻ Rechercher"));
-        actualiser.add_css_class("menu");
         let numeriser = gtk::Button::with_label(&tr("Numériser un document"));
-        numeriser.add_css_class("menu");
-        numeriser.set_hexpand(true);
-        numeriser.set_halign(gtk::Align::End);
-        bas.append(&actualiser);
+        numeriser.add_css_class("pilule");
+        numeriser.set_halign(gtk::Align::Start);
         bas.append(&numeriser);
         page_impr.append(&info_impr);
         page_impr.append(&defil);
@@ -1024,14 +1103,12 @@ impl Panneau {
 
         // --- Bluetooth ---
         let page_bt = gtk::Box::new(gtk::Orientation::Vertical, 6);
-        let entete_bt = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        let t = etiquette(&tr("Bluetooth"), "nom-appareil");
-        t.set_hexpand(true);
+        // (v1.3) Interrupteur et état dans une carte (le titre est dans l'en-tête de la page)
+        let entete_bt = crate::reglages::carte_page();
         let inter_bt = gtk::Switch::new();
-        inter_bt.set_valign(gtk::Align::Center);
-        entete_bt.append(&t);
-        entete_bt.append(&inter_bt);
-        let info_bt = etiquette("", "texte-info");
+        let (r_bt, info_bt) = crate::reglages::rangee("r-bluetooth", "Bluetooth activé", "", Some(inter_bt.upcast_ref()));
+        info_bt.set_visible(true);
+        entete_bt.append(&r_bt);
         let liste_bt = gtk::Box::new(gtk::Orientation::Vertical, 4);
         let defil_bt = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
@@ -1040,9 +1117,10 @@ impl Panneau {
             .child(&liste_bt)
             .build();
         let chercher_bt = gtk::Button::with_label(&tr("↻ Rechercher des appareils"));
-        chercher_bt.add_css_class("menu");
+        chercher_bt.add_css_class("pilule");
+        chercher_bt.set_halign(gtk::Align::Start);
+        chercher_bt.set_margin_top(6);
         page_bt.append(&entete_bt);
-        page_bt.append(&info_bt);
         page_bt.append(&defil_bt);
         page_bt.append(&chercher_bt);
         if seule == "bluetooth" {
@@ -1050,11 +1128,14 @@ impl Panneau {
         }
 
         // --- Écran ---
-        let page_ecran = gtk::Box::new(gtk::Orientation::Vertical, 6);
-        page_ecran.append(&etiquette(&tr("Deuxième écran"), "nom-appareil"));
-        let info_ecran = etiquette("", "texte-info");
+        // (v1.3) Deuxième écran dans sa carte
+        let page_ecran = crate::reglages::carte_page();
+        let (r_ecran, info_ecran) = crate::reglages::rangee("r-ecran", "Deuxième écran", "", None);
+        info_ecran.set_visible(true);
+        r_ecran.add_css_class("dernier");
         let choix_ecran = gtk::Box::new(gtk::Orientation::Vertical, 4);
-        page_ecran.append(&info_ecran);
+        choix_ecran.add_css_class("bloc-carte");
+        page_ecran.append(&r_ecran);
         page_ecran.append(&choix_ecran);
         if seule == "ecran" {
             pile.add_titled(&page_ecran, Some("ecran"), &tr("Écran"));
@@ -1064,7 +1145,14 @@ impl Panneau {
             racine,
             pile: pile.clone(),
             info_impr,
-            liste_impr,
+            liste_installees,
+            liste_trouvees,
+            info_trouvees,
+            inter_recherche: inter_recherche.clone(),
+            maj_recherche: std::cell::Cell::new(false),
+            recherche: std::cell::Cell::new(0),
+            ouverte: RefCell::new(None),
+            tests: RefCell::new(Vec::new()),
             etat_impr: RefCell::new(EtatImpression::default()),
             info_bt,
             liste_bt,
@@ -1082,9 +1170,16 @@ impl Panneau {
         }));
 
         let moi = Rc::downgrade(&p);
-        actualiser.connect_clicked(move |_| {
-            if let Some(p) = moi.upgrade() {
-                p.actualiser_imprimantes(true);
+        inter_recherche.connect_active_notify(move |s| {
+            let Some(p) = moi.upgrade() else { return };
+            if p.maj_recherche.get() {
+                return;
+            }
+            retenir_recherche(s.is_active());
+            if s.is_active() {
+                p.lancer_recherche();
+            } else {
+                p.arreter_recherche();
             }
         });
         // NAPS2 (complet), sinon Simple Scan
@@ -1146,42 +1241,97 @@ impl Panneau {
 
     // ----- Imprimantes -----
     fn actualiser_imprimantes(self: &Rc<Self>, chercher: bool) {
-        // D'abord les imprimantes déjà ajoutées (immédiat), puis la recherche de nouvelles (quelques secondes)
+        // D'abord les imprimantes déjà ajoutées (immédiat), puis, si l'interrupteur est allumé,
+        // la recherche de nouvelles (quelques secondes) dans sa propre partie
         let moi = Rc::downgrade(self);
         en_fond(|| lire_imprimantes(false), move |etat| {
             let Some(p) = moi.upgrade() else { return };
             let service = etat.service;
-            p.afficher_imprimantes(etat);
-            if chercher && service {
-                p.info_impr.set_visible(true);
-                p.info_impr.set_label(&tr("Recherche d'autres imprimantes à proximité…"));
-                let moi = Rc::downgrade(&p);
-                en_fond(|| lire_imprimantes(true), move |etat| {
-                    if let Some(p) = moi.upgrade() {
-                        p.afficher_imprimantes(etat);
-                    }
-                });
+            let active = recherche_active(etat.installees.is_empty());
+            p.afficher_installees(etat);
+            p.maj_recherche.set(true);
+            p.inter_recherche.set_active(active);
+            p.maj_recherche.set(false);
+            // Pas de service d'impression : pas de recherche à proposer
+            if let Some(entete) = p.inter_recherche.parent() {
+                entete.set_visible(service);
+            }
+            if active && chercher && service {
+                p.lancer_recherche();
+            } else if !active {
+                p.arreter_recherche();
             }
         });
     }
 
-    fn afficher_imprimantes(self: &Rc<Self>, etat: EtatImpression) {
-        vider(&self.liste_impr);
+    fn lancer_recherche(self: &Rc<Self>) {
+        let n = self.recherche.get() + 1;
+        self.recherche.set(n);
+        self.info_trouvees.set_label(&tr("Recherche en cours (quelques secondes)…"));
+        self.info_trouvees.set_visible(true);
+        let moi = Rc::downgrade(self);
+        en_fond(|| lire_imprimantes(true), move |etat| {
+            let Some(p) = moi.upgrade() else { return };
+            // Recherche arrêtée ou relancée entre-temps : résultat ignoré
+            if p.recherche.get() != n || !p.inter_recherche.is_active() {
+                return;
+            }
+            let installees = p.etat_impr.borrow().installees.clone();
+            let trouvees: Vec<Trouvee> = etat.trouvees.into_iter().filter(|t| !installees.iter().any(|i| meme_imprimante(i, t))).collect();
+            p.afficher_trouvees(trouvees);
+        });
+    }
+
+    fn arreter_recherche(self: &Rc<Self>) {
+        self.recherche.set(self.recherche.get() + 1);
+        vider(&self.liste_trouvees);
+        self.info_trouvees.set_visible(false);
+        self.etat_impr.borrow_mut().trouvees.clear();
+    }
+
+    /// Message général de la page (service absent, aucune imprimante…)
+    fn message_general(&self, etat: &EtatImpression) {
         let message = if !etat.outil {
             tr("L'impression n'est pas installée sur ce système.")
         } else if !etat.service {
             tr("Le service d'impression ne répond pas.")
-        } else if etat.installees.is_empty() && etat.trouvees.is_empty() {
-            tr("Aucune imprimante trouvée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau, puis « Rechercher ».")
+        } else if etat.installees.is_empty() {
+            tr("Aucune imprimante ajoutée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau : elle apparaîtra ci-dessous.")
         } else {
             String::new()
         };
         self.info_impr.set_label(&message);
         self.info_impr.set_visible(!message.is_empty());
+    }
 
-        if !etat.installees.is_empty() {
-            self.liste_impr.append(&titre_section("Mes imprimantes"));
+    /// « Mes imprimantes » : redessiné seulement si la liste a changé (ajout, retrait, défaut, état)
+    fn afficher_installees(self: &Rc<Self>, etat: EtatImpression) {
+        self.message_general(&etat);
+        let identique = {
+            let e = self.etat_impr.borrow();
+            e.installees == etat.installees && self.liste_installees.first_child().is_some()
+        };
+        {
+            let mut e = self.etat_impr.borrow_mut();
+            e.outil = etat.outil;
+            e.service = etat.service;
+            e.installees = etat.installees.clone();
+            let installees = e.installees.clone();
+            e.trouvees.retain(|t| !installees.iter().any(|i| meme_imprimante(i, t)));
         }
+        if identique {
+            return;
+        }
+        // Une imprimante qui vient d'être ajoutée quitte la partie « Trouvées »
+        let trouvees = self.etat_impr.borrow().trouvees.clone();
+        if self.inter_recherche.is_active() && self.info_trouvees.label() != tr("Recherche en cours (quelques secondes)…") {
+            self.afficher_trouvees(trouvees);
+        }
+        vider(&self.liste_installees);
+        if etat.installees.is_empty() {
+            return;
+        }
+        self.liste_installees.append(&titre_section("Mes imprimantes"));
         for i in &etat.installees {
             let detail = if i.par_defaut { format!("{} · {}", i.etat, tr("par défaut")) } else { i.etat.clone() };
             let test = petit_bouton("Test", "");
@@ -1199,32 +1349,118 @@ impl Panneau {
                 });
                 boutons.push(defaut);
             }
+            // (v1.3) Propriétés : encres, réglages par défaut, informations (sous la ligne) ;
+            // restent ouvertes tant qu'on ne les ferme pas
+            let proprietes = petit_bouton("Propriétés", "");
+            boutons.push(proprietes.clone());
+            let details = crate::imprimante_proprietes::boite(&i.nom);
+            if self.ouverte.borrow().as_deref() == Some(i.nom.as_str()) {
+                crate::imprimante_proprietes::remplir(&details, &i.nom);
+                details.set_visible(true);
+            }
+            {
+                let (d, nom, moi) = (details.clone(), i.nom.clone(), Rc::downgrade(self));
+                proprietes.connect_clicked(move |_| {
+                    let ouvrir = !d.is_visible();
+                    if ouvrir {
+                        crate::imprimante_proprietes::remplir(&d, &nom);
+                    }
+                    d.set_visible(ouvrir);
+                    if let Some(p) = moi.upgrade() {
+                        *p.ouverte.borrow_mut() = ouvrir.then(|| nom.clone());
+                    }
+                });
+            }
             let retirer = petit_bouton("✕", "danger");
             retirer.set_tooltip_text(Some(&tr("Retirer cette imprimante")));
             boutons.push(retirer.clone());
-            let nom = i.nom.clone();
-            let moi = Rc::downgrade(self);
-            test.connect_clicked(move |_| {
-                let nom = nom.clone();
-                if let Some(p) = moi.upgrade() {
-                    p.action_impr(move || page_de_test(&nom).map(|_| tr("Page de test envoyée.")));
-                }
-            });
+            let (rangee, detail_l) = ligne_avec_detail("appareils", &i.nom.replace('_', " "), &detail, i.par_defaut, &boutons);
+            {
+                let (nom, moi, detail_l, detail) = (i.nom.clone(), Rc::downgrade(self), detail_l.clone(), detail.clone());
+                test.connect_clicked(move |b| {
+                    let Some(p) = moi.upgrade() else { return };
+                    p.page_de_test(b, &nom, &detail_l, &detail);
+                });
+            }
             let nom = i.nom.clone();
             let moi = Rc::downgrade(self);
             retirer.connect_clicked(move |_| {
                 let nom = nom.clone();
                 if let Some(p) = moi.upgrade() {
+                    if p.ouverte.borrow().as_deref() == Some(nom.as_str()) {
+                        *p.ouverte.borrow_mut() = None;
+                    }
                     p.action_impr(move || supprimer_imprimante(&nom).map(|_| String::new()));
                 }
             });
-            self.liste_impr.append(&ligne("appareils", &i.nom.replace('_', " "), &detail, i.par_defaut, &boutons));
+            self.liste_installees.append(&rangee);
+            self.liste_installees.append(&details);
         }
+    }
 
-        if !etat.trouvees.is_empty() {
-            self.liste_impr.append(&titre_section("Trouvées à proximité"));
+    /// Page de test : réponse immédiate sur le bouton, une seule page toutes les 30 secondes
+    fn page_de_test(self: &Rc<Self>, bouton: &gtk::Button, nom: &str, detail_l: &gtk::Label, detail: &str) {
+        let maintenant = std::time::Instant::now();
+        let recente = self.tests.borrow().iter().any(|(n, t)| n == nom && maintenant.duration_since(*t).as_secs() < 30);
+        let remettre = {
+            let (b, d, texte) = (bouton.downgrade(), detail_l.downgrade(), detail.to_string());
+            move || {
+                if let (Some(b), Some(d)) = (b.upgrade(), d.upgrade()) {
+                    b.set_label(&tr("Test"));
+                    b.remove_css_class("envoye");
+                    b.set_sensitive(true);
+                    d.set_label(&texte);
+                    d.remove_css_class("message-succes");
+                }
+            }
+        };
+        if recente {
+            detail_l.set_label(&tr("Page de test déjà envoyée : regardez l'imprimante (elle peut mettre un moment)."));
+            gtk::glib::timeout_add_local_once(std::time::Duration::from_secs(6), remettre);
+            return;
         }
-        for t in &etat.trouvees {
+        self.tests.borrow_mut().retain(|(n, _)| n != nom);
+        self.tests.borrow_mut().push((nom.to_string(), maintenant));
+        bouton.set_sensitive(false);
+        bouton.set_label(&tr("Envoi…"));
+        let (b, d, n, moi) = (bouton.downgrade(), detail_l.downgrade(), nom.to_string(), Rc::downgrade(self));
+        en_fond(
+            {
+                let n = n.clone();
+                move || page_de_test(&n)
+            },
+            move |r| {
+                let (Some(b), Some(d)) = (b.upgrade(), d.upgrade()) else { return };
+                match r {
+                    Ok(_) => {
+                        b.set_label(&tr("✓ Envoyée"));
+                        b.add_css_class("envoye");
+                        d.set_label(&tr("Page de test envoyée à l'imprimante."));
+                        d.add_css_class("message-succes");
+                    }
+                    Err(e) => {
+                        if let Some(p) = moi.upgrade() {
+                            p.tests.borrow_mut().retain(|(x, _)| x != &n);
+                        }
+                        b.set_label(&tr("Test"));
+                        d.set_label(&trv("Échec : {e}", &[("e", &if e.is_empty() { tr("erreur inconnue") } else { e })]));
+                    }
+                }
+                gtk::glib::timeout_add_local_once(std::time::Duration::from_secs(6), remettre);
+            },
+        );
+    }
+
+    /// « Trouvées à proximité » (partie de l'interrupteur de recherche)
+    fn afficher_trouvees(self: &Rc<Self>, trouvees: Vec<Trouvee>) {
+        vider(&self.liste_trouvees);
+        self.info_trouvees.set_label(&if trouvees.is_empty() {
+            tr("Aucune autre imprimante à proximité.")
+        } else {
+            String::new()
+        });
+        self.info_trouvees.set_visible(trouvees.is_empty());
+        for t in &trouvees {
             let ajouter = petit_bouton("Ajouter", "principal");
             let detail = if t.uri.starts_with("usb://") { n_("Branchée en USB") } else { n_("Sur le réseau") };
             let t2 = t.clone();
@@ -1265,12 +1501,12 @@ impl Panneau {
                 });
                 let _ = pause;
             });
-            self.liste_impr.append(&ligne("appareils", &nom_lisible(t), detail, false, &[ajouter]));
+            self.liste_trouvees.append(&ligne("appareils", &nom_lisible(t), detail, false, &[ajouter]));
         }
-        *self.etat_impr.borrow_mut() = etat;
+        self.etat_impr.borrow_mut().trouvees = trouvees;
     }
 
-    /// Lance une action d'impression en fond, puis rafraîchit en affichant le résultat.
+    /// Lance une action d'impression en fond, puis met « Mes imprimantes » à jour avec le résultat.
     fn action_impr(self: &Rc<Self>, travail: impl FnOnce() -> Result<String, String> + Send + 'static) {
         let moi = Rc::downgrade(self);
         en_fond(
@@ -1280,11 +1516,7 @@ impl Panneau {
             },
             move |(r, etat)| {
                 let Some(p) = moi.upgrade() else { return };
-                let mut etat = etat;
-                // On garde la liste des imprimantes trouvées (sans relancer une recherche)
-                let anciennes = p.etat_impr.borrow().trouvees.clone();
-                etat.trouvees = anciennes.into_iter().filter(|t| !etat.installees.iter().any(|i| i.uri == t.uri)).collect();
-                p.afficher_imprimantes(etat);
+                p.afficher_installees(etat);
                 let message = match r {
                     Ok(m) => m,
                     Err(e) => trv("Échec : {e}", &[("e", &if e.is_empty() { tr("erreur inconnue") } else { e })]),
@@ -1415,6 +1647,10 @@ impl Panneau {
     fn afficher_ecran(self: &Rc<Self>) {
         vider(&self.choix_ecran);
         let sorties = lire_ecrans();
+        self.choix_ecran.set_visible(sorties.len() >= 2);
+        if let Some(r) = self.choix_ecran.prev_sibling() {
+            if sorties.len() >= 2 { r.remove_css_class("dernier") } else { r.add_css_class("dernier") }
+        }
         if sorties.len() < 2 {
             self.info_ecran.set_label(&tr("Un seul écran. Branchez un écran ou un vidéoprojecteur : l'image y sera dupliquée automatiquement."));
             return;
@@ -1495,6 +1731,22 @@ pub fn diagnostic(args: &[String]) -> i32 {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn meme_imprimante_deux_adresses() {
+        // Le doublon du Chuwi (2 décembre 2026)
+        let i = Imprimante { nom: "Brother_DCP-L3550CDW_series".into(), uri: "ipp://BRW30C9AB7FE1D1.local:631/ipp/print".into(), etat: String::new(), par_defaut: true };
+        let t = Trouvee { uri: "dnssd://Brother%20DCP-L3550CDW%20series._ipp._tcp.local/?uuid=e3248000-80ce-11db-8000-b4220019becf".into(), info: "Brother DCP-L3550CDW series".into(), modele: "Brother DCP-L3550CDW series".into(), id: String::new() };
+        assert!(meme_imprimante(&i, &t));
+        // deuxième file de la même imprimante (« …_2 »), même machine par une autre adresse
+        assert!(meme_imprimante(&Imprimante { nom: "Brother_DCP-L3550CDW_series_2".into(), ..i.clone() }, &t));
+        let t2 = Trouvee { uri: "ipps://BRW30C9AB7FE1D1.local:443/ipp/print".into(), info: "Autre nom".into(), ..t.clone() };
+        assert!(meme_imprimante(&i, &t2));
+        // une autre imprimante reste proposée
+        let autre = Trouvee { uri: "dnssd://HP%20LaserJet._ipp._tcp.local/".into(), info: "HP LaserJet".into(), modele: "HP LaserJet".into(), id: String::new() };
+        assert!(!meme_imprimante(&i, &autre));
+        assert!(!meme_imprimante(&Imprimante { nom: "Brother_DCP-L3550CDW_series_bureau".into(), uri: "usb://x".into(), ..i }, &autre));
+    }
+
     use super::*;
 
     #[test]

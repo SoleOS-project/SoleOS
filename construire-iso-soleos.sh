@@ -6,7 +6,7 @@
 #      bash construire-iso-soleos.sh
 #  À placer dans le même dossier : soleos-accueil, soleos-applications, soleos-installateur, soleos-bluetooth,
 #  soleos-installer, soleos-systeme, soleos-securite, et les dossiers « fonds », « craft », « polices »
-#  et « locale » (traductions : anglais, italien, espagnol, allemand, chinois), et « chuwi-son »
+#  et « locale » (traductions : anglais, italien, espagnol, allemand, chinois), et « source/materiel/chuwi-son »
 #  (haut-parleurs du Chuwi CoreBook Air Plus, facultatif).
 #
 #  SoleOS – créé par Giuseppe D'Arco – © 2026 GDH
@@ -22,7 +22,7 @@
 set -euo pipefail
 export PATH="/usr/local/sbin:/usr/sbin:/sbin:$PATH"
 
-VERSION_SOLEOS="v1.2"   # affichée dans SoleOS (menu ⏻) et dans le nom de l'ISO
+VERSION_SOLEOS="v1.3"   # affichée dans SoleOS (menu ⏻) et dans le nom de l'ISO
 ESPACE_NECESSAIRE=15   # en Go
 DOSSIER_SCRIPT="$(cd "$(dirname "$0")" && pwd)"
 UTILISATEUR="$(id -nu 1000 2>/dev/null || echo root)"
@@ -187,10 +187,12 @@ power-profiles-daemon thermald
 locales console-setup keyboard-configuration sudo
 # Mémoire compressée (PC à 4 Go)
 systemd-zram-generator
+# (v1.3) gdbus (alertes du gardien des démarrages automatiques), gio (tri des dossiers)
+libglib2.0-bin
 # Heure exacte par Internet ; touches volume, luminosité, lecture
 systemd-timesyncd brightnessctl playerctl
 # Imprimantes (sans pilote : réseau et USB) et scanners
-cups cups-client cups-filters ipp-usb avahi-daemon libnss-mdns printer-driver-gutenprint printer-driver-hpcups
+cups cups-client cups-ipp-utils cups-filters ipp-usb avahi-daemon libnss-mdns printer-driver-gutenprint printer-driver-hpcups
 # (v13) Tous les pilotes d'impression libres de Debian (Brother, Epson, Samsung, Ricoh, Kyocera…), HP complet
 printer-driver-all hplip
 sane-airscan
@@ -256,13 +258,16 @@ fi
 #  Haut-parleurs du Chuwi CoreBook Air Plus (codec Conexant SN6180, sous-système 0x20147054) :
 #  l'amplificateur n'est pas démarré par Linux. Correctif « Chuwi-CoreBook-Air-Audio-Fix »
 #  (licence MIT, github.com/avrora13377/Chuwi-CoreBook-Air-Audio-Fix). Ne fait rien sur les autres PC.
-if [ -d "$DOSSIER_SCRIPT/chuwi-son" ]; then
+# (v1.3) rangé dans source/materiel/ ; ancien emplacement (à la racine) accepté aussi
+CHUWI_SON="$DOSSIER_SCRIPT/source/materiel/chuwi-son"
+[ -d "$CHUWI_SON" ] || CHUWI_SON="$DOSSIER_SCRIPT/chuwi-son"
+if [ -d "$CHUWI_SON" ]; then
   L=/usr/local/lib/corebook-audio
-  install -D -m 755 "$DOSSIER_SCRIPT/chuwi-son/pa-bringup.py" "$I$L/pa-bringup.py"
-  install -D -m 755 "$DOSSIER_SCRIPT/chuwi-son/maintain-stream.py" "$I$L/maintain-stream.py"
-  install -D -m 755 "$DOSSIER_SCRIPT/chuwi-son/speaker-restore.sh" "$I$L/speaker-restore.sh"
-  install -D -m 644 "$DOSSIER_SCRIPT/chuwi-son/firmware/pa8022_fw.hex" "$I$L/firmware/pa8022_fw.hex"
-  install -D -m 644 "$DOSSIER_SCRIPT/chuwi-son/LICENSE" "$I/usr/share/doc/soleos/chuwi-son/LICENSE"
+  install -D -m 755 "$CHUWI_SON/pa-bringup.py" "$I$L/pa-bringup.py"
+  install -D -m 755 "$CHUWI_SON/maintain-stream.py" "$I$L/maintain-stream.py"
+  install -D -m 755 "$CHUWI_SON/speaker-restore.sh" "$I$L/speaker-restore.sh"
+  install -D -m 644 "$CHUWI_SON/firmware/pa8022_fw.hex" "$I$L/firmware/pa8022_fw.hex"
+  install -D -m 644 "$CHUWI_SON/LICENSE" "$I/usr/share/doc/soleos/chuwi-son/LICENSE"
   cat > "$I$L/est-airplus" <<'FINCHUWI'
 #!/bin/sh
 # Vrai seulement sur le Chuwi CoreBook Air Plus (sous-système audio 0x20147054)
@@ -341,7 +346,7 @@ exit 0
 FINCHUWI
   chmod 755 "$I/usr/lib/systemd/system-sleep/soleos-chuwi-son"
 else
-  echo "ATTENTION : dossier « chuwi-son » absent, pas de correctif son pour le Chuwi CoreBook Air Plus."
+  echo "ATTENTION : dossier « source/materiel/chuwi-son » absent, pas de correctif son pour le Chuwi CoreBook Air Plus."
 fi
 echo "$VERSION_SOLEOS" > "$I/etc/soleos-version"
 # >>> FICHIERS SYSTEME (générés depuis soleos-installateur/systeme : ne pas modifier ici)
@@ -351,6 +356,15 @@ cat > "$I/etc/NetworkManager/conf.d/soleos-wifi.conf" <<'FINSYS'
 # elle divise le débit par 5 à 10 pour un gain d'autonomie minime.
 [connection]
 wifi.powersave = 2
+FINSYS
+mkdir -p "$I/etc/NetworkManager/dispatcher.d"
+cat > "$I/etc/NetworkManager/dispatcher.d/90-soleos-energie" <<'FINSYS'
+#!/bin/sh
+# SoleOS (v1.3) : à chaque connexion Wi-Fi, l'économie d'énergie de la carte est réappliquée
+# (sur batterie : activée ; sur secteur : désactivée). Voir /usr/local/sbin/soleos-energie.
+[ "$2" = up ] || exit 0
+[ -d "/sys/class/net/$1/wireless" ] || exit 0
+exec /usr/local/sbin/soleos-energie
 FINSYS
 mkdir -p "$I/etc/chromium.d"
 cat > "$I/etc/chromium.d/soleos" <<'FINSYS'
@@ -851,6 +865,54 @@ cat > "$I/etc/systemd/user.conf.d/90-soleos-arret.conf" <<'FINSYS'
 DefaultTimeoutStopSec=15s
 FINSYS
 mkdir -p "$I/etc/systemd/user"
+cat > "$I/etc/systemd/user/soleos-gardien.path" <<'FINSYS'
+# SoleOS (v1.3) : gardien des démarrages automatiques, relancé quand ces endroits changent
+# (démarré avec la session, voir /etc/xdg/labwc/autostart ; rien ne tourne en permanence)
+[Unit]
+Description=SoleOS : surveille les démarrages automatiques de la session
+
+[Path]
+PathChanged=%h/.config/autostart
+PathChanged=%h/.config/systemd/user
+PathChanged=%h/.config/labwc
+PathChanged=%h/.config/environment.d
+PathChanged=%h/.bashrc
+PathChanged=%h/.profile
+PathChanged=%h/.bash_profile
+Unit=soleos-gardien.service
+FINSYS
+mkdir -p "$I/etc/systemd/user"
+cat > "$I/etc/systemd/user/soleos-gardien.service" <<'FINSYS'
+[Unit]
+Description=SoleOS : gardien des démarrages automatiques
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/local/bin/soleos-gardien-demarrage
+FINSYS
+mkdir -p "$I/etc/systemd/user"
+cat > "$I/etc/systemd/user/soleos-icones-types.path" <<'FINSYS'
+# SoleOS (v1.3) : icônes des fichiers au logo du logiciel choisi (« Ouvrir avec… → Toujours »),
+# refaites seulement quand les choix de l'utilisateur changent (rien ne tourne en permanence)
+[Unit]
+Description=SoleOS : icônes des fichiers selon le logiciel choisi
+
+[Path]
+PathChanged=%h/.config/mimeapps.list
+Unit=soleos-icones-types.service
+FINSYS
+mkdir -p "$I/etc/systemd/user"
+cat > "$I/etc/systemd/user/soleos-icones-types.service" <<'FINSYS'
+[Unit]
+Description=SoleOS : icônes des fichiers selon le logiciel choisi
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/local/bin/soleos-accueil --icones-types
+FINSYS
+mkdir -p "$I/etc/systemd/user"
 cat > "$I/etc/systemd/user/soleos-session.target" <<'FINSYS'
 # SoleOS : session graphique (labwc) déclarée à systemd, pour les services qui l'attendent
 # (portail GNOME : boîtes « Ouvrir / Enregistrer » de Nautilus, fond d'écran)
@@ -921,17 +983,197 @@ org.freedesktop.impl.portal.Screenshot=wlr
 org.freedesktop.impl.portal.Wallpaper=soleos
 FINSYS
 mkdir -p "$I/usr/local/bin"
+cat > "$I/usr/local/bin/soleos-gardien-demarrage" <<'FINSYS'
+#!/bin/bash
+# =====================================================================
+#  SoleOS (v1.3) – gardien des démarrages automatiques
+#  © 2026 GDH – créé par Giuseppe D'Arco – LicenseRef-SoleOS
+#
+#  Un programme malveillant lancé par l'utilisateur ne peut pas toucher au système (lecture
+#  seule, pas d'administrateur), mais il peut se cacher dans le dossier personnel pour se
+#  relancer à chaque ouverture de session. Ce gardien prévient l'utilisateur quand un
+#  démarrage automatique apparaît ou change. Il ne bloque rien et ne tourne pas en
+#  permanence : lancé à l'ouverture de la session et quand ces dossiers changent
+#  (soleos-gardien.path). Première fois : l'existant est noté, sans alerte.
+#  Journal : ~/.cache/soleos/gardien.log (repris par soleos-diagnostic).
+#  (v1.3) L'alerte propose « C'est moi » ou « Retirer » : le démarrage automatique est alors
+#  mis de côté (quarantaine, rien n'est effacé) :
+#    soleos-gardien-demarrage --retirer <fichier>
+# =====================================================================
+set -uo pipefail
+SOLEOS_LANGUE_CODE="${SOLEOS_LANGUE_CODE:-$(cat /run/soleos/langue 2>/dev/null || true)}"
+t() {
+  local m="$1" loc="" lang=""; shift
+  case "$SOLEOS_LANGUE_CODE" in
+    en) loc=en_US.UTF-8 lang=en ;; it) loc=it_IT.UTF-8 lang=it ;; es) loc=es_ES.UTF-8 lang=es ;;
+    de) loc=de_DE.UTF-8 lang=de ;; zh) loc=zh_CN.UTF-8 lang=zh_CN ;;
+  esac
+  if [ -n "$loc" ] && command -v gettext >/dev/null 2>&1; then
+    m="$(LC_ALL="$loc" LANGUAGE="$lang" TEXTDOMAIN=soleos gettext -- "$m" 2>/dev/null || printf '%s' "$m")"
+  fi
+  while [ $# -ge 2 ]; do m="${m//\{$1\}/$2}"; shift 2; done
+  printf '%s' "$m"
+}
+
+ETAT="${XDG_STATE_HOME:-$HOME/.local/state}/soleos/gardien-demarrage"
+JOURNAL="${XDG_CACHE_HOME:-$HOME/.cache}/soleos/gardien.log"
+C="${XDG_CONFIG_HOME:-$HOME/.config}"
+mkdir -p "$(dirname "$ETAT")" "$(dirname "$JOURNAL")"
+
+# Empreinte de chaque endroit d'où un programme peut se lancer tout seul
+releve() {
+  local f
+  for f in "$C"/autostart/* "$C"/labwc/autostart "$C"/environment.d/* \
+           "$HOME"/.bashrc "$HOME"/.profile "$HOME"/.bash_profile "$HOME"/.bash_login "$HOME"/.xprofile "$HOME"/.xsessionrc; do
+    [ -f "$f" ] && printf '%s\t%s\n' "$f" "$(sha256sum < "$f" | cut -c1-16)"
+  done
+  # Services de l'utilisateur (fichiers et liens d'activation)
+  [ -d "$C/systemd/user" ] && find "$C/systemd/user" -mindepth 1 \( -type f -o -type l \) 2>/dev/null | sort | while read -r f; do
+    printf '%s\t%s\n' "$f" "$( { readlink "$f"; [ -f "$f" ] && cat "$f"; } 2>/dev/null | sha256sum | cut -c1-16)"
+  done
+  # Environnement de la session : seul le clavier y est écrit par SoleOS
+  f="$C/labwc/environment"
+  [ -f "$f" ] && grep -v '^\(XKB_DEFAULT_[A-Z]*=\|#\|$\)' "$f" | grep -q . \
+    && printf '%s\t%s\n' "$f" "$(grep -v '^XKB_DEFAULT_' "$f" | sha256sum | cut -c1-16)"
+  true
+}
+
+# Nom lisible : « Name= » d'un lanceur, sinon le nom du fichier
+nom_de() {
+  local n=""
+  case "$1" in *.desktop) n="$(sed -n 's/^Name=//p' "$1" 2>/dev/null | head -1)" ;; esac
+  printf '%s' "${n:-$(basename "$1")}"
+}
+
+notifier() {  # titre texte
+  gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify "SoleOS" 0 "dialog-warning" "$1" "$2" "[]" "{}" 0 >/dev/null 2>&1 \
+    || notify-send -i dialog-warning "$1" "$2" 2>/dev/null || true
+}
+
+prevenir() {  # titre texte fichier : fenêtre « C'est moi » / « Retirer » (sinon une simple bulle)
+  printf '%s %s : %s\n' "$(date '+%F %T')" "$1" "$2" >> "$JOURNAL"
+  soleos-accueil --alerte-demarrage "$3" "$1" "$2" 2>/dev/null || notifier "$1" "$2"
+}
+
+# Met de côté un démarrage automatique (dans ~/.local/share/soleos/quarantaine/<date>/…,
+# même chemin qu'avant : on peut le remettre à la main). Fichiers indispensables (.bashrc,
+# .profile) : remplacés par ceux d'origine ; environnement : seul le clavier est gardé.
+retirer() {
+  local f="$1" q rel unite l
+  case "$f" in "$HOME"/*) ;; *) echo "Hors du dossier personnel : $f" >&2; return 1 ;; esac
+  [ -e "$f" ] || [ -L "$f" ] || return 0
+  rel="${f#"$HOME"/}"
+  q="${XDG_DATA_HOME:-$HOME/.local/share}/soleos/quarantaine/$(date +%Y-%m-%d_%H%M%S)"
+  mkdir -p "$q/$(dirname "$rel")" || return 1
+  case "$f" in
+    "$HOME"/.bashrc|"$HOME"/.profile)
+      cp -a "$f" "$q/$rel" || return 1
+      cp "/etc/skel/$(basename "$f")" "$f" 2>/dev/null || : > "$f" ;;
+    "$C"/labwc/environment)
+      cp -a "$f" "$q/$rel" || return 1
+      grep '^XKB_DEFAULT_' "$q/$rel" > "$f" ;;
+    "$C"/systemd/user/*)
+      unite="$(basename "$f")"
+      systemctl --user disable --now "$unite" >/dev/null 2>&1
+      # Liens d'activation vers ce service (…/default.target.wants/x.service)
+      find "$C/systemd/user" -type l -name "$unite" 2>/dev/null | while read -r l; do
+        mkdir -p "$q/$(dirname "${l#"$HOME"/}")" && mv "$l" "$q/${l#"$HOME"/}"
+      done
+      [ -e "$f" ] || [ -L "$f" ] && mv "$f" "$q/$rel" ;;
+    *) mv "$f" "$q/$rel" ;;
+  esac
+  printf '%s retiré (quarantaine) : %s → %s\n' "$(date '+%F %T')" "$f" "$q" >> "$JOURNAL"
+  # L'état suit (pas de nouvelle alerte pour ce retrait)
+  releve | sort > "$ETAT"
+  notifier "$(t "Démarrage automatique retiré")" "$(t "Il ne se lancera plus. Il est gardé de côté dans {dossier}." dossier "$q")"
+}
+
+if [ "${1:-}" = --retirer ]; then
+  [ -n "${2:-}" ] || exit 1
+  retirer "$2"; exit $?
+fi
+
+actuel="$(releve | sort)"
+if [ ! -f "$ETAT" ]; then
+  printf '%s\n' "$actuel" > "$ETAT"; exit 0
+fi
+ancien="$(cat "$ETAT")"
+printf '%s\n' "$actuel" > "$ETAT"
+# Nouveaux ou modifiés (les retraits ne sont pas signalés)
+nouveaux="$(comm -13 <(printf '%s\n' "$ancien" | sort) <(printf '%s\n' "$actuel" | sort) | cut -f1)"
+[ -n "$nouveaux" ] || exit 0
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  if printf '%s\n' "$ancien" | cut -f1 | grep -qxF "$f"; then
+    prevenir "$(t "Démarrage automatique modifié")" "$(t "« {nom} » a changé : il se lance à l'ouverture de la session. Si vous n'y êtes pour rien, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)." nom "$(nom_de "$f")")" "$f"
+  else
+    prevenir "$(t "Nouveau démarrage automatique")" "$(t "« {nom} » se lancera désormais à l'ouverture de la session. Si vous ne l'avez pas installé vous-même, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)." nom "$(nom_de "$f")")" "$f"
+  fi
+  printf '    %s\n' "$f" >> "$JOURNAL"
+done <<< "$nouveaux"
+exit 0
+FINSYS
+mkdir -p "$I/usr/local/bin"
+cat > "$I/usr/local/bin/soleos-repos-ecran" <<'FINSYS'
+#!/bin/sh
+# SoleOS (v1.3) : écran au repos sur batterie.
+#   soleos-repos-ecran baisser   luminosité ramenée à 40 % de l'actuelle (jamais sous 5 %)
+#   soleos-repos-ecran remettre  luminosité d'avant, tout de suite
+#   soleos-repos-ecran veille    mise en veille (après 20 minutes sans rien faire)
+# Sur secteur : rien. Aucune question, aucun réglage à faire.
+F="${XDG_RUNTIME_DIR:-/tmp}/soleos-luminosite-repos"
+sur_batterie() {
+  s=0; b=0
+  for d in "${SOLEOS_SYS_ALIM:-/sys/class/power_supply}"/*; do
+    [ -f "$d/type" ] || continue
+    case "$(cat "$d/type")" in
+      Mains|USB|USB_C|USB_PD) [ "$(cat "$d/online" 2>/dev/null)" = 1 ] && s=1 ;;
+      Battery) [ "$(cat "$d/scope" 2>/dev/null)" = Device ] || b=1 ;;
+    esac
+  done
+  [ "$b" = 1 ] && [ "$s" = 0 ]
+}
+case "${1:-}" in
+  baisser)
+    sur_batterie || exit 0
+    l="$(brightnessctl -m 2>/dev/null | head -1)"; [ -n "$l" ] || exit 0
+    actuel="$(echo "$l" | cut -d, -f3)"; max="$(echo "$l" | cut -d, -f5)"
+    [ -n "$actuel" ] && [ -n "$max" ] && [ "$max" -gt 0 ] || exit 0
+    cible=$((actuel * 40 / 100)); mini=$((max * 5 / 100)); [ "$mini" -lt 1 ] && mini=1
+    [ "$cible" -lt "$mini" ] && cible=$mini
+    [ "$cible" -lt "$actuel" ] || exit 0
+    echo "$actuel" > "$F"
+    brightnessctl -q set "$cible" ;;
+  veille)
+    sur_batterie || exit 0
+    systemctl suspend ;;
+  remettre)
+    [ -f "$F" ] || exit 0
+    v="$(cat "$F")"; rm -f "$F"
+    case "$v" in ''|*[!0-9]*) exit 0 ;; esac
+    brightnessctl -q set "$v" ;;
+esac
+exit 0
+FINSYS
+mkdir -p "$I/usr/local/bin"
 cat > "$I/usr/local/bin/soleos-veille" <<'FINSYS'
 #!/bin/sh
 # SoleOS : verrouillage automatique de l'écran.
 # Délai en minutes dans ~/.config/soleos/verrouillage (0 = jamais ; 10 par défaut).
 # Mise en veille (capot fermé…) : toujours verrouillé avant.
+# (v1.3) Batterie : après 1 minute sans clavier ni souris, l'écran baisse doucement ; il revient
+# au moindre mouvement (pas pendant une vidéo : le navigateur empêche la mise au repos) ;
+# après 20 minutes sans rien faire, l'ordinateur se met en veille (verrouillé avant).
 m="$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/soleos/verrouillage" 2>/dev/null || echo 10)"
 case "$m" in ''|*[!0-9]*) m=10 ;; esac
 if [ "$m" -gt 0 ]; then
-  exec swayidle -w timeout $((m * 60)) soleos-verrouiller before-sleep soleos-verrouiller
+  exec swayidle -w timeout 60 'soleos-repos-ecran baisser' resume 'soleos-repos-ecran remettre' \
+    timeout $((m * 60)) soleos-verrouiller timeout 1200 'soleos-repos-ecran veille' \
+    before-sleep soleos-verrouiller
 fi
-exec swayidle -w before-sleep soleos-verrouiller
+exec swayidle -w timeout 60 'soleos-repos-ecran baisser' resume 'soleos-repos-ecran remettre' \
+  timeout 1200 'soleos-repos-ecran veille' before-sleep soleos-verrouiller
 FINSYS
 mkdir -p "$I/usr/local/bin"
 cat > "$I/usr/local/bin/soleos-verrouiller" <<'FINSYS'
@@ -969,9 +1211,33 @@ if [ "$secteur" = 1 ]; then profil=balanced; alpm=max_performance; else profil=p
 for h in /sys/class/scsi_host/host*/link_power_management_policy; do
   [ -w "$h" ] && echo "$alpm" > "$h" 2>/dev/null
 done
+# (v1.3) Wi-Fi : économie d'énergie sur batterie (réveils de la carte espacés), pleine vitesse
+# sur secteur. Réappliqué à chaque connexion (NetworkManager, 90-soleos-energie).
+if [ "$secteur" = 1 ]; then ps=off; boost=1; else ps=on; boost=0; fi
+for w in /sys/class/net/*/wireless; do
+  [ -d "$w" ] || continue
+  i="$(basename "$(dirname "$w")")"
+  iw dev "$i" set power_save "$ps" 2>/dev/null
+done
+# (v1.3) Processeur : pas d'accélération « turbo » sur batterie (Internet et bureautique ne
+# la sentent pas, la batterie si). Ancien et nouveau réglage du noyau ; certains processeurs
+# refusent sur une partie des cœurs (Chuwi : cœur 11) : on règle ceux qui acceptent.
+for f in /sys/devices/system/cpu/cpufreq/boost /sys/devices/system/cpu/cpu*/cpufreq/boost; do
+  [ -w "$f" ] && { echo "$boost" > "$f"; } 2>/dev/null
+done
+# Profil de Debian (power-profiles-daemon)
 for nom in org.freedesktop.UPower.PowerProfiles net.hadess.PowerProfiles; do
   chemin="/$(echo "$nom" | tr . /)"
-  busctl set-property "$nom" "$chemin" "$nom" ActiveProfile s "$profil" 2>/dev/null && exit 0
+  busctl set-property "$nom" "$chemin" "$nom" ActiveProfile s "$profil" 2>/dev/null && break
+done
+# (v1.3) Préférence d'énergie du processeur, réglée directement (après le profil de Debian) :
+# sur le Chuwi, power-profiles-daemon échoue (« boost » refusé sur un cœur) et laissait le
+# processeur sur « performance », sa préférence la plus gourmande, même sur batterie.
+if [ "$secteur" = 1 ]; then epp=balance_performance; else epp=power; fi
+for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do
+  [ -w "$f" ] || continue
+  grep -qw "$epp" "$(dirname "$f")/energy_performance_available_preferences" 2>/dev/null || continue
+  { echo "$epp" > "$f"; } 2>/dev/null
 done
 exit 0
 FINSYS
@@ -1156,6 +1422,102 @@ button {
 button label { color: #1A1300; }
 #error-label, #warning-label { color: #FF9B6B; }
 FINSYS
+mkdir -p "$I/usr/share/soleos"
+cat > "$I/usr/share/soleos/recettes.txt" <<'FINSYS'
+# SoleOS (v1.3) — « recettes » d'Applications
+# Outils techniques qui appellent d'autres programmes : la version de la boutique (Flatpak) est
+# isolée et ne les voit pas. Un clic sur « Installer » installe à la place la version Debian
+# complète dans la boîte Debian, avec ses outils, sans aucune question. Mises à jour : avec le
+# reste, toutes les 12 h.
+# identifiant boutique | nom | adresse du .deb (vide : dépôts Debian) | paquets Debian en plus | lanceurs
+io.dbeaver.DBeaverCommunity | DBeaver | https://dbeaver.io/files/dbeaver-ce_latest_amd64.deb | postgresql-client-17 default-mysql-client sqlite3 | dbeaver-ce
+com.visualstudio.code | Visual Studio Code | https://update.code.visualstudio.com/latest/linux-deb-x64/stable | git python3 python3-venv python3-pip build-essential | code
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/close-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#e5484d"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9.5l7 7M16.5 9.5l-7 7"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/close-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#2a3352"/><g fill="none" stroke="#a9b3c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9.5l7 7M16.5 9.5l-7 7"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/close_hover-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#f2555a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9.5l7 7M16.5 9.5l-7 7"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/close_hover-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#f2555a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9.5l7 7M16.5 9.5l-7 7"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/iconify-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#232c4d"/><g fill="none" stroke="#e8ecf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13h8"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/iconify-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#1a2140"/><g fill="none" stroke="#8d97b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13h8"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/iconify_hover-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#36427a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13h8"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/iconify_hover-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#36427a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13h8"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#232c4d"/><g fill="none" stroke="#e8ecf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="8" height="8" rx="1.6"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#1a2140"/><g fill="none" stroke="#8d97b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="8" height="8" rx="1.6"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max_hover-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#36427a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="8" height="8" rx="1.6"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max_hover-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#36427a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="8" height="8" rx="1.6"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max_toggled-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#232c4d"/><g fill="none" stroke="#e8ecf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="10.5" width="6.5" height="6.5" rx="1.3"/><path d="M11 8.5h5a1.5 1.5 0 0 1 1.5 1.5v5"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max_toggled-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#1a2140"/><g fill="none" stroke="#8d97b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="10.5" width="6.5" height="6.5" rx="1.3"/><path d="M11 8.5h5a1.5 1.5 0 0 1 1.5 1.5v5"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max_toggled_hover-active.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#36427a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="10.5" width="6.5" height="6.5" rx="1.3"/><path d="M11 8.5h5a1.5 1.5 0 0 1 1.5 1.5v5"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/max_toggled_hover-inactive.svg" <<'FINSYS'
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#36427a"/><g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="10.5" width="6.5" height="6.5" rx="1.3"/><path d="M11 8.5h5a1.5 1.5 0 0 1 1.5 1.5v5"/></g></svg>
+FINSYS
+mkdir -p "$I/usr/share/themes/SoleOS/openbox-3"
+cat > "$I/usr/share/themes/SoleOS/openbox-3/themerc" <<'FINSYS'
+# SoleOS (v1.3) : barres de titre sombres, boutons _ □ × en pastilles rondes, × rouge
+border.width: 0
+padding.height: 7
+window.button.width: 30
+window.button.spacing: 2
+window.active.title.bg.color: #0e1430
+window.inactive.title.bg.color: #0b1020
+window.active.label.text.color: #e8ecf6
+window.inactive.label.text.color: #8d97b3
+window.label.text.justify: center
+window.active.button.unpressed.image.color: #e8ecf6
+window.inactive.button.unpressed.image.color: #8d97b3
+window.active.border.color: #0e1430
+window.inactive.border.color: #0b1020
+window.active.shadow.size: 26
+window.inactive.shadow.size: 16
+window.active.shadow.color: #00000070
+window.inactive.shadow.color: #00000045
+FINSYS
 mkdir -p "$I/usr/share/xdg-desktop-portal/portals"
 cat > "$I/usr/share/xdg-desktop-portal/portals/soleos.portal" <<'FINSYS'
 [portal]
@@ -1163,6 +1525,7 @@ DBusName=org.freedesktop.impl.portal.desktop.soleos
 Interfaces=org.freedesktop.impl.portal.Wallpaper
 UseIn=wlroots;labwc
 FINSYS
+chmod 755 "$I/etc/NetworkManager/dispatcher.d/90-soleos-energie"
 chmod 755 "$I/etc/initramfs-tools/scripts/local-bottom/soleos-protection"
 chmod 755 "$I/etc/nftables.conf"
 chmod 440 "$I/etc/sudoers.d/soleos-heure"
@@ -1171,6 +1534,8 @@ chmod 440 "$I/etc/sudoers.d/soleos-noyau"
 chmod 440 "$I/etc/sudoers.d/soleos-reparation"
 chmod 440 "$I/etc/sudoers.d/soleos-securite"
 chmod 440 "$I/etc/sudoers.d/soleos-son"
+chmod 755 "$I/usr/local/bin/soleos-gardien-demarrage"
+chmod 755 "$I/usr/local/bin/soleos-repos-ecran"
 chmod 755 "$I/usr/local/bin/soleos-veille"
 chmod 755 "$I/usr/local/bin/soleos-verrouiller"
 chmod 755 "$I/usr/local/libexec/soleos-verifier-code"
@@ -1483,6 +1848,8 @@ cat > "$I/etc/xdg/labwc/rc.xml" <<'FIN'
 <?xml version="1.0"?>
 <labwc_config>
   <theme>
+    <!-- (v1.3) Thème SoleOS : barres sombres, boutons _ □ × en pastilles rondes (/usr/share/themes/SoleOS/openbox-3, lu par toutes les versions de labwc) -->
+    <name>SoleOS</name>
     <cornerRadius>10</cornerRadius>
     <dropShadows>yes</dropShadows>
     <font place="ActiveWindow"><name>Inter</name><size>11</size><weight>bold</weight></font>
@@ -1542,6 +1909,9 @@ cat > "$I/etc/xdg/labwc/rc.xml" <<'FIN'
     <!-- … sauf « Applications » et la fenêtre d'installation d'un paquet : barre SoleOS avec − □ ✕ -->
     <windowRule identifier="fr.soleos.Applications" serverDecoration="yes" />
     <windowRule identifier="fr.soleos.PaquetDeb" serverDecoration="yes" />
+    <!-- (v1.3) Les fenêtres d'application de SoleOS ont la barre de titre (_ □ ×) -->
+    <windowRule identifier="fr.soleos.Sauvegarde" serverDecoration="yes" />
+    <windowRule identifier="fr.soleos.Reglages" serverDecoration="yes" />
     <windowRule identifier="org.gnome.*" serverDecoration="no" />
     <!-- Applis sans barre de titre propre (Console…) : barre SoleOS avec − □ ✕ -->
     <windowRule identifier="foot" serverDecoration="yes" />
@@ -1551,24 +1921,8 @@ cat > "$I/etc/xdg/labwc/rc.xml" <<'FIN'
 </labwc_config>
 FIN
 
-cat > "$I/etc/xdg/labwc/themerc-override" <<'FIN'
-border.width: 0
-padding.height: 8
-window.active.title.bg.color: #141A2E
-window.inactive.title.bg.color: #0E1426
-window.active.label.text.color: #f2f4f8
-window.inactive.label.text.color: #a9b3c9
-window.label.text.justify: center
-window.active.button.unpressed.image.color: #f2f4f8
-window.inactive.button.unpressed.image.color: #a9b3c9
-window.active.border.color: #141A2E
-window.inactive.border.color: #0E1426
-# (v13.1) ombre douce sous les fenêtres (comme Windows 11 et macOS) ; ignorée par un labwc plus ancien
-window.active.shadow.size: 26
-window.inactive.shadow.size: 16
-window.active.shadow.color: #00000070
-window.inactive.shadow.color: #00000045
-FIN
+# (v1.3) Couleurs et boutons dans le thème SoleOS (/usr/share/themes/SoleOS/openbox-3) : plus rien à surcharger
+rm -f "$I/etc/xdg/labwc/themerc-override"
 
 cat > "$I/etc/xdg/labwc/autostart" <<'FIN'
 # (v1.1) dossiers personnels d'avant la v1.1 (« flashos ») : renommés « soleos » ; un lien garde
@@ -1578,8 +1932,22 @@ for _d in "$HOME/.config" "$HOME/.local/share" "$HOME/.cache"; do
     mv "$_d/flashos" "$_d/soleos" && ln -s soleos "$_d/flashos"
   fi
 done
+# (v1.3) Programmes d'une session précédente encore là (fermée sans tout arrêter, compositeur
+# arrêté net) : arrêtés avant de lancer les nôtres, sinon ils se raccrochent à cette session
+# (bureau en double, menu S qui clignote)
+pkill -u "$(id -u)" -f '/usr/local/bin/soleos-(accueil|veille|saisie|barre|presse-papiers|bluetooth)( |;|$)' 2>/dev/null
+pkill -u "$(id -u)" -x swayidle 2>/dev/null; pkill -u "$(id -u)" -x wob 2>/dev/null
+pkill -u "$(id -u)" -f 'wl-paste --type text --watch' 2>/dev/null
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE >/dev/null 2>&1
 systemctl --user start soleos-session.target >/dev/null 2>&1 &
+# (v1.3) Gardien des démarrages automatiques : prévient si un programme s'ajoute au lancement
+# de la session (contrôle à l'ouverture, puis seulement quand ces dossiers changent)
+systemctl --user start soleos-gardien.path >/dev/null 2>&1 &
+sh -c 'sleep 20; nice -n 10 /usr/local/bin/soleos-gardien-demarrage' >/dev/null 2>&1 &
+# (v1.3) Icônes des fichiers au logo du logiciel choisi par l'utilisateur (comme Windows) :
+# refaites quand ses choix changent, et une fois à l'ouverture (logiciel installé entre-temps)
+systemctl --user start soleos-icones-types.path >/dev/null 2>&1 &
+sh -c 'sleep 25; nice -n 10 /usr/local/bin/soleos-accueil --icones-types' >/dev/null 2>&1 &
 # Résolution d'origine et taille d'affichage AVANT la première fenêtre (5 s au plus)
 timeout 5 /usr/local/bin/soleos-accueil --taille >/dev/null 2>&1
 sh -c 'while true; do /usr/local/bin/soleos-accueil; sleep 1; done' >/dev/null 2>&1 &
@@ -1590,6 +1958,19 @@ sh -c 'while true; do /usr/local/bin/soleos-veille; sleep 2; done' >/dev/null 2>
 sh -c 'while true; do /usr/local/bin/soleos-presse-papiers; sleep 2; done' >/dev/null 2>&1 &
 # (v1.2) enceinte ou casque Bluetooth reconnecté à l'ouverture de la session et au réveil
 sh -c 'while true; do /usr/local/bin/soleos-bluetooth audio; sleep 10; done' >/dev/null 2>&1 &
+# (v1.3) Téléchargements et Documents triés par date dans Fichiers, le plus récent en haut :
+# un nouveau fichier est toujours visible (une seule fois ; l'utilisateur peut changer le tri)
+if [ ! -e "$HOME/.config/soleos/tri-date-v13" ]; then
+  sh -c 'sleep 8
+    for d in "$(xdg-user-dir DOWNLOAD)" "$(xdg-user-dir DOCUMENTS)"; do
+      [ -d "$d" ] && [ "$d" != "$HOME" ] || continue
+      gio set -t string "$d" metadata::nautilus-icon-view-sort-by date_modified || exit 0
+      gio set -t string "$d" metadata::nautilus-icon-view-sort-reversed true
+      gio set -t string "$d" metadata::nautilus-list-view-sort-column date_modified
+      gio set -t string "$d" metadata::nautilus-list-view-sort-reversed true
+    done
+    mkdir -p "$HOME/.config/soleos" && touch "$HOME/.config/soleos/tri-date-v13"' >/dev/null 2>&1 &
+fi
 # Notepad Next, Impression, Caméra et KeePassXC installés d'office (une fois, en arrière-plan, quand Internet est là)
 sh -c 'sleep 40; nice -n 10 /usr/local/bin/soleos-applis-defaut' >/dev/null 2>&1 &
 FIN
@@ -1632,6 +2013,35 @@ cmd() { printf '$ %s\n' "$*"; timeout 20 "$@" 2>&1 | head -60; }
   cmd soleos-accueil --fenetres
   echo "rail : $(cat "$HOME/.config/soleos/rail" 2>/dev/null | paste -sd' ')"
   echo "-- fin du journal de la session"; tail -40 "$HOME/.soleos.log" 2>/dev/null
+  # (v1.3) icônes du bureau glissées / lâchées / refusées
+  echo "-- icônes du bureau"; tail -15 "$HOME/.cache/soleos/bureau.log" 2>/dev/null
+
+  # (v1.3) Sécurité : démarrages automatiques signalés, services réseau qui écoutent
+  titre "Sécurité"
+  echo "-- démarrages automatiques signalés"; tail -20 "$HOME/.cache/soleos/gardien.log" 2>/dev/null
+  echo "-- services réseau à l'écoute (ceux ouverts sur le réseau, hors 127.0.0.1 / ::1)"
+  ss -Htulnp 2>/dev/null | awk '{p=""; for(i=7;i<=NF;i++) p=p $i; gsub(/users:\(\("|",pid=.*$/,"",p); print $1, $5, (p==""?"(système)":p)}' | grep -vE ' (127\.|\[::1\]|::1)' || echo "(aucun)"
+
+  # (v1.3) Énergie et démarrage (mesures pour réduire la consommation et le temps de démarrage)
+  titre "Énergie"
+  for b in /sys/class/power_supply/BAT*; do
+    [ -r "$b/current_now" ] && [ -r "$b/voltage_now" ] && echo "consommation : $(( $(cat "$b/current_now") * $(cat "$b/voltage_now") / 1000000000 )) mW ($(cat "$b/status" 2>/dev/null))"
+    [ -r "$b/power_now" ] && echo "consommation : $(( $(cat "$b/power_now") / 1000 )) mW ($(cat "$b/status" 2>/dev/null))"
+  done
+  echo "luminosité : $(brightnessctl -m 2>/dev/null | cut -d, -f3,5)"
+  echo "profil : $(powerprofilesctl get 2>/dev/null)"
+  echo "turbo : $(cat /sys/devices/system/cpu/cpufreq/boost /sys/devices/system/cpu/cpu0/cpufreq/boost 2>/dev/null | head -1)"
+  echo "processeur : $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver 2>/dev/null) ; préférence $(cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference 2>/dev/null)"
+  journalctl -b -u power-profiles-daemon --no-pager -q 2>/dev/null | grep -i "fail\|error\|échec" | tail -3
+  for i in $(ls /sys/class/net); do [ -d "/sys/class/net/$i/wireless" ] && echo "Wi-Fi $i : $(iw dev "$i" get power_save 2>/dev/null)"; done
+  echo "-- programmes qui réveillent le plus le processeur (temps processeur cumulé)"
+  ps -eo pid,comm,time --sort=-time 2>/dev/null | head -12
+  titre "Démarrage"
+  cmd systemd-analyze
+  cmd systemd-analyze critical-chain
+  systemd-analyze blame 2>/dev/null | head -20
+  echo "-- noyau : étapes (secondes depuis l'allumage)"
+  journalctl -b -k -o short-monotonic --no-pager 2>/dev/null | grep -E "Linux version|Run /init|Freeing unused kernel|EXT4-fs .* mounted|systemd\[1\]: systemd|amdgpu|i915|firmware|initramfs|soleos" | head -40
 
   # (v1.2) ce qui a retenu le dernier arrêt (journal gardé d'un démarrage à l'autre)
   titre "Arrêt précédent"
@@ -1786,7 +2196,13 @@ case "${CLIPBOARD_STATE:-}" in
     cat > /dev/null; rm -f "$G" ;;
   nil|clear)
     cat > /dev/null
-    [ -s "$G" ] && wl-copy --type text/plain < "$G" ;;
+    [ -s "$G" ] || exit 0
+    # (v1.3) Une application qui copie vide souvent le presse-papiers juste avant (applications
+    # X11, Electron…) : on attend un peu et on ne remet l'ancien texte que s'il est TOUJOURS vide
+    # (application d'origine fermée). Sinon on écrasait la nouvelle copie (« copier deux fois »).
+    sleep 0.5
+    [ -n "$(wl-paste --list-types 2>/dev/null)" ] && exit 0
+    wl-copy --type text/plain < "$G" ;;
   *) cat > /dev/null ;;
 esac
 exit 0
@@ -1993,9 +2409,10 @@ font=DejaVu Sans Mono:size=13
 pad=14x12
 
 [colors]
-background=161e36
-foreground=e8ecf5
-selection-background=3b5ba5
+# (v1.3) « à l'ancienne » : texte vert phosphore sur fond noir
+background=000000
+foreground=33ff33
+selection-background=1f6f1f
 selection-foreground=ffffff
 
 [key-bindings]
@@ -6050,70 +6467,71 @@ AO54A9qfvNLNHlOEAAAAAElFTkSuQmCC
 FIN
 cp "$IMG/logo.png" "$I/usr/share/plymouth/themes/soleos/logo.png"
 # Pastille de version sous le logo (dessinée pour la v13 ; autre version : texte simple)
-PASTILLE_VERSION=v1.2
+PASTILLE_VERSION=v1.3
 base64 -d > "$IMG/version.png" <<'FIN'
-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
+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
+AElFTkSuQmCC
 FIN
 if [ "$VERSION_SOLEOS" = "$PASTILLE_VERSION" ]; then
   cp "$IMG/version.png" "$I/usr/share/plymouth/themes/soleos/version.png"

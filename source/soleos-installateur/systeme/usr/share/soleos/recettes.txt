@@ -1,0 +1,8 @@
+# SoleOS (v1.3) — « recettes » d'Applications
+# Outils techniques qui appellent d'autres programmes : la version de la boutique (Flatpak) est
+# isolée et ne les voit pas. Un clic sur « Installer » installe à la place la version Debian
+# complète dans la boîte Debian, avec ses outils, sans aucune question. Mises à jour : avec le
+# reste, toutes les 12 h.
+# identifiant boutique | nom | adresse du .deb (vide : dépôts Debian) | paquets Debian en plus | lanceurs
+io.dbeaver.DBeaverCommunity | DBeaver | https://dbeaver.io/files/dbeaver-ce_latest_amd64.deb | postgresql-client-17 default-mysql-client sqlite3 | dbeaver-ce
+com.visualstudio.code | Visual Studio Code | https://update.code.visualstudio.com/latest/linux-deb-x64/stable | git python3 python3-venv python3-pip build-essential | code

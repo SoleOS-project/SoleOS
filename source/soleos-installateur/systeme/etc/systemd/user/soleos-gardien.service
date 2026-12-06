@@ -1,0 +1,7 @@
+[Unit]
+Description=SoleOS : gardien des démarrages automatiques
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/local/bin/soleos-gardien-demarrage

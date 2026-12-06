@@ -121,34 +121,170 @@ fn ligne(icone: &str, nom: &str) -> gtk::Button {
     b
 }
 
+/// (v1.3) En-tête des pages : la grande icône de couleur de la tuile, le titre, une phrase
+fn entete_page(nom: &str) -> Option<gtk::Box> {
+    let (icone, titre, phrase) = match nom {
+        "imprimantes" => ("r-appareils", n_("Imprimantes et scanner"), n_("Imprimer, numériser, suivre les encres.")),
+        "bluetooth" => ("r-bluetooth", n_("Bluetooth"), n_("Casques, enceintes, souris et claviers sans fil.")),
+        "ecran" => ("r-ecran", n_("Écran"), n_("Luminosité, mode nuit et deuxième écran.")),
+        "taille" => ("r-taille", n_("Taille d'affichage"), n_("Agrandit tout l'écran : textes, boutons et fenêtres.")),
+        "heure" => ("r-horloge", n_("Date et heure"), n_("Réglées toutes seules par Internet.")),
+        "securite" => ("r-cadenas", n_("Code et verrouillage"), n_("Vos fichiers protégés quand vous vous absentez.")),
+        "navigateur" => ("r-internet", n_("Navigateur"), n_("Le navigateur du bouton Internet.")),
+        "fond" => ("r-image", n_("Fond d'écran"), n_("Une image de SoleOS ou l'une de vos photos.")),
+        "batterie" => ("r-batterie", n_("Batterie"), n_("SoleOS économise tout seul sur batterie.")),
+        "langue" => ("r-langue", n_("Langue et clavier"), n_("La langue de SoleOS et la disposition du clavier.")),
+        "rail" => ("r-rail", n_("Rail des applications"), n_("Les applications ouvertes, la batterie et le bouton marche/arrêt.")),
+        "camera" => ("r-camera", n_("Caméra"), n_("La webcam intégrée ou branchée en USB.")),
+        "sauvegarde" => ("r-sauvegarde", n_("Sauvegarde"), n_("Vos fichiers à l'abri sur une clé ou un disque.")),
+        _ => return None,
+    };
+    let e = gtk::Box::new(gtk::Orientation::Horizontal, 16);
+    e.add_css_class("entete-page");
+    e.append(&icones::image(icone, 52));
+    let textes = gtk::Box::new(gtk::Orientation::Vertical, 2);
+    textes.set_valign(gtk::Align::Center);
+    textes.set_hexpand(true);
+    let t = gtk::Label::new(Some(&tr(titre)));
+    t.add_css_class("titre-page");
+    t.set_xalign(0.0);
+    let ph = gtk::Label::new(Some(&tr(phrase)));
+    ph.add_css_class("sous-titre-page");
+    ph.set_xalign(0.0);
+    ph.set_wrap(true);
+    textes.append(&t);
+    textes.append(&ph);
+    e.append(&textes);
+    Some(e)
+}
+
+/// (v1.3) Vignette de choix : un aperçu dessiné au-dessus, le nom et un détail dessous
+fn vignette(apercu: &impl IsA<gtk::Widget>, nom: &str, detail: &str, choisie: bool) -> gtk::Button {
+    let b = gtk::Button::new();
+    b.add_css_class("vignette");
+    if choisie {
+        b.add_css_class("choisie");
+    }
+    let col = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    let fond = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    fond.add_css_class("apercu");
+    fond.set_size_request(-1, 84);
+    apercu.set_halign(gtk::Align::Center);
+    apercu.set_valign(gtk::Align::Center);
+    apercu.set_vexpand(true);
+    fond.append(apercu);
+    col.append(&fond);
+    let textes = gtk::Box::new(gtk::Orientation::Vertical, 1);
+    textes.set_margin_start(10);
+    textes.set_margin_end(10);
+    textes.set_margin_top(8);
+    textes.set_margin_bottom(9);
+    let n = gtk::Label::new(Some(&format!("{}{}", if choisie { "✓ " } else { "" }, tr(nom))));
+    n.add_css_class("nom-vignette");
+    n.set_xalign(0.0);
+    let d = gtk::Label::new(Some(&tr(detail)));
+    d.add_css_class("detail-vignette");
+    d.set_xalign(0.0);
+    textes.append(&n);
+    textes.append(&d);
+    col.append(&textes);
+    b.set_child(Some(&col));
+    b
+}
+
+/// (v1.3) Page vide illustrée : grande icône au centre et une phrase
+pub fn vide_illustre(icone: &str, texte: &str) -> gtk::Box {
+    let b = gtk::Box::new(gtk::Orientation::Vertical, 12);
+    b.add_css_class("carte-page");
+    b.add_css_class("vide-illustre");
+    let i = icones::image(icone, 72);
+    i.set_halign(gtk::Align::Center);
+    i.set_margin_top(12);
+    b.append(&i);
+    let l = gtk::Label::new(Some(&tr(texte)));
+    l.add_css_class("texte-fort");
+    l.set_wrap(true);
+    l.set_justify(gtk::Justification::Center);
+    l.set_max_width_chars(44);
+    l.set_margin_bottom(12);
+    b.append(&l);
+    b
+}
+
+/// Grille de vignettes (autant par ligne que la largeur le permet, jusqu'à `max`)
+fn grille_vignettes(max: u32) -> gtk::FlowBox {
+    let g = gtk::FlowBox::new();
+    g.set_selection_mode(gtk::SelectionMode::None);
+    g.set_homogeneous(true);
+    g.set_min_children_per_line(2);
+    g.set_max_children_per_line(max);
+    g.set_column_spacing(10);
+    g.set_row_spacing(10);
+    g.set_valign(gtk::Align::Start);
+    g.set_vexpand(false);
+    g
+}
+
+/// (v1.3) Carte de réglages : fond, bord et coins arrondis ; les rangées s'y empilent
+pub fn carte_page() -> gtk::Box {
+    let c = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    c.add_css_class("carte-page");
+    c
+}
+
+/// (v1.3) Rangée d'une carte : petite icône de couleur, titre, explication, et à droite un
+/// interrupteur ou un bouton ; renvoie la rangée et l'explication (pour la changer ensuite)
+pub fn rangee(icone: &str, titre: &str, info: &str, droite: Option<&gtk::Widget>) -> (gtk::Box, gtk::Label) {
+    let r = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+    r.add_css_class("rangee");
+    let image = icones::image(icone, 34);
+    image.set_valign(gtk::Align::Center);
+    r.append(&image);
+    let textes = gtk::Box::new(gtk::Orientation::Vertical, 2);
+    textes.set_hexpand(true);
+    textes.set_valign(gtk::Align::Center);
+    let t = gtk::Label::new(Some(&tr(titre)));
+    t.add_css_class("titre-rangee");
+    t.set_xalign(0.0);
+    t.set_wrap(true);
+    let i = gtk::Label::new(Some(&tr(info)));
+    i.add_css_class("texte-info");
+    i.set_xalign(0.0);
+    i.set_wrap(true);
+    i.set_max_width_chars(48);
+    i.set_visible(!info.is_empty());
+    textes.append(&t);
+    textes.append(&i);
+    r.append(&textes);
+    if let Some(d) = droite {
+        d.set_valign(gtk::Align::Center);
+        r.append(d);
+    }
+    (r, i)
+}
+
 /// Affiche ou cache une carte (et sa case dans la grille)
 /// Réglages → Écran (v13.2) : luminosité (écran intégré) et mode nuit, relus à chaque ouverture
 fn bloc_ecran() -> gtk::Box {
-    let bloc = gtk::Box::new(gtk::Orientation::Vertical, 10);
-    bloc.append(&etiquette(&tr("Écran"), "nom-appareil"));
-    let ligne_lumiere = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    let image = icones::image("r-luminosite", 28);
+    // (v1.3) Luminosité et mode nuit dans une carte, chacun avec sa petite icône
+    let bloc = carte_page();
+    let ligne_lumiere = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+    ligne_lumiere.add_css_class("rangee");
+    let image = icones::image("r-luminosite", 34);
+    image.set_valign(gtk::Align::Center);
     ligne_lumiere.append(&image);
+    let col = gtk::Box::new(gtk::Orientation::Vertical, 4);
+    col.set_hexpand(true);
+    col.append(&etiquette(&tr("Luminosité"), "titre-rangee"));
     let lumiere = gtk::Scale::with_range(gtk::Orientation::Horizontal, 5.0, 100.0, 5.0);
     lumiere.set_draw_value(false);
     lumiere.set_hexpand(true);
     lumiere.set_tooltip_text(Some(&tr("Luminosité")));
-    ligne_lumiere.append(&lumiere);
+    col.append(&lumiere);
+    ligne_lumiere.append(&col);
     bloc.append(&ligne_lumiere);
-    let ligne_nuit = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    ligne_nuit.append(&icones::image("r-nuit", 28));
-    let texte = gtk::Box::new(gtk::Orientation::Vertical, 2);
-    texte.set_hexpand(true);
-    texte.append(&etiquette(&tr("Mode nuit"), "texte-menu"));
-    texte.append(&etiquette(&tr("Couleurs plus chaudes, plus reposantes le soir."), "texte-info"));
-    ligne_nuit.append(&texte);
     let nuit = gtk::Switch::new();
-    nuit.set_valign(gtk::Align::Center);
-    ligne_nuit.append(&nuit);
-    bloc.append(&ligne_nuit);
-    let sep = gtk::Separator::new(gtk::Orientation::Horizontal);
-    sep.set_margin_top(4);
-    bloc.append(&sep);
+    bloc.append(&rangee("r-nuit", "Mode nuit", "Couleurs plus chaudes, plus reposantes le soir.", Some(nuit.upcast_ref())).0);
     let en_cours = Rc::new(std::cell::Cell::new(false));
     {
         let en_cours = en_cours.clone();
@@ -585,6 +721,9 @@ impl Reglages {
         let pile = self.pile.clone();
         retour.connect_clicked(move |_| pile.set_visible_child_name("menu"));
         page.append(&retour);
+        if let Some(e) = entete_page(nom) {
+            page.append(&e);
+        }
         page.append(contenu);
         self.pile.add_named(&page, Some(nom));
     }
@@ -650,7 +789,11 @@ impl Reglages {
             "batterie" => self.remplir_batterie(),
             "apropos" => self.remplir_apropos(),
             "camera" => self.remplir_camera(),
-            "sauvegarde" => self.remplir_sauvegarde(),
+            // (v1.3) La rubrique ouvre la petite app « Sauvegarde »
+            "sauvegarde" => {
+                crate::lancer(&["soleos-accueil", "--sauvegarde"]);
+                return;
+            }
             "langue" => crate::langue::page_reglages(&self.langue),
             "rail" => self.remplir_rail(),
             _ => {}
@@ -673,7 +816,6 @@ impl Reglages {
         use crate::fonds;
         let page = &self.fond;
         vider(page);
-        page.append(&etiquette(&tr("Fond d'écran"), "nom-appareil"));
         let contenu = gtk::Box::new(gtk::Orientation::Vertical, 8);
         let actuel = fonds::choisi();
 
@@ -775,7 +917,8 @@ impl Reglages {
         );
 
         // Autre photo (clé USB, NAS…)
-        let parcourir = petit(&tr("Choisir une autre image…"), false);
+        let parcourir = gtk::Button::with_label(&tr("Choisir une autre image…"));
+        parcourir.add_css_class("pilule");
         parcourir.set_halign(gtk::Align::Start);
         let moi = Rc::downgrade(self);
         parcourir.connect_clicked(move |b| {
@@ -866,36 +1009,114 @@ impl Reglages {
     fn remplir_batterie(self: &Rc<Self>) {
         let page = &self.batterie;
         vider(page);
-        page.append(&etiquette(&tr("Batterie"), "nom-appareil"));
-        let etat = etiquette("", "texte-menu");
-        let conso = etiquette("", "texte-info");
-        page.append(&etat);
-        page.append(&conso);
+        // (v1.3) Carte principale : jauge dessinée, pourcentage en grand, état, consommation
+        let carte = gtk::Box::new(gtk::Orientation::Horizontal, 26);
+        carte.add_css_class("carte-page");
+        carte.add_css_class("carte-batterie");
+        let niveau_jauge = Rc::new(std::cell::Cell::new((None::<u8>, true)));
+        let jauge = gtk::DrawingArea::new();
+        jauge.set_content_width(170);
+        jauge.set_content_height(74);
+        jauge.set_valign(gtk::Align::Center);
+        jauge.set_margin_top(16);
+        jauge.set_margin_bottom(16);
+        {
+            let n = niveau_jauge.clone();
+            jauge.set_draw_func(move |_, c, w, h| {
+                let (niveau, secteur) = n.get();
+                let (w, h) = (w as f64, h as f64);
+                let corps = w - 12.0;
+                let arrondi = |c: &gtk::cairo::Context, x: f64, y: f64, l: f64, ht: f64, r: f64| {
+                    c.new_sub_path();
+                    c.arc(x + l - r, y + r, r, -std::f64::consts::FRAC_PI_2, 0.0);
+                    c.arc(x + l - r, y + ht - r, r, 0.0, std::f64::consts::FRAC_PI_2);
+                    c.arc(x + r, y + ht - r, r, std::f64::consts::FRAC_PI_2, std::f64::consts::PI);
+                    c.arc(x + r, y + r, r, std::f64::consts::PI, 1.5 * std::f64::consts::PI);
+                    c.close_path();
+                };
+                c.set_source_rgb(0.81, 0.84, 0.90);
+                c.set_line_width(4.0);
+                arrondi(c, 2.0, 2.0, corps - 4.0, h - 4.0, 14.0);
+                let _ = c.stroke();
+                arrondi(c, corps, h / 2.0 - 13.0, 10.0, 26.0, 4.0);
+                let _ = c.fill();
+                let p = niveau.unwrap_or(0).min(100) as f64 / 100.0;
+                if p > 0.0 {
+                    let (r, g, b) = if p <= 0.15 { (0.94, 0.27, 0.27) } else if p <= 0.3 { (0.96, 0.62, 0.04) } else { (0.13, 0.77, 0.37) };
+                    c.set_source_rgb(r, g, b);
+                    arrondi(c, 10.0, 10.0, ((corps - 20.0) * p).max(12.0), h - 20.0, 8.0);
+                    let _ = c.fill();
+                }
+                // éclair quand le chargeur est branché
+                if secteur && niveau.is_some() {
+                    let (cx, cy) = (corps / 2.0, h / 2.0);
+                    c.set_source_rgb(1.0, 1.0, 1.0);
+                    c.move_to(cx + 4.0, cy - 20.0);
+                    c.line_to(cx - 10.0, cy + 3.0);
+                    c.line_to(cx - 1.0, cy + 3.0);
+                    c.line_to(cx - 5.0, cy + 20.0);
+                    c.line_to(cx + 10.0, cy - 4.0);
+                    c.line_to(cx + 1.0, cy - 4.0);
+                    c.close_path();
+                    let _ = c.fill();
+                }
+            });
+        }
+        carte.append(&jauge);
+        let textes = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        textes.set_valign(gtk::Align::Center);
+        let chiffre = etiquette("", "chiffre-grand");
+        let etat = etiquette("", "texte-fort");
+        let conso = gtk::Label::new(None);
+        conso.add_css_class("pastille-or");
+        conso.set_halign(gtk::Align::Start);
+        let autonomie = etiquette("", "texte-info");
+        textes.append(&chiffre);
+        textes.append(&etat);
+        textes.append(&autonomie);
+        textes.append(&conso);
+        carte.append(&textes);
+        page.append(&carte);
         let maj = {
-            let (etat, conso) = (etat.clone(), conso.clone());
+            let (chiffre, etat, conso, autonomie, jauge, n) = (chiffre.clone(), etat.clone(), conso.clone(), autonomie.clone(), jauge.clone(), niveau_jauge.clone());
             move || {
                 let niveau = crate::systeme::batterie().map(|(n, _)| n);
                 let secteur = crate::systeme::secteur().unwrap_or(true);
+                n.set((niveau, secteur));
+                jauge.queue_draw();
+                chiffre.set_label(&niveau.map(crate::tr::pourcent).unwrap_or_else(|| "—".into()));
                 etat.set_label(&match niveau {
-                    Some(n) => format!("{}  ·  {}", crate::tr::pourcent(n), if secteur { tr("chargeur branché") } else { tr("sur batterie") }),
+                    Some(_) => if secteur { tr("chargeur branché") } else { tr("sur batterie") },
                     None => tr("Pas de batterie détectée"),
                 });
-                conso.set_label(&match crate::systeme::consommation() {
-                    Some((w, h)) if w > 0.05 => {
-                        let mut t = trv("Consommation actuelle : {w} W", &[("w", &crate::tr::decimal(w as f64, 1))]);
-                        if let Some(h) = h {
-                            let minutes = (h * 60.0).round() as u32;
-                            t.push('\n');
-                            t.push_str(&trv(
-                                "Autonomie restante estimée : {h} h {m}",
-                                &[("h", &(minutes / 60).to_string()), ("m", &format!("{:02}", minutes % 60))],
-                            ));
-                        }
-                        t
-                    }
-                    Some(_) => tr("Consommation : non mesurée pendant la charge complète."),
-                    None => tr("Consommation : non disponible sur cet ordinateur."),
-                });
+                // (v1.3) Autonomie réaliste : moyenne des 10 dernières minutes, tension nominale,
+                // marge de prudence, chiffre arrondi (avant : 7 h 41 annoncées sur le Chuwi)
+                use crate::systeme::Autonomie;
+                let (texte_conso, texte_autonomie) = match crate::systeme::consommation() {
+                    Some((w, a)) if w > 0.05 => (
+                        Some(trv("Consommation actuelle : {w} W", &[("w", &crate::tr::decimal(w as f64, 1))])),
+                        match a {
+                            Autonomie::Heures(h) => {
+                                let (h, m) = crate::systeme::arrondir_autonomie(h);
+                                Some(if h == 0 {
+                                    trv("Autonomie restante : environ {m} min", &[("m", &m.to_string())])
+                                } else if m == 0 {
+                                    trv("Autonomie restante : environ {h} h", &[("h", &h.to_string())])
+                                } else {
+                                    trv("Autonomie restante : environ {h} h {m}", &[("h", &h.to_string()), ("m", &format!("{m:02}"))])
+                                })
+                            }
+                            Autonomie::Calcul => Some(tr("Calcul de l'autonomie… (quelques minutes)")),
+                            Autonomie::Aucune => None,
+                        },
+                    ),
+                    Some(_) => (None, Some(tr("Consommation : non mesurée pendant la charge complète."))),
+                    None => (None, Some(tr("Consommation : non disponible sur cet ordinateur."))),
+                };
+                conso.set_visible(texte_conso.is_some());
+                conso.set_label(&texte_conso.unwrap_or_default());
+                autonomie.set_visible(texte_autonomie.is_some());
+                autonomie.set_label(&texte_autonomie.unwrap_or_default());
             }
         };
         maj();
@@ -909,62 +1130,82 @@ impl Reglages {
             glib::ControlFlow::Continue
         });
 
-        let ligne = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-        ligne.set_margin_top(8);
-        let texte = etiquette(&tr("Baisser la luminosité sur batterie"), "texte-menu");
-        texte.set_hexpand(true);
+        // Réglages : luminosité sur batterie, économie automatique
+        let reglages = carte_page();
         let interrupteur = gtk::Switch::new();
-        interrupteur.set_valign(gtk::Align::Center);
         interrupteur.set_active(crate::systeme::option_luminosite());
         interrupteur.connect_state_set(|_, oui| {
             crate::systeme::choisir_option_luminosite(oui);
             glib::Propagation::Proceed
         });
-        ligne.append(&texte);
-        ligne.append(&interrupteur);
-        page.append(&ligne);
-        page.append(&etiquette(
+        reglages.append(&rangee(
+            "r-luminosite",
+            "Baisser la luminosité sur batterie",
             "Quand le chargeur est débranché, l'écran baisse de 30 % ; il revient à sa luminosité en le rebranchant.",
-            "texte-info",
-        ));
-        page.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        page.append(&etiquette(
+            Some(interrupteur.upcast_ref()),
+        ).0);
+        let actif = gtk::Label::new(Some(&tr("Automatique")));
+        actif.add_css_class("pastille-verte");
+        reglages.append(&rangee(
+            "r-batterie-charge",
+            "Économie d'énergie",
             "Sur batterie, SoleOS passe automatiquement le processeur en mode économie, et le navigateur réduit \
              le travail des onglets en arrière-plan. Les vidéos sont décodées par la carte graphique.",
-            "texte-info",
-        ));
+            Some(actif.upcast_ref()),
+        ).0);
+        page.append(&reglages);
     }
 
     // --- À propos ------------------------------------------------------------------------
     fn remplir_apropos(self: &Rc<Self>) {
         let page = &self.apropos;
         vider(page);
-        let logo = crate::theme::marque_taille(30);
-        logo.set_halign(gtk::Align::Start);
-        logo.set_margin_bottom(6);
-        page.append(&logo);
+        // (v1.3) Carte de visite : grand logo, nom, version en pastille, auteur
+        let visite = gtk::Box::new(gtk::Orientation::Horizontal, 20);
+        visite.add_css_class("carte-visite");
+        let logo = icones::image("logo-s", 76);
+        logo.set_valign(gtk::Align::Center);
+        visite.append(&logo);
+        let textes = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        textes.set_valign(gtk::Align::Center);
+        textes.set_hexpand(true);
+        let ligne_nom = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+        let nom = gtk::Label::new(Some("SoleOS"));
+        nom.add_css_class("nom-visite");
+        ligne_nom.append(&nom);
         let version = std::fs::read_to_string("/etc/soleos-version").map(|v| v.trim().to_string()).unwrap_or_default();
-        page.append(&etiquette(&format!("SoleOS {version}"), "nom-appareil"));
-        page.append(&etiquette(&tr("Créé par Giuseppe D'Arco"), "texte-menu"));
-        page.append(&etiquette(&tr("© 2026 GDH"), "texte-info"));
-        page.append(&etiquette(
+        if !version.is_empty() {
+            let v = gtk::Label::new(Some(&version));
+            v.add_css_class("pastille-version");
+            v.set_valign(gtk::Align::Center);
+            ligne_nom.append(&v);
+        }
+        textes.append(&ligne_nom);
+        textes.append(&etiquette(&format!("{} · {}", tr("Créé par Giuseppe D'Arco"), tr("© 2026 GDH")), "texte-fort"));
+        textes.append(&etiquette(
             &tr("Gratuit pour les particuliers, les associations, les écoles, les administrations et l'usage interne des entreprises. Toute utilisation commerciale demande une licence de GDH. Basé sur Debian 13."),
             "texte-info",
         ));
-        // Vie privée : ce que SoleOS fait (et ne fait pas) de vos données
-        page.append(&etiquette(&tr("Votre vie privée"), "titre-menu"));
-        page.append(&etiquette(
+        visite.append(&textes);
+        page.append(&visite);
+        // Vie privée : encadré vert avec un bouclier
+        let prive = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+        prive.add_css_class("encadre-vert");
+        let bouclier = icones::image("r-bouclier", 34);
+        bouclier.set_valign(gtk::Align::Start);
+        prive.append(&bouclier);
+        let tp = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        tp.set_hexpand(true);
+        tp.append(&etiquette(&tr("Votre vie privée"), "titre-rangee"));
+        tp.append(&etiquette(
             &tr("SoleOS n'envoie aucune donnée sur vous : aucun suivi, aucune publicité, aucun compte obligatoire. Vos fichiers sont chiffrés sur le disque et protégés par votre code."),
             "texte-info",
         ));
-        let licence = gtk::Button::with_label(&tr("Lire la licence"));
-        licence.add_css_class("lien-son");
-        licence.set_halign(gtk::Align::Start);
-        licence.connect_clicked(|_| crate::lancer(&["gio", "open", "/usr/share/doc/soleos/LICENSE"]));
-        page.append(&licence);
-        page.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        page.append(&etiquette(&tr("Cet ordinateur"), "titre-menu"));
-        let utilisateur = etiquette("", "texte-info");
+        prive.append(&tp);
+        page.append(&prive);
+        // (v1.3) Détails dans une carte : utilisateur (et son prénom), écran, noyau
+        let details = carte_page();
+        let utilisateur = etiquette("", "titre-rangee");
         let maj_utilisateur = {
             let u = utilisateur.clone();
             move || match crate::systeme::prenom() {
@@ -973,7 +1214,19 @@ impl Reglages {
             }
         };
         maj_utilisateur();
-        page.append(&utilisateur);
+        let r_util = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+        r_util.add_css_class("rangee");
+        let i_util = icones::image("r-utilisateur", 34);
+        i_util.set_valign(gtk::Align::Start);
+        r_util.append(&i_util);
+        let col_util = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        col_util.set_hexpand(true);
+        col_util.set_valign(gtk::Align::Center);
+        col_util.append(&utilisateur);
+        r_util.append(&col_util);
+        // pas de prénom à montrer ni à changer (clé d'essai, banc) : pas de rangée vide
+        r_util.set_visible(crate::systeme::prenom().is_some() || std::path::Path::new("/home/.soleos/securite").exists());
+        details.append(&r_util);
         // (v1.2) Changer mon prénom (celui de « Bonjour … »)
         if crate::systeme::prenom().is_some() || std::path::Path::new("/home/.soleos/securite").exists() {
             let ligne = gtk::Box::new(gtk::Orientation::Horizontal, 8);
@@ -999,8 +1252,8 @@ impl Reglages {
             saisie.connect_activate(move |_| v());
             ligne.append(&saisie);
             ligne.append(&ok);
-            page.append(&ligne);
-            page.append(&retour);
+            col_util.append(&ligne);
+            col_util.append(&retour);
         }
         let processeur = std::fs::read_to_string("/proc/cpuinfo")
             .ok()
@@ -1011,18 +1264,39 @@ impl Reglages {
             .and_then(|t| t.lines().find_map(|l| l.strip_prefix("MemTotal:").and_then(|r| r.trim().trim_end_matches(" kB").trim().parse::<f64>().ok())))
             .map(|k| trv("{n} Go", &[("n", &format!("{:.0}", (k / 1024.0 / 1024.0).round().max(1.0)))]))
             .unwrap_or_else(|| tr("inconnue"));
-        // (une ligne par information : deux lignes dans la même étiquette se chevauchaient)
-        page.append(&etiquette(&trv("Processeur : {processeur}", &[("processeur", &processeur)]), "texte-info"));
-        page.append(&etiquette(&trv("Mémoire : {memoire}", &[("memoire", &memoire)]), "texte-info"));
+        // (v1.3) L'ordinateur en tuiles : processeur, mémoire, disque avec sa jauge
+        let tuiles = gtk::Grid::new();
+        tuiles.set_column_spacing(12);
+        tuiles.set_column_homogeneous(true);
+        tuiles.set_margin_top(4);
+        let tuile = |icone: &str, titre: &str, valeur: &str| {
+            let t = gtk::Box::new(gtk::Orientation::Vertical, 8);
+            t.add_css_class("tuile-info");
+            let h = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+            h.append(&icones::image(icone, 30));
+            let l = etiquette(titre, "texte-info");
+            l.set_valign(gtk::Align::Center);
+            h.append(&l);
+            t.append(&h);
+            let v = etiquette(valeur, "valeur");
+            v.set_max_width_chars(22);
+            t.append(&v);
+            t
+        };
+        tuiles.attach(&tuile("r-processeur", &tr("Processeur"), &processeur.replace("(R)", "").replace("(TM)", "")), 0, 0, 1, 1);
+        tuiles.attach(&tuile("r-memoire", &tr("Mémoire"), &memoire), 1, 0, 1, 1);
         if let Some((total, libre)) = disque() {
-            let mo = |o: u64| crate::tr::entier_espace(o / 1_000_000);
             let go = |o: u64| crate::tr::entier_espace((o + 500_000_000) / 1_000_000_000);
-            page.append(&etiquette(
-                &trv("Disque : {go} Go ({mo} Mo), libre : {libre_go} Go ({libre_mo} Mo)",
-                    &[("go", &go(total)), ("mo", &mo(total)), ("libre_go", &go(libre)), ("libre_mo", &mo(libre))]),
-                "texte-info",
-            ));
+            let t = tuile("r-disque", &tr("Disque"), &trv("{n} Go", &[("n", &go(total))]));
+            let jauge = gtk::LevelBar::for_interval(0.0, 1.0);
+            jauge.add_css_class("jauge");
+            jauge.set_value(if total > 0 { 1.0 - libre as f64 / total as f64 } else { 0.0 });
+            t.append(&jauge);
+            t.append(&etiquette(&trv("{n} Go libres", &[("n", &go(libre))]), "texte-info"));
+            tuiles.attach(&t, 2, 0, 1, 1);
         }
+        page.append(&tuiles);
+        page.append(&details);
         // Écran : résolution et taille d'affichage (utile pour l'assistance)
         let ecrans: Vec<String> = appareils::lire_ecrans()
             .iter()
@@ -1048,17 +1322,33 @@ impl Reglages {
             })
             .collect();
         if !ecrans.is_empty() {
-            page.append(&etiquette(&format!("{} : {}", tr("Écran"), ecrans.join(" ; ")), "texte-info"));
+            details.append(&rangee("r-ecran", "Écran", &ecrans.join(" ; "), None).0);
         }
         // v1.0.5 : noyau Linux (stable de Debian, ou récent pour le matériel très récent)
-        let ligne_noyau = etiquette(&trv("Noyau Linux : {v}", &[("v", &noyau_actuel())]), "texte-info");
-        page.append(&ligne_noyau);
+        let ligne_noyau = etiquette(&trv("Noyau Linux : {v}", &[("v", &noyau_actuel())]), "titre-rangee");
+        let r_noyau = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+        r_noyau.add_css_class("rangee");
+        let i_noyau = icones::image("r-noyau", 34);
+        i_noyau.set_valign(gtk::Align::Start);
+        r_noyau.append(&i_noyau);
+        let col_noyau = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        col_noyau.set_hexpand(true);
+        col_noyau.set_valign(gtk::Align::Center);
+        col_noyau.append(&ligne_noyau);
         let bloc_noyau = gtk::Box::new(gtk::Orientation::Vertical, 6);
-        page.append(&bloc_noyau);
+        col_noyau.append(&bloc_noyau);
+        r_noyau.append(&col_noyau);
+        details.append(&r_noyau);
         remplir_noyau(&ligne_noyau, &bloc_noyau, None);
-        // Signaler un problème : message préparé pour l'assistance, avec le relevé
-        let signaler = petit("Signaler un problème", false);
-        signaler.set_halign(gtk::Align::Start);
+        // Licence et « Signaler un problème » : deux boutons pilules
+        let boutons = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        boutons.set_margin_top(6);
+        let licence = gtk::Button::with_label(&tr("Lire la licence"));
+        licence.add_css_class("pilule");
+        licence.connect_clicked(|_| crate::lancer(&["gio", "open", "/usr/share/doc/soleos/LICENSE"]));
+        let signaler = gtk::Button::with_label(&tr("Signaler un problème"));
+        signaler.add_css_class("pilule");
+        signaler.add_css_class("principal");
         {
             let moi = Rc::downgrade(self);
             signaler.connect_clicked(move |_| {
@@ -1067,14 +1357,16 @@ impl Reglages {
                 }
             });
         }
-        page.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        page.append(&signaler);
+        boutons.append(&licence);
+        boutons.append(&signaler);
+        page.append(&boutons);
         // (v1.0.3 : la réparation est une tuile rouge du menu des Réglages)
     }
 
     // --- Caméra (v13) ---------------------------------------------------------------
     /// Caméras vues par le pilote standard du noyau (UVC) et essai dans l'application Caméra
     /// Réglages → Sauvegarde (v1) : destination, automatique chaque semaine, maintenant, ouvrir
+    #[allow(dead_code)] // (v1.3) remplacée par l'app « Sauvegarde » ; gardée pour un retour arrière
     fn remplir_sauvegarde(self: &Rc<Self>) {
         use crate::sauvegarde as sv;
         let page = &self.sauvegarde;
@@ -1189,7 +1481,6 @@ impl Reglages {
     fn remplir_camera(self: &Rc<Self>) {
         let page = &self.camera;
         vider(page);
-        page.append(&etiquette(&tr("Caméra"), "nom-appareil"));
         let mut noms: Vec<String> = Vec::new();
         if let Ok(liste) = std::fs::read_dir("/sys/class/video4linux") {
             let mut entrees: Vec<_> = liste.flatten().map(|e| e.path()).collect();
@@ -1207,13 +1498,20 @@ impl Reglages {
                 }
             }
         }
+        // (v1.3) Pas de caméra : une illustration plutôt qu'une ligne de texte ; sinon, une carte
         if noms.is_empty() {
-            page.append(&etiquette(&tr("Aucune caméra détectée. Une webcam USB fonctionne dès qu'on la branche."), "texte-info"));
+            page.append(&vide_illustre("r-camera", "Aucune caméra détectée. Une webcam USB fonctionne dès qu'on la branche."));
         } else {
+            let carte = carte_page();
             for n in &noms {
-                page.append(&etiquette(&trv("{nom} : prête (pilote standard)", &[("nom", n)]), "texte-info"));
+                let pret = gtk::Label::new(Some(&tr("Prête")));
+                pret.add_css_class("pastille-verte");
+                carte.append(&rangee("r-camera", n, "", Some(pret.upcast_ref())).0);
             }
-            let essai = petit("Tester la caméra", true);
+            page.append(&carte);
+            let essai = gtk::Button::with_label(&tr("Tester la caméra"));
+            essai.add_css_class("pilule");
+            essai.add_css_class("principal");
             essai.set_halign(gtk::Align::Start);
             let info = etiquette("", "texte-info");
             {
@@ -1242,25 +1540,35 @@ impl Reglages {
             page.append(&essai);
             page.append(&info);
         }
-        page.append(&etiquette(&tr("Les applications (navigateur, visio) demandent la permission avant d'utiliser la caméra."), "texte-info"));
+        let prive = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+        prive.add_css_class("encadre-vert");
+        prive.append(&icones::image("r-bouclier", 30));
+        let l = etiquette(&tr("Les applications (navigateur, visio) demandent la permission avant d'utiliser la caméra."), "texte-fort");
+        l.set_valign(gtk::Align::Center);
+        prive.append(&l);
+        page.append(&prive);
     }
 
     // --- Navigateur ------------------------------------------------------------------
     fn remplir_navigateur(self: &Rc<Self>) {
         let n = &self.navigateur;
         vider(n);
-        n.append(&etiquette(&tr("Navigateur"), "nom-appareil"));
         // (v1.2) Navigateur du bouton « Internet » et de la recherche
-        n.append(&etiquette(&tr("Navigateur du bouton Internet"), "titre-menu"));
+        // (v1.3) Les navigateurs en vignettes, avec leur logo
         let actuel = crate::navigateur::choisi();
         let installes = crate::navigateur::installes();
+        let grille = grille_vignettes(3);
         for (id, nom) in &installes {
             let coche = *id == actuel;
-            let b = gtk::Button::with_label(&format!("{}  {}", if coche { "✓" } else { "    " }, nom));
-            b.add_css_class("menu");
-            if let Some(l) = b.child().and_then(|c| c.downcast::<gtk::Label>().ok()) {
-                l.set_xalign(0.0);
+            let logo = if id.contains("chromium") || id.is_empty() {
+                Some(icones::image("internet", 48))
+            } else {
+                crate::icones::appli(None, &[id.trim_end_matches(".desktop"), nom], 48)
             }
+            .unwrap_or_else(|| icones::image("internet", 48));
+            let detail = if id.contains("chromium") { n_("intégré à SoleOS") } else { n_("installé depuis Applications") };
+            let affiche = if id.contains("chromium") { "Chromium".to_string() } else { nom.clone() };
+            let b = vignette(&logo, &affiche, detail, coche);
             let moi = Rc::downgrade(self);
             let id = id.clone();
             b.connect_clicked(move |_| {
@@ -1269,15 +1577,20 @@ impl Reglages {
                     m.remplir_navigateur();
                 }
             });
-            n.append(&b);
+            grille.append(&b);
         }
+        let titre_nav = etiquette(&tr("Navigateur du bouton Internet"), "titre-rangee");
+        n.append(&titre_nav);
+        n.append(&grille);
         if installes.len() < 2 {
             n.append(&etiquette(
                 &tr("Vous préférez Google Chrome, Firefox ou Edge ? Installez-le depuis « Applications » : il apparaîtra ici."),
                 "texte-info",
             ));
         }
-        n.append(&etiquette(&tr("Remettre à neuf"), "titre-menu"));
+        let carte_neuf = carte_page();
+        carte_neuf.append(&rangee("r-reglages", "Remettre à neuf", "", None).0);
+        n.append(&carte_neuf);
         let (extensions, notifications) = crate::navigateur::etat();
         let mut constat = Vec::new();
         if extensions > 0 {
@@ -1308,24 +1621,34 @@ impl Reglages {
                 "texte-info",
             );
             alerte.add_css_class("attention-texte");
-            n.append(&alerte);
+            alerte.add_css_class("bloc-carte");
+            carte_neuf.append(&alerte);
         }
-        n.append(&etiquette(
+        let explication = etiquette(
             "Des publicités ou des pages s'ouvrent toutes seules ? Le navigateur peut être remis à neuf : extensions, \
              notifications des sites, page d'accueil et moteur de recherche sont effacés. Vos favoris, mots de passe \
              et historique sont gardés.",
             "texte-info",
-        ));
-        let bouton = petit(&tr("Remettre le navigateur à neuf"), true);
+        );
+        explication.add_css_class("bloc-carte");
+        carte_neuf.append(&explication);
+        let bouton = gtk::Button::with_label(&tr("Remettre le navigateur à neuf"));
+        bouton.add_css_class("pilule");
+        bouton.add_css_class("principal");
         bouton.set_halign(gtk::Align::Start);
         let resultat = etiquette("", "texte-info");
-        n.append(&bouton);
-        n.append(&resultat);
+        resultat.set_visible(false);
+        let bas = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        bas.add_css_class("bloc-carte");
+        bas.append(&bouton);
+        bas.append(&resultat);
+        carte_neuf.append(&bas);
         let moi = Rc::downgrade(self);
         let (b, res) = (bouton.clone(), resultat.clone());
         bouton.connect_clicked(move |_| {
             b.set_sensitive(false);
             res.set_label(&tr("Fermeture du navigateur et remise à neuf…"));
+            res.set_visible(true);
             let (b, res, moi) = (b.clone(), res.clone(), moi.clone());
             en_fond(crate::navigateur::remettre_a_neuf, move |r| {
                 b.set_sensitive(true);
@@ -1356,44 +1679,53 @@ impl Reglages {
     fn remplir_rail(self: &Rc<Self>) {
         let p = &self.page_rail;
         vider(p);
-        p.append(&etiquette(&tr("Rail des applications"), "nom-appareil"));
-        p.append(&etiquette(&tr("Les applications ouvertes, la batterie et le bouton marche/arrêt."), "texte-info"));
         let actuel = crate::rail::lire();
-        p.append(&etiquette(&tr("Position"), "titre-menu"));
-        let rangee = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-        rangee.add_css_class("onglets");
-        let mut premier: Option<gtk::ToggleButton> = None;
-        for (cote, nom) in [
-            (crate::rail::Cote::Gauche, n_("À gauche")),
-            (crate::rail::Cote::Droite, n_("À droite")),
-            (crate::rail::Cote::Bas, n_("En bas")),
+        // (v1.3) Position en vignettes : un petit écran avec le rail dessiné à sa place
+        let grille = grille_vignettes(3);
+        for (cote, nom, detail) in [
+            (crate::rail::Cote::Gauche, n_("À gauche"), n_("comme à l'origine")),
+            (crate::rail::Cote::Droite, n_("À droite"), n_("le long du bord droit")),
+            (crate::rail::Cote::Bas, n_("En bas"), n_("comme une barre des tâches")),
         ] {
-            let b = gtk::ToggleButton::with_label(&tr(nom));
-            if let Some(pr) = &premier {
-                b.set_group(Some(pr));
-            } else {
-                premier = Some(b.clone());
-            }
-            b.set_active(cote == actuel.cote);
+            let dessin = gtk::DrawingArea::new();
+            dessin.set_content_width(112);
+            dessin.set_content_height(70);
+            dessin.set_draw_func(move |_, c, w, h| {
+                let (w, h) = (w as f64, h as f64);
+                // écran : fond bleu nuit, deux fenêtres claires
+                c.set_source_rgb(0.12, 0.16, 0.30);
+                c.rectangle(0.0, 0.0, w, h);
+                let _ = c.fill();
+                c.set_source_rgba(0.85, 0.88, 0.95, 0.35);
+                let (x0, y0) = match cote { crate::rail::Cote::Gauche => (22.0, 10.0), _ => (10.0, 10.0) };
+                c.rectangle(x0 + 4.0, y0, 46.0, 30.0);
+                let _ = c.fill();
+                c.rectangle(x0 + 34.0, y0 + 18.0, 40.0, 26.0);
+                let _ = c.fill();
+                // le rail, en or
+                c.set_source_rgb(1.0, 0.76, 0.24);
+                match cote {
+                    crate::rail::Cote::Gauche => c.rectangle(4.0, 6.0, 10.0, h - 12.0),
+                    crate::rail::Cote::Droite => c.rectangle(w - 14.0, 6.0, 10.0, h - 12.0),
+                    crate::rail::Cote::Bas => c.rectangle(10.0, h - 13.0, w - 20.0, 9.0),
+                }
+                let _ = c.fill();
+            });
+            let b = vignette(&dessin, nom, detail, cote == actuel.cote);
             let moi = Rc::downgrade(self);
-            b.connect_toggled(move |b| {
-                if b.is_active() {
-                    if let Some(m) = moi.upgrade() {
-                        let mut r = crate::rail::lire();
-                        r.cote = cote;
-                        m.appliquer_rail(r);
-                    }
+            b.connect_clicked(move |_| {
+                if let Some(m) = moi.upgrade() {
+                    let mut r = crate::rail::lire();
+                    r.cote = cote;
+                    m.appliquer_rail(r);
+                    m.remplir_rail();
                 }
             });
-            rangee.append(&b);
+            grille.append(&b);
         }
-        p.append(&rangee);
-        p.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        let ligne = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-        let texte = etiquette(&tr("Masquer quand une application occupe l'écran"), "texte-menu");
-        texte.set_hexpand(true);
+        p.append(&grille);
+        let carte = carte_page();
         let interrupteur = gtk::Switch::new();
-        interrupteur.set_valign(gtk::Align::Center);
         interrupteur.set_active(actuel.auto);
         let moi = Rc::downgrade(self);
         interrupteur.connect_state_set(move |_, oui| {
@@ -1404,13 +1736,13 @@ impl Reglages {
             }
             glib::Propagation::Proceed
         });
-        ligne.append(&texte);
-        ligne.append(&interrupteur);
-        p.append(&ligne);
-        p.append(&etiquette(
-            &tr("Le rail se replie en une fine languette contre le bord de l'écran : approchez la souris pour le faire revenir. En plein écran (vidéo, présentation), il disparaît complètement."),
-            "texte-info",
-        ));
+        carte.append(&rangee(
+            "r-rail",
+            "Masquer quand une application occupe l'écran",
+            "Le rail se replie en une fine languette contre le bord de l'écran : approchez la souris pour le faire revenir. En plein écran (vidéo, présentation), il disparaît complètement.",
+            Some(interrupteur.upcast_ref()),
+        ).0);
+        p.append(&carte);
     }
 
     fn appliquer_rail(&self, r: crate::rail::Reglage) {
@@ -1423,43 +1755,25 @@ impl Reglages {
     fn remplir_taille(self: &Rc<Self>) {
         let m = &self.taille;
         vider(m);
-        m.append(&etiquette(&tr("Taille d'affichage"), "nom-appareil"));
-        m.append(&etiquette(&tr("Agrandit tout l'écran : textes, boutons et fenêtres."), "texte-info"));
-        // Mode grand confort (v1) : textes et curseur plus grands, en plus de la taille choisie
-        let ligne_confort = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-        let textes_confort = gtk::Box::new(gtk::Orientation::Vertical, 2);
-        textes_confort.set_hexpand(true);
-        textes_confort.append(&etiquette(&tr("Mode grand confort"), "texte-menu"));
-        textes_confort.append(&etiquette(&tr("Textes plus grands et curseur plus visible, dans toutes les applications."), "texte-info"));
-        ligne_confort.append(&textes_confort);
-        let confort = gtk::Switch::new();
-        confort.set_valign(gtk::Align::Center);
-        confort.set_active(crate::systeme::grand_confort());
-        confort.connect_state_set(|_, oui| {
-            std::thread::spawn(move || crate::systeme::choisir_grand_confort(oui));
-            glib::Propagation::Proceed
-        });
-        ligne_confort.append(&confort);
-        m.append(&ligne_confort);
-        m.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        // (v1.3) Les tailles en vignettes : « Aa » à la taille qu'on obtiendra
         let choix = appareils::taille_choisie();
-        for (valeur, nom) in [
-            (None, n_("Automatique (selon l'écran)")),
-            (Some(1.0f32), n_("Normale (100 %)")),
-            (Some(1.25), n_("Grande (125 %)")),
-            (Some(1.5), n_("Très grande (150 %)")),
-            (Some(2.0), n_("Maximale (200 %)")),
+        let grille = grille_vignettes(5);
+        for (valeur, nom, detail, px) in [
+            (None, n_("Automatique"), n_("selon l'écran"), 22),
+            (Some(1.0f32), n_("Normale"), "100 %", 18),
+            (Some(1.25), n_("Grande"), "125 %", 23),
+            (Some(1.5), n_("Très grande"), "150 %", 28),
+            (Some(2.0), n_("Maximale"), "200 %", 36),
         ] {
             let coche = match (choix, valeur) {
                 (None, None) => true,
                 (Some(a), Some(b)) => (a - b).abs() < 0.01,
                 _ => false,
             };
-            let b = gtk::Button::with_label(&format!("{}  {}", if coche { "✓" } else { "    " }, tr(nom)));
-            b.add_css_class("menu");
-            if let Some(l) = b.child().and_then(|c| c.downcast::<gtk::Label>().ok()) {
-                l.set_xalign(0.0);
-            }
+            let aa = gtk::Label::new(None);
+            aa.set_markup(&format!("<span font_weight=\"bold\" size=\"{}\">Aa</span>", px * 1024));
+            let detail = if detail.contains('%') { crate::tr::pourcent(detail.trim_end_matches(" %").parse::<i32>().unwrap_or(100)) } else { detail.to_string() };
+            let b = vignette(&aa, nom, &detail, coche);
             let moi = Rc::downgrade(self);
             b.connect_clicked(move |_| {
                 appareils::choisir_taille(valeur);
@@ -1468,14 +1782,28 @@ impl Reglages {
                     m.remplir_taille();
                 }
             });
-            m.append(&b);
+            grille.append(&b);
         }
+        m.append(&grille);
+        // Mode grand confort (v1) et taille personnalisée, dans une carte
+        let carte = carte_page();
+        let confort = gtk::Switch::new();
+        confort.set_active(crate::systeme::grand_confort());
+        confort.connect_state_set(|_, oui| {
+            std::thread::spawn(move || crate::systeme::choisir_grand_confort(oui));
+            glib::Propagation::Proceed
+        });
+        carte.append(&rangee("r-utilisateur", "Mode grand confort", "Textes plus grands et curseur plus visible, dans toutes les applications.", Some(confort.upcast_ref())).0);
+        m.append(&carte);
         // Taille personnalisée : de 75 % à 200 %, par pas de 5 %
         let presets = [1.0f32, 1.25, 1.5, 2.0];
         let perso = choix.filter(|v| !presets.iter().any(|p| (p - v).abs() < 0.01));
         let ligne_perso = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        ligne_perso.add_css_class("ligne-perso");
-        let titre = etiquette(&format!("{}  {}", if perso.is_some() { "✓" } else { "    " }, tr("Personnalisée")), "texte-menu");
+        ligne_perso.add_css_class("rangee");
+        let i_perso = icones::image("r-taille", 34);
+        i_perso.set_valign(gtk::Align::Center);
+        ligne_perso.append(&i_perso);
+        let titre = etiquette(&format!("{}{}", if perso.is_some() { "✓ " } else { "" }, tr("Personnalisée")), "titre-rangee");
         titre.set_hexpand(true);
         titre.set_xalign(0.0);
         let actuelle = perso.or(choix).unwrap_or(1.0);
@@ -1501,7 +1829,7 @@ impl Reglages {
                 }
             });
         }
-        m.append(&ligne_perso);
+        carte.append(&ligne_perso);
         self.ajouter_resolutions(m);
     }
 
@@ -1579,10 +1907,16 @@ impl Reglages {
         let fuseau = lire("Timezone");
         let auto = lire("NTP") == "yes";
         let maintenant = glib::DateTime::now_local().ok();
-        m.append(&etiquette(&tr("Date et heure"), "nom-appareil"));
+        // (v1.3) Grande horloge et date, dans une carte
+        let carte = carte_page();
         if let Some(d) = &maintenant {
-            m.append(&etiquette(&d.format(&tr("%A %e %B %Y, %H:%M")).map(|t| t.to_string()).unwrap_or_default(), "texte-info"));
+            let horloge = gtk::Box::new(gtk::Orientation::Vertical, 2);
+            horloge.add_css_class("bloc-carte");
+            horloge.append(&etiquette(&d.format("%H:%M").map(|t| t.to_string()).unwrap_or_default(), "chiffre-grand"));
+            horloge.append(&etiquette(&d.format(&tr("%A %e %B %Y")).map(|t| t.to_string()).unwrap_or_default(), "texte-fort"));
+            carte.append(&horloge);
         }
+        m.append(&carte);
         let message = etiquette("", "texte-info");
         message.set_visible(false);
         let changer = {
@@ -1615,18 +1949,21 @@ impl Reglages {
             }
         };
         // Réglage automatique par Internet
-        let b = gtk::Button::with_label(&format!("{}  {}", if auto { "✓" } else { "    " }, tr("Réglage automatique (par Internet)")));
-        b.add_css_class("menu");
-        if let Some(l) = b.child().and_then(|c| c.downcast::<gtk::Label>().ok()) {
-            l.set_xalign(0.0);
-        }
+        let inter = gtk::Switch::new();
+        inter.set_active(auto);
         let c = changer.clone();
-        b.connect_clicked(move |_| c(vec!["heure-auto".into(), if auto { "non".into() } else { "oui".into() }]));
-        m.append(&b);
+        inter.connect_state_set(move |_, oui| {
+            if oui != auto {
+                c(vec!["heure-auto".into(), if oui { "oui".into() } else { "non".into() }]);
+            }
+            glib::Propagation::Proceed
+        });
+        let (r_auto, _) = rangee("r-horloge", "Réglage automatique (par Internet)", "", Some(inter.upcast_ref()));
+        carte.append(&r_auto);
         // Réglage manuel (sans Internet)
         if !auto {
             let ligne_manuelle = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            ligne_manuelle.set_margin_start(18);
+            ligne_manuelle.add_css_class("bloc-carte");
             let saisie = gtk::Entry::new();
             saisie.add_css_class("champ");
             saisie.set_hexpand(true);
@@ -1639,12 +1976,14 @@ impl Reglages {
             ok.connect_clicked(move |_| c(vec!["heure-regler".into(), e.text().trim().to_string()]));
             ligne_manuelle.append(&saisie);
             ligne_manuelle.append(&ok);
-            m.append(&ligne_manuelle);
+            carte.append(&ligne_manuelle);
         }
         m.append(&message);
         // Fuseau horaire
-        m.append(&etiquette(&tr("Fuseau horaire"), "titre-menu"));
+        let carte_fuseau = carte_page();
+        carte_fuseau.append(&rangee("r-internet", "Fuseau horaire", "", None).0);
         let liste = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        liste.add_css_class("bloc-carte");
         for (zone, nom) in FUSEAUX {
             let coche = fuseau == *zone;
             let b = gtk::Button::with_label(&format!("{}  {}", if coche { "✓" } else { "    " }, tr(nom)));
@@ -1663,7 +2002,8 @@ impl Reglages {
             .max_content_height(220)
             .child(&liste)
             .build();
-        m.append(&defil);
+        carte_fuseau.append(&defil);
+        m.append(&carte_fuseau);
     }
 
     // --- Code et verrouillage -------------------------------------------------------
@@ -1677,10 +2017,16 @@ impl Reglages {
         let s = &self.securite;
         vider(s);
         let e = self.etat.borrow().clone();
-        s.append(&etiquette(&tr("Code et verrouillage"), "nom-appareil"));
 
-        // Verrouillage automatique
-        s.append(&etiquette(&tr("Verrouiller l'écran après"), "titre-menu"));
+        // (v1.3) Verrouillage automatique, dans une carte
+        let carte_verrou = carte_page();
+        carte_verrou.append(&rangee(
+            "r-cadenas",
+            "Verrouiller l'écran après",
+            "L'écran se verrouille aussi quand l'ordinateur se met en veille (capot fermé). Raccourci : touche Windows + L.",
+            None,
+        ).0);
+        s.append(&carte_verrou);
         let rangee = gtk::Box::new(gtk::Orientation::Horizontal, 4);
         rangee.add_css_class("onglets");
         let actuel = securite::delai_verrouillage();
@@ -1700,13 +2046,14 @@ impl Reglages {
             });
             rangee.append(&b);
         }
-        s.append(&rangee);
-        s.append(&etiquette(
-            "L'écran se verrouille aussi quand l'ordinateur se met en veille (capot fermé). Raccourci : touche Windows + L.",
-            "texte-info",
-        ));
+        let bas_verrou = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        bas_verrou.add_css_class("bloc-carte");
+        rangee.set_hexpand(true);
+        bas_verrou.append(&rangee);
+        carte_verrou.append(&bas_verrou);
         if e.verrouillable {
-            let maintenant = petit(&tr("🔒  Verrouiller maintenant"), false);
+            let maintenant = gtk::Button::with_label(&tr("Verrouiller maintenant"));
+            maintenant.add_css_class("pilule");
             maintenant.set_halign(gtk::Align::Start);
             let moi = Rc::downgrade(self);
             maintenant.connect_clicked(move |_| {
@@ -1715,18 +2062,29 @@ impl Reglages {
                 }
                 securite::verrouiller();
             });
-            s.append(&maintenant);
+            bas_verrou.append(&maintenant);
         }
 
-        s.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        // État de la protection : encadré vert (chiffré) ou orange (pas encore)
+        let encadre = |vert: bool, texte: &str| {
+            let b = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+            b.add_css_class(if vert { "encadre-vert" } else { "encadre-orange" });
+            let i = icones::image(if vert { "r-bouclier" } else { "r-bouclier-alerte" }, 34);
+            i.set_valign(gtk::Align::Start);
+            b.append(&i);
+            let l = etiquette(texte, "texte-fort");
+            l.set_hexpand(true);
+            l.set_valign(gtk::Align::Center);
+            b.append(&l);
+            b
+        };
         if !e.chiffre {
-            s.append(&etiquette(
+            s.append(&encadre(false, 
                 &if std::path::Path::new("/run/live/medium").exists() {
                     tr("Essai depuis la clé USB : le code se choisit après l'installation de SoleOS.")
                 } else {
                     tr("Les fichiers de cet ordinateur ne sont pas chiffrés (SoleOS installé avant la version 9). « Réparer → Tout effacer » active la protection.")
                 },
-                "texte-info",
             ));
             return;
         }
@@ -1747,20 +2105,23 @@ impl Reglages {
         // Textes en version « code » ou « mot de passe » (phrases entières, pour la traduction)
         let par_code = e.par_code();
         let selon = move |code: &str, mdp: &str| if par_code { tr(code) } else { tr(mdp) };
-        s.append(&etiquette(
+        s.append(&encadre(
+            true,
             &selon(
                 "Vos fichiers sont chiffrés. Ils s'ouvrent au démarrage avec votre code (protégé par la puce de sécurité de l'ordinateur).",
                 "Vos fichiers sont chiffrés. Ils s'ouvrent au démarrage avec votre mot de passe.",
             ),
-            "texte-info",
         ));
+        let actions = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        actions.set_margin_top(4);
+        s.append(&actions);
 
         // Changer mon code
         let zone = gtk::Box::new(gtk::Orientation::Vertical, 8);
         zone.add_css_class("zone-mdp");
         zone.set_visible(false);
-        let changer = petit(&selon("Changer mon code…", "Changer mon mot de passe…"), false);
-        changer.set_halign(gtk::Align::Start);
+        let changer = gtk::Button::with_label(&selon("Changer mon code…", "Changer mon mot de passe…"));
+        changer.add_css_class("pilule");
         let z = zone.clone();
         let autre_zone: Rc<RefCell<Option<gtk::Box>>> = Rc::new(RefCell::new(None));
         let az = autre_zone.clone();
@@ -1774,7 +2135,7 @@ impl Reglages {
             let c = changer.clone();
             glib::timeout_add_local_once(std::time::Duration::from_millis(1500), move || c.emit_clicked());
         }
-        s.append(&changer);
+        actions.append(&changer);
         s.append(&zone);
         let ancien = saisie_secrete(&selon("Code actuel (ou clé de secours)", "Mot de passe actuel (ou clé de secours)"));
         let nouveau = saisie_secrete(&selon("Nouveau code (6 chiffres)", "Nouveau mot de passe (8 caractères ou plus)"));
@@ -1854,14 +2215,14 @@ impl Reglages {
         zone_cle.add_css_class("zone-mdp");
         zone_cle.set_visible(false);
         *autre_zone.borrow_mut() = Some(zone_cle.clone());
-        let nouvelle = petit(&tr("Nouvelle clé de secours…"), false);
-        nouvelle.set_halign(gtk::Align::Start);
+        let nouvelle = gtk::Button::with_label(&tr("Nouvelle clé de secours…"));
+        nouvelle.add_css_class("pilule");
         let (z, autre) = (zone_cle.clone(), zone.clone());
         nouvelle.connect_clicked(move |_| {
             autre.set_visible(false);
             z.set_visible(!z.is_visible());
         });
-        s.append(&nouvelle);
+        actions.append(&nouvelle);
         s.append(&zone_cle);
         zone_cle.append(&etiquette(
             "Si vous avez perdu votre papier, ou si quelqu'un a pu le voir : la clé actuelle ne fonctionnera plus.",

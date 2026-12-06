@@ -2,9 +2,15 @@
 # SoleOS : verrouillage automatique de l'écran.
 # Délai en minutes dans ~/.config/soleos/verrouillage (0 = jamais ; 10 par défaut).
 # Mise en veille (capot fermé…) : toujours verrouillé avant.
+# (v1.3) Batterie : après 1 minute sans clavier ni souris, l'écran baisse doucement ; il revient
+# au moindre mouvement (pas pendant une vidéo : le navigateur empêche la mise au repos) ;
+# après 20 minutes sans rien faire, l'ordinateur se met en veille (verrouillé avant).
 m="$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/soleos/verrouillage" 2>/dev/null || echo 10)"
 case "$m" in ''|*[!0-9]*) m=10 ;; esac
 if [ "$m" -gt 0 ]; then
-  exec swayidle -w timeout $((m * 60)) soleos-verrouiller before-sleep soleos-verrouiller
+  exec swayidle -w timeout 60 'soleos-repos-ecran baisser' resume 'soleos-repos-ecran remettre' \
+    timeout $((m * 60)) soleos-verrouiller timeout 1200 'soleos-repos-ecran veille' \
+    before-sleep soleos-verrouiller
 fi
-exec swayidle -w before-sleep soleos-verrouiller
+exec swayidle -w timeout 60 'soleos-repos-ecran baisser' resume 'soleos-repos-ecran remettre' \
+  timeout 1200 'soleos-repos-ecran veille' before-sleep soleos-verrouiller

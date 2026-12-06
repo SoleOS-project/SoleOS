@@ -517,10 +517,7 @@ pub fn page_reglages(page: &gtk::Box) {
         page.remove(&e);
     }
     page.add_css_class("reglages-langue");
-    let titre = gtk::Label::new(Some(&tr("Langue et clavier")));
-    titre.add_css_class("nom-appareil");
-    titre.set_xalign(0.0);
-    page.append(&titre);
+    // (v1.3) le titre est dans l'en-tête de la page des Réglages
     let (d, v) = clavier_actuel();
     let selecteur = Selecteur::nouveau(langue_de_depart(), index_clavier(&d, &v), false, 3);
     page.append(&selecteur.racine);

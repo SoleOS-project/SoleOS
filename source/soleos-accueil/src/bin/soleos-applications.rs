@@ -16,7 +16,7 @@ mod icones;
 mod theme;
 #[path = "../tr.rs"]
 mod tr;
-use tr::{tr, trv};
+use tr::{n_, tr, trv};
 
 use std::cell::RefCell;
 use std::process::Command;
@@ -29,46 +29,57 @@ use gtk::{gdk, glib};
 use applis::{Installee, Proposee};
 
 const STYLE: &str = r#"
-/* Applications : thème clair (comme les autres applications), accent jaune Éclair */
-window.applications { background-color: #F4F6FA; background-image: none; color: #1B2033; }
-.applications label { color: #1B2033; }
+/* (v1.3) Applications : thème sombre comme le reste de SoleOS, accent jaune Éclair */
+window.applications { background-color: #0B1020; background-image: none; color: #E9ECF5; }
+.applications label { color: #E9ECF5; }
 .titre { font-size: 30px; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; }
-.sous-titre { font-size: 16px; color: #4A5368; }
-.discret { font-size: 13px; color: #5B6478; }
-.applications .discret { color: #5B6478; }
-.categorie { font-size: 15px; font-weight: 600; color: #3B4256; margin-top: 18px; }
-.onglets button { padding: 8px 18px; border-radius: 999px; background: none; border: none; box-shadow: none; color: #3B4256; font-size: 15px; }
+.sous-titre { font-size: 16px; color: #A7B0C8; }
+.discret { font-size: 13px; color: #A7B0C8; }
+.applications .discret { color: #A7B0C8; }
+.categorie { font-size: 15px; font-weight: 700; color: #C9D0E2; margin-top: 18px; }
+.onglets { background: #141A2E; border: 1px solid #2A3352; border-radius: 999px; padding: 4px; }
+.onglets button { padding: 8px 18px; border-radius: 999px; background: none; border: none; box-shadow: none; color: #C9D0E2; font-size: 15px; }
+.onglets button label { color: #C9D0E2; }
 .onglets button:checked { background: #FFC23D; color: #0B2A5B; }
-.onglets button:checked label { color: #0B2A5B; }
-.onglets button:hover { background: #E6EAF2; }
+.onglets button:checked label { color: #0B2A5B; font-weight: 700; }
+.onglets button:hover:not(:checked) { background: #1F2847; }
 button.tuile-appli { background: none; border: none; box-shadow: none; border-radius: 20px; padding: 12px; }
-button.tuile-appli:hover { background: #E6EAF2; }
+button.tuile-appli:hover { background: #1A2138; }
 .nom-tuile { font-size: 14px; }
-.applications .carte { padding: 14px 16px; background: #FFFFFF; border: 1px solid #DCE2EC; border-radius: 18px; }
-.applications .carte:hover { background: #FAFBFD; }
+.applications .carte { padding: 14px 16px; background: #141A2E; border: 1px solid #2A3352; border-radius: 18px; }
+.applications .carte:hover { background: #1A2138; border-color: #3A4570; }
 .nom-carte { font-size: 15px; font-weight: 600; }
-button.principal, button.secondaire { border-radius: 10px; padding: 6px 16px; }
-.applications button.secondaire { background: #E8ECF3; color: #1B2033; border: 1px solid #D5DBE6; }
-.applications button.secondaire label { color: #1B2033; }
-button.fermer { background: #E8ECF3; color: #1B2033; border-radius: 999px; padding: 8px 18px; border: none; box-shadow: none; }
-button.fermer:hover { background: #DDE3EC; }
-button.danger { background: #D93025; color: white; border-radius: 10px; padding: 6px 14px; border: none; box-shadow: none; }
-entry.recherche, .applications entry { background: #FFFFFF; color: #1B2033; border: 1px solid #CFD6E2; border-radius: 14px; padding: 8px 18px; box-shadow: none; min-height: 28px; font-size: 15px; caret-color: #2563EB; }
-entry.recherche:focus-within, .applications entry:focus-within { border-color: #2563EB; }
-.avertissement { background: #FFF4DB; border-radius: 12px; padding: 10px 14px; color: #6B4A00; }
-.avertissement label { color: #6B4A00; }
-.messagerie { background: #FFFFFF; border: 1px solid #DCE2EC; border-radius: 18px; padding: 16px; min-width: 180px; }
-.messagerie:hover { background: #FAFBFD; }
+button.principal, button.secondaire { border-radius: 999px; padding: 6px 16px; }
+.applications button.secondaire { background: #1F2847; color: #E9ECF5; border: 1px solid #2F3A60; }
+.applications button.secondaire label { color: #E9ECF5; }
+button.fermer { background: #1F2847; color: #E9ECF5; border-radius: 999px; padding: 8px 18px; border: 1px solid #2F3A60; box-shadow: none; }
+button.fermer label { color: #E9ECF5; }
+button.fermer:hover { background: #283259; }
+button.danger { background: #DC2626; color: white; border-radius: 999px; padding: 6px 14px; border: none; box-shadow: none; }
+entry.recherche, .applications entry { background: #141A2E; color: #E9ECF5; border: 1px solid #2A3352; border-radius: 14px; padding: 8px 18px; box-shadow: none; min-height: 28px; font-size: 15px; caret-color: #FFC23D; }
+entry.recherche:focus-within, .applications entry:focus-within { border-color: #FFC23D; }
+.avertissement { background: alpha(#F59E0B, 0.13); border: 1px solid alpha(#F59E0B, 0.4); border-radius: 12px; padding: 10px 14px; color: #FDE68A; }
+.avertissement label { color: #FDE68A; }
+.messagerie { background: #141A2E; border: 1px solid #2A3352; border-radius: 18px; padding: 16px; min-width: 180px; }
+.messagerie:hover { background: #1A2138; }
 .pastille { border-radius: 14px; min-width: 52px; min-height: 52px; font-size: 24px; font-weight: 700; color: white; }
 .pastille label { color: white; }
-popover > contents { background-color: #FFFFFF; border: 1px solid #DCE2EC; border-radius: 14px; padding: 6px; }
-popover label { color: #1B2033; }
-popover button.menu { background: none; border: none; box-shadow: none; color: #1B2033; padding: 8px 14px; border-radius: 10px; }
-popover button.menu:hover { background: #EEF1F6; }
-popover button.menu.attention { color: #B4410C; }
+popover > contents { background-color: #141A2E; border: 1px solid #2A3352; border-radius: 14px; padding: 6px; }
+popover label { color: #E9ECF5; }
+popover button.menu { background: none; border: none; box-shadow: none; color: #E9ECF5; padding: 8px 14px; border-radius: 10px; }
+popover button.menu:hover { background: #1F2847; }
+popover button.menu.attention, popover button.menu.attention label { color: #FDBA74; }
 scrollbar { background: none; }
-scrollbar slider { background: #C3CAD6; }
-spinner { color: #2563EB; }
+scrollbar slider { background: #3A4570; }
+spinner { color: #FFC23D; }
+.pastille-recette { color: #2a1d00; background-color: #ffc23d; border-radius: 9px; padding: 1px 8px; font-size: 11px; font-weight: 600; margin-top: 3px; }
+.pastille-recette label, label.pastille-recette { color: #2a1d00; }
+/* (v1.3) Page d'accueil quand aucune application n'est ajoutée */
+.titre-vide { font-size: 24px; font-weight: 800; }
+button.envie { background: #141A2E; border: 1px solid #2A3352; border-radius: 14px; padding: 10px 14px; box-shadow: none; }
+button.envie:hover { background: #1A2138; border-color: #3A4570; }
+button.grand-ajout { background: #FFC23D; color: #0B1020; border-radius: 999px; padding: 12px 26px; font-size: 15px; font-weight: 700; border: none; box-shadow: none; }
+button.grand-ajout label { color: #0B1020; }
 "#;
 
 /// Exécute un travail dans un fil à part, puis la suite dans l'interface.
@@ -145,11 +156,94 @@ fn vider(b: &impl IsA<gtk::Widget>) {
     }
 }
 
+/// (v1.3) « Mes applications » vide : illustration, titre, grand bouton, et des envies
+fn page_vide() -> (gtk::Box, Vec<(gtk::Button, &'static str)>, gtk::Button) {
+    let b = gtk::Box::new(gtk::Orientation::Vertical, 14);
+    b.set_halign(gtk::Align::Center);
+    b.set_margin_top(30);
+    let dessin = gtk::DrawingArea::new();
+    dessin.set_content_width(156);
+    dessin.set_content_height(126);
+    dessin.set_halign(gtk::Align::Center);
+    dessin.set_draw_func(|_, c, _, _| {
+        let carre = |c: &gtk::cairo::Context, x: f64, y: f64, r: f64, g: f64, bl: f64, plein: bool| {
+            let (t, ra) = (58.0, 16.0);
+            c.new_sub_path();
+            c.arc(x + t - ra, y + ra, ra, -std::f64::consts::FRAC_PI_2, 0.0);
+            c.arc(x + t - ra, y + t - ra, ra, 0.0, std::f64::consts::FRAC_PI_2);
+            c.arc(x + ra, y + t - ra, ra, std::f64::consts::FRAC_PI_2, std::f64::consts::PI);
+            c.arc(x + ra, y + ra, ra, std::f64::consts::PI, 1.5 * std::f64::consts::PI);
+            c.close_path();
+            c.set_source_rgb(r, g, bl);
+            if plein {
+                let _ = c.fill();
+            } else {
+                c.set_line_width(3.0);
+                c.set_dash(&[7.0, 5.0], 0.0);
+                let _ = c.stroke();
+                c.set_dash(&[], 0.0);
+                c.move_to(x + 29.0, y + 17.0);
+                c.line_to(x + 29.0, y + 41.0);
+                c.move_to(x + 17.0, y + 29.0);
+                c.line_to(x + 41.0, y + 29.0);
+                c.set_line_width(4.0);
+                c.set_line_cap(gtk::cairo::LineCap::Round);
+                let _ = c.stroke();
+            }
+        };
+        carre(c, 10.0, 14.0, 0.98, 0.45, 0.09, true);
+        carre(c, 78.0, 2.0, 0.05, 0.65, 0.91, true);
+        carre(c, 24.0, 64.0, 0.13, 0.77, 0.37, true);
+        carre(c, 92.0, 64.0, 0.65, 0.55, 0.98, false);
+    });
+    b.append(&dessin);
+    let t = gtk::Label::new(Some(&tr("Vos applications arriveront ici")));
+    t.add_css_class("titre-vide");
+    b.append(&t);
+    let p = gtk::Label::new(Some(&tr("Choisissez-les dans la sélection SoleOS : vérifiées, installées en un clic, sans rien risquer.")));
+    p.add_css_class("sous-titre");
+    p.set_wrap(true);
+    p.set_max_width_chars(52);
+    p.set_justify(gtk::Justification::Center);
+    b.append(&p);
+    let grand = gtk::Button::with_label(&tr("Ajouter des applications"));
+    grand.add_css_class("grand-ajout");
+    grand.set_halign(gtk::Align::Center);
+    b.append(&grand);
+    let ou = gtk::Label::new(Some(&tr("Ou commencez par une envie :")));
+    ou.add_css_class("discret");
+    ou.set_margin_top(8);
+    b.append(&ou);
+    let ligne = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    ligne.set_halign(gtk::Align::Center);
+    let mut envies = Vec::new();
+    for (icone, nom, cat) in [
+        ("d-texte", n_("Bureautique"), "Documents"),
+        ("r-image", n_("Photos"), "Photos et création"),
+        ("r-son", n_("Musique"), "Vidéo et musique"),
+        ("applications", n_("Jeux"), "Jeux"),
+    ] {
+        let c = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        c.append(&icones::image(icone, 30));
+        let l = gtk::Label::new(Some(&tr(nom)));
+        l.add_css_class("nom-carte");
+        c.append(&l);
+        let bt = gtk::Button::builder().child(&c).build();
+        bt.add_css_class("envie");
+        ligne.append(&bt);
+        envies.push((bt, cat));
+    }
+    b.append(&ligne);
+    (b, envies, grand)
+}
+
 struct Fenetre {
     fenetre: gtk::ApplicationWindow,
     pile: gtk::Stack,
     grille_mes: gtk::FlowBox,
     info_mes: gtk::Label,
+    /// (v1.3) Page d'accueil illustrée, quand aucune application n'est ajoutée
+    vide_mes: gtk::Box,
     boutique: gtk::Box,
     recherche: gtk::Entry,
     resultats: gtk::Box,
@@ -169,6 +263,9 @@ impl Fenetre {
             self.grille_mes.remove(&e);
         }
         let liste = applis::installees();
+        self.vide_mes.set_visible(liste.is_empty());
+        self.grille_mes.set_visible(!liste.is_empty());
+        self.info_mes.set_visible(!liste.is_empty());
         self.info_mes.set_label(&if liste.is_empty() {
             tr("Aucune application ajoutée pour l'instant. Touchez « Ajouter » pour en choisir.")
         } else {
@@ -384,6 +481,13 @@ impl Fenetre {
         textes.set_valign(gtk::Align::Center);
         textes.append(&n);
         textes.append(&d);
+        // (v1.3) Recette : la version complète, avec ses outils (petite pastille)
+        if applis::recette(id).is_some() {
+            let p = gtk::Label::new(Some(&tr("✦ Version complète, avec ses outils")));
+            p.add_css_class("pastille-recette");
+            p.set_halign(gtk::Align::Start);
+            textes.append(&p);
+        }
         let bouton = gtk::Button::new();
         bouton.set_valign(gtk::Align::Center);
         let roue = gtk::Spinner::new();
@@ -439,7 +543,7 @@ impl Fenetre {
         let h = bouton.connect_clicked(move |b| {
             let Some(m) = moi.upgrade() else { return };
             if applis::est_installee(&id) {
-                ouvrir_par_accueil(applis::code_craft(&id).unwrap_or(&id));
+                ouvrir_par_accueil(&applis::id_ouverture(&id));
                 let f = m.fenetre.clone();
                 glib::timeout_add_local_once(Duration::from_millis(400), move || f.close());
                 return;
@@ -768,6 +872,8 @@ fn construire(app: &gtk::Application, mode: &str) {
     grille_mes.set_valign(gtk::Align::Start);
     let page_mes = gtk::Box::new(gtk::Orientation::Vertical, 16);
     page_mes.set_margin_top(20);
+    let (vide_mes, envies, grand_ajout) = page_vide();
+    page_mes.append(&vide_mes);
     page_mes.append(&info_mes);
     page_mes.append(&grille_mes);
     let defil_mes = gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).child(&page_mes).vexpand(true).build();
@@ -831,6 +937,32 @@ fn construire(app: &gtk::Application, mode: &str) {
     page_ajout.append(&resultats);
     let defil_ajout = gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).child(&page_ajout).vexpand(true).build();
     pile.add_titled(&defil_ajout, Some("ajouter"), &tr("Ajouter des applications"));
+    // (v1.3) Page vide : le grand bouton et les envies ouvrent la sélection (à la bonne catégorie)
+    {
+        let p = pile.clone();
+        grand_ajout.connect_clicked(move |_| p.set_visible_child_name("ajouter"));
+    }
+    for (b, cat) in envies {
+        let (p, d, bq, pa) = (pile.clone(), defil_ajout.clone(), boutique.clone(), page_ajout.clone());
+        b.connect_clicked(move |_| {
+            p.set_visible_child_name("ajouter");
+            let (d, bq, pa) = (d.clone(), bq.clone(), pa.clone());
+            glib::timeout_add_local_once(Duration::from_millis(350), move || {
+                let mut w = bq.first_child();
+                while let Some(x) = w {
+                    if let Ok(l) = x.clone().downcast::<gtk::Label>() {
+                        if l.label() == tr(cat) {
+                            if let Some(pt) = l.compute_point(&pa, &gtk::graphene::Point::new(0.0, 0.0)) {
+                                d.vadjustment().set_value((pt.y() - 8.0).max(0.0) as f64);
+                            }
+                            break;
+                        }
+                    }
+                    w = x.next_sibling();
+                }
+            });
+        });
+    }
 
     // Largeur de lecture confortable, centrée
     let corps = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -866,6 +998,7 @@ fn construire(app: &gtk::Application, mode: &str) {
         pile: pile.clone(),
         grille_mes,
         info_mes,
+        vide_mes,
         boutique,
         recherche: recherche.clone(),
         resultats,

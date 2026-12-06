@@ -1,0 +1,8 @@
+# SoleOS (v1.3) : icônes des fichiers au logo du logiciel choisi (« Ouvrir avec… → Toujours »),
+# refaites seulement quand les choix de l'utilisateur changent (rien ne tourne en permanence)
+[Unit]
+Description=SoleOS : icônes des fichiers selon le logiciel choisi
+
+[Path]
+PathChanged=%h/.config/mimeapps.list
+Unit=soleos-icones-types.service

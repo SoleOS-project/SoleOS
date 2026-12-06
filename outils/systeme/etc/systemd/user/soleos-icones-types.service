@@ -1,0 +1,7 @@
+[Unit]
+Description=SoleOS : icônes des fichiers selon le logiciel choisi
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/local/bin/soleos-accueil --icones-types

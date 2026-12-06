@@ -12,300 +12,312 @@ msgstr ""
 msgid "{prog} ne répond pas."
 msgstr ""
 
-#: src/appareils.rs:251
+#: src/appareils.rs:255
 msgid "Imprimante"
 msgstr ""
 
-#: src/appareils.rs:256
+#: src/appareils.rs:260
 msgid "Arrêtée"
 msgstr ""
 
-#: src/appareils.rs:258
+#: src/appareils.rs:262
 msgid "Impression en cours…"
 msgstr ""
 
-#: src/appareils.rs:260
+#: src/appareils.rs:264 src/reglages.rs:1505
 msgid "Prête"
 msgstr ""
 
-#: src/appareils.rs:319
+#: src/appareils.rs:372
 msgid "Aucun pilote ne convient à cette imprimante."
 msgstr ""
 
-#: src/appareils.rs:350
+#: src/appareils.rs:403
 msgid "Page de test introuvable."
 msgstr ""
 
-#: src/appareils.rs:464
+#: src/appareils.rs:517
 msgid "L'association a échoué. Mettez l'appareil en mode « association » (souvent un appui long sur son bouton) et réessayez."
 msgstr ""
 
-#: src/appareils.rs:574
+#: src/appareils.rs:627
 msgid "Casque"
 msgstr ""
 
-#: src/appareils.rs:575
+#: src/appareils.rs:628
 msgid "Enceinte"
 msgstr ""
 
-#: src/appareils.rs:576
+#: src/appareils.rs:629
 msgid "Souris"
 msgstr ""
 
-#: src/appareils.rs:577 src/langue.rs:290
+#: src/appareils.rs:630 src/langue.rs:295
 msgid "Clavier"
 msgstr ""
 
-#: src/appareils.rs:578
+#: src/appareils.rs:631
 msgid "Manette"
 msgstr ""
 
-#: src/appareils.rs:579
+#: src/appareils.rs:632
 msgid "Téléphone"
 msgstr ""
 
-#: src/appareils.rs:580
+#: src/appareils.rs:633
 msgid "Ordinateur"
 msgstr ""
 
-#: src/appareils.rs:853
+#: src/appareils.rs:956
 msgid "Aucun deuxième écran branché."
 msgstr ""
 
-#: src/appareils.rs:948 src/reglages.rs:304
-msgid "Imprimantes et scanner"
+#: src/appareils.rs:1070
+msgid "Rechercher les imprimantes à proximité"
 msgstr ""
 
-#: src/appareils.rs:958
-msgid "↻ Rechercher"
+#: src/appareils.rs:1075
+msgid "Cherche les imprimantes branchées en USB ou sur le même réseau"
 msgstr ""
 
-#: src/appareils.rs:960
+#: src/appareils.rs:1091
 msgid "Numériser un document"
 msgstr ""
 
-#: src/appareils.rs:972
+#: src/appareils.rs:1101
 msgid "Imprimantes"
 msgstr ""
 
-#: src/appareils.rs:978 src/appareils.rs:999 src/reglages.rs:305
-msgid "Bluetooth"
-msgstr ""
-
-#: src/appareils.rs:992
+#: src/appareils.rs:1119
 msgid "↻ Rechercher des appareils"
 msgstr ""
 
-#: src/appareils.rs:1004
-msgid "Deuxième écran"
+#: src/appareils.rs:1127 src/reglages.rs:128 src/reglages.rs:441
+msgid "Bluetooth"
 msgstr ""
 
-#: src/appareils.rs:1010 src/reglages.rs:128 src/reglages.rs:307 src/reglages.rs:1016
+#: src/appareils.rs:1141 src/reglages.rs:129 src/reglages.rs:443
 msgid "Écran"
 msgstr ""
 
-#: src/appareils.rs:1030 src/appareils.rs:1193
+#: src/appareils.rs:1168 src/appareils.rs:1479
 #, soleos-format
 msgid "« {nom} » est prête."
 msgstr ""
 
-#: src/appareils.rs:1061
+#: src/appareils.rs:1206
 msgid "Activation…"
 msgstr ""
 
-#: src/appareils.rs:1061
+#: src/appareils.rs:1206
 msgid "Désactivation…"
 msgstr ""
 
-#: src/appareils.rs:1107
-msgid "Recherche d'autres imprimantes à proximité…"
+#: src/appareils.rs:1270 src/appareils.rs:1327
+msgid "Recherche en cours (quelques secondes)…"
 msgstr ""
 
-#: src/appareils.rs:1121
+#: src/appareils.rs:1295
 msgid "L'impression n'est pas installée sur ce système."
 msgstr ""
 
-#: src/appareils.rs:1123
+#: src/appareils.rs:1297
 msgid "Le service d'impression ne répond pas."
 msgstr ""
 
-#: src/appareils.rs:1125
-msgid "Aucune imprimante trouvée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau, puis « Rechercher »."
+#: src/appareils.rs:1299
+msgid "Aucune imprimante ajoutée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau : elle apparaîtra ci-dessous."
 msgstr ""
 
-#: src/appareils.rs:1133
+#: src/appareils.rs:1334
 msgid "Mes imprimantes"
 msgstr ""
 
-#: src/appareils.rs:1136
+#: src/appareils.rs:1336
 msgid "par défaut"
 msgstr ""
 
-#: src/appareils.rs:1137
+#: src/appareils.rs:1337 src/appareils.rs:1409 src/appareils.rs:1445
 msgid "Test"
 msgstr ""
 
-#: src/appareils.rs:1138
+#: src/appareils.rs:1338
 msgid "Imprimer une page de test"
 msgstr ""
 
-#: src/appareils.rs:1141
+#: src/appareils.rs:1341
 msgid "Par défaut"
 msgstr ""
 
-#: src/appareils.rs:1152 src/appareils.rs:1320 src/main.rs:1365
+#: src/appareils.rs:1354
+msgid "Propriétés"
+msgstr ""
+
+#: src/appareils.rs:1374 src/appareils.rs:1602 src/main.rs:1505
 msgid "✕"
 msgstr ""
 
-#: src/appareils.rs:1153
+#: src/appareils.rs:1375
 msgid "Retirer cette imprimante"
 msgstr ""
 
-#: src/appareils.rs:1160
-msgid "Page de test envoyée."
+#: src/appareils.rs:1418
+msgid "Page de test déjà envoyée : regardez l'imprimante (elle peut mettre un moment)."
 msgstr ""
 
-#: src/appareils.rs:1175
-msgid "Trouvées à proximité"
+#: src/appareils.rs:1425
+msgid "Envoi…"
 msgstr ""
 
-#: src/appareils.rs:1178 src/bin/soleos-applications.rs:182 src/imprimante_manuelle.rs:244
-msgid "Ajouter"
+#: src/appareils.rs:1436
+msgid "✓ Envoyée"
 msgstr ""
 
-#: src/appareils.rs:1179
-msgid "Branchée en USB"
+#: src/appareils.rs:1438
+msgid "Page de test envoyée à l'imprimante."
 msgstr ""
 
-#: src/appareils.rs:1179
-msgid "Sur le réseau"
-msgstr ""
-
-#: src/appareils.rs:1184 src/appareils.rs:1335 src/bin/soleos-applications.rs:276
-msgid "…"
-msgstr ""
-
-#: src/appareils.rs:1189
-#, soleos-format
-msgid "Ajout de « {nom} »…"
-msgstr ""
-
-#: src/appareils.rs:1204 src/appareils.rs:1240
+#: src/appareils.rs:1446 src/appareils.rs:1490 src/appareils.rs:1522 src/imprimante_proprietes.rs:493
 #, soleos-format
 msgid "Échec : {e}"
 msgstr ""
 
-#: src/appareils.rs:1240
+#: src/appareils.rs:1446 src/appareils.rs:1522
 msgid "erreur inconnue"
 msgstr ""
 
-#: src/appareils.rs:1253
+#: src/appareils.rs:1458
+msgid "Aucune autre imprimante à proximité."
+msgstr ""
+
+#: src/appareils.rs:1464 src/bin/soleos-applications.rs:279 src/imprimante_manuelle.rs:244
+msgid "Ajouter"
+msgstr ""
+
+#: src/appareils.rs:1465
+msgid "Branchée en USB"
+msgstr ""
+
+#: src/appareils.rs:1465
+msgid "Sur le réseau"
+msgstr ""
+
+#: src/appareils.rs:1470 src/appareils.rs:1617 src/bin/soleos-applications.rs:373
+msgid "…"
+msgstr ""
+
+#: src/appareils.rs:1475
+#, soleos-format
+msgid "Ajout de « {nom} »…"
+msgstr ""
+
+#: src/appareils.rs:1535
 msgid "Lecture…"
 msgstr ""
 
-#: src/appareils.rs:1262
+#: src/appareils.rs:1544
 msgid "Recherche des appareils à proximité…"
 msgstr ""
 
-#: src/appareils.rs:1280
+#: src/appareils.rs:1562
 msgid "Le Bluetooth n'est pas installé sur ce système."
 msgstr ""
 
-#: src/appareils.rs:1282
+#: src/appareils.rs:1564
 msgid "Pas de Bluetooth sur cet ordinateur."
 msgstr ""
 
-#: src/appareils.rs:1284
+#: src/appareils.rs:1566
 msgid "Le Bluetooth est désactivé."
 msgstr ""
 
-#: src/appareils.rs:1286
+#: src/appareils.rs:1568
 msgid "Aucun appareil. Mettez votre casque, souris… en mode « association », puis « Rechercher »."
 msgstr ""
 
-#: src/appareils.rs:1295
+#: src/appareils.rs:1577
 msgid "Mes appareils"
 msgstr ""
 
-#: src/appareils.rs:1295
+#: src/appareils.rs:1577
 msgid "À proximité"
 msgstr ""
 
-#: src/appareils.rs:1302 src/wifi.rs:501
+#: src/appareils.rs:1584 src/wifi.rs:501
 msgid "Connecté"
 msgstr ""
 
-#: src/appareils.rs:1303
+#: src/appareils.rs:1585
 msgid "Non connecté"
 msgstr ""
 
-#: src/appareils.rs:1309
+#: src/appareils.rs:1591
 msgid "Déconnecter"
 msgstr ""
 
-#: src/appareils.rs:1309
+#: src/appareils.rs:1591
 msgid "Connecter"
 msgstr ""
 
-#: src/appareils.rs:1316
+#: src/appareils.rs:1598
 msgid "Connexion impossible : l'appareil est-il allumé et à proximité ?"
 msgstr ""
 
-#: src/appareils.rs:1321
+#: src/appareils.rs:1603
 msgid "Oublier cet appareil"
 msgstr ""
 
-#: src/appareils.rs:1331
+#: src/appareils.rs:1613
 msgid "Associer"
 msgstr ""
 
-#: src/appareils.rs:1339
+#: src/appareils.rs:1621
 #, soleos-format
 msgid "Association avec « {nom} »…"
 msgstr ""
 
-#: src/appareils.rs:1369
+#: src/appareils.rs:1655
 msgid "Un seul écran. Branchez un écran ou un vidéoprojecteur : l'image y sera dupliquée automatiquement."
 msgstr ""
 
-#: src/appareils.rs:1377
+#: src/appareils.rs:1663
 #, soleos-format
 msgid "Deuxième écran : {nom}"
 msgstr ""
 
-#: src/appareils.rs:1380
+#: src/appareils.rs:1666
 msgid "Dupliquer"
 msgstr ""
 
-#: src/appareils.rs:1380
+#: src/appareils.rs:1666
 msgid "La même image sur les deux écrans (présentations)"
 msgstr ""
 
-#: src/appareils.rs:1381
+#: src/appareils.rs:1667
 msgid "Étendre"
 msgstr ""
 
-#: src/appareils.rs:1381
+#: src/appareils.rs:1667
 msgid "Le deuxième écran prolonge celui-ci, à droite"
 msgstr ""
 
-#: src/appareils.rs:1382
+#: src/appareils.rs:1668
 msgid "Deuxième écran seulement"
 msgstr ""
 
-#: src/appareils.rs:1382
+#: src/appareils.rs:1668
 msgid "L'écran du PC s'éteint"
 msgstr ""
 
-#: src/appareils.rs:1383
+#: src/appareils.rs:1669
 msgid "Cet écran seulement"
 msgstr ""
 
-#: src/appareils.rs:1383
+#: src/appareils.rs:1669
 msgid "Le deuxième écran reste éteint"
 msgstr ""
 
-#: src/appareils.rs:1385 src/reglages.rs:821 src/reglages.rs:1112
+#: src/appareils.rs:1671 src/reglages.rs:964 src/reglages.rs:1437 src/sauvegarde_app.rs:211
 msgid "Choisir"
 msgstr ""
 
@@ -385,7 +397,7 @@ msgstr ""
 msgid "Messagerie privée"
 msgstr ""
 
-#: src/applis.rs:71 src/bin/soleos-applications.rs:714
+#: src/applis.rs:71 src/bin/soleos-applications.rs:838
 msgid "Messagerie"
 msgstr ""
 
@@ -545,7 +557,7 @@ msgstr ""
 msgid "Le téléchargement a échoué. Vérifiez la connexion à Internet et réessayez."
 msgstr ""
 
-#: src/applis.rs:208 src/reglages.rs:826
+#: src/applis.rs:208 src/reglages.rs:969
 msgid "Images"
 msgstr ""
 
@@ -557,75 +569,84 @@ msgstr ""
 msgid "Disques"
 msgstr ""
 
-#: src/applis.rs:487
+#: src/applis.rs:559
 msgid "Flatpak n'est pas installé sur ce système."
 msgstr ""
 
-#: src/applis.rs:507
+#: src/applis.rs:579
 msgid "Pas de connexion à Internet : impossible de joindre la boutique."
 msgstr ""
 
-#: src/applis.rs:509
+#: src/applis.rs:581
 #, soleos-format
 msgid "Impossible de joindre la boutique. Détail : {detail}"
 msgstr ""
 
-#: src/applis.rs:528
+#: src/applis.rs:604
 msgid "Application introuvable dans la boutique."
 msgstr ""
 
-#: src/applis.rs:530
+#: src/applis.rs:606
 msgid "Pas assez de place sur le disque."
 msgstr ""
 
-#: src/applis.rs:532
+#: src/applis.rs:608
 msgid "L'installation a échoué. Vérifiez la connexion à Internet et réessayez."
 msgstr ""
 
-#: src/applis.rs:621
+#: src/applis.rs:699
 msgid "Cette application fait partie de SoleOS."
 msgstr ""
 
-#: src/applis.rs:690 src/applis.rs:828
+#: src/applis.rs:773 src/applis.rs:1090
 msgid "Fichier introuvable."
 msgstr ""
 
-#: src/applis.rs:698 src/applis.rs:837
+#: src/applis.rs:781 src/applis.rs:1099
 msgid "Copie impossible (place disque ?)"
 msgstr ""
 
-#: src/applis.rs:785
+#: src/applis.rs:885
 msgid "Distrobox n'est pas installé sur ce système."
 msgstr ""
 
-#: src/applis.rs:796
+#: src/applis.rs:896
 msgid "Pas de connexion à Internet : impossible de télécharger l'espace Debian."
 msgstr ""
 
-#: src/applis.rs:798
+#: src/applis.rs:898
 #, soleos-format
 msgid "Création de l'espace Debian impossible. Détail : {detail}"
 msgstr ""
 
-#: src/applis.rs:803
+#: src/applis.rs:903
 #, soleos-format
 msgid "Démarrage de l'espace Debian impossible. Détail : {detail}"
 msgstr ""
 
-#: src/applis.rs:835
+#: src/applis.rs:1055
+msgid "Pas de connexion à Internet : réessayez plus tard."
+msgstr ""
+
+#: src/applis.rs:1057
+#, soleos-format
+msgid "L'installation de {nom} a échoué. Détail : {detail}"
+msgstr ""
+
+#: src/applis.rs:1097
 msgid "Nom de fichier invalide."
 msgstr ""
 
-#: src/applis.rs:842
+#: src/applis.rs:1104
 #, soleos-format
 msgid "L'installation du paquet a échoué. Détail : {detail}"
 msgstr ""
 
-#: src/applis.rs:848
+#: src/applis.rs:1110
 msgid "le paquet"
 msgstr ""
 
-#: src/applis.rs:896
+#: src/applis.rs:1204
 msgid "Adresse invalide (exemple : lemonde.fr)."
 msgstr ""
 
@@ -678,11 +699,11 @@ msgstr ""
 msgid "Recommencer"
 msgstr ""
 
-#: src/bienvenue.rs:202 src/bin/soleos-installateur.rs:416
+#: src/bienvenue.rs:202 src/bin/soleos-installateur.rs:443
 msgid "Retour"
 msgstr ""
 
-#: src/bienvenue.rs:216 src/reglages.rs:1683
+#: src/bienvenue.rs:216 src/reglages.rs:2165
 msgid "Ce code est trop facile à deviner. Choisissez-en un autre."
 msgstr ""
 
@@ -706,7 +727,7 @@ msgstr ""
 msgid "Mot de passe"
 msgstr ""
 
-#: src/bienvenue.rs:253 src/reglages.rs:1658
+#: src/bienvenue.rs:253 src/reglages.rs:2140
 msgid "Encore une fois"
 msgstr ""
 
@@ -722,7 +743,7 @@ msgstr ""
 msgid "Votre clé de secours"
 msgstr ""
 
-#: src/bienvenue.rs:334
+#: src/bienvenue.rs:334 soleos-securite:424
 msgid "La clé de secours n'a pas pu être créée."
 msgstr ""
 
@@ -746,7 +767,7 @@ msgstr ""
 msgid "Je l'ai écrite sur papier"
 msgstr ""
 
-#: src/bienvenue.rs:366 src/bienvenue.rs:605 src/bin/soleos-installateur.rs:290 src/langue.rs:474
+#: src/bienvenue.rs:366 src/bienvenue.rs:605 src/bin/soleos-installateur.rs:308 src/langue.rs:479
 msgid "Continuer"
 msgstr ""
 
@@ -831,316 +852,352 @@ msgstr ""
 msgid "Choisissez maintenant un nouveau mot de passe : il remplacera celui que vous avez oublié."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:173 src/bureau.rs:597
+#: src/bin/soleos-applications.rs:200
+msgid "Vos applications arriveront ici"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:203
+msgid "Choisissez-les dans la sélection SoleOS : vérifiées, installées en un clic, sans rien risquer."
+msgstr ""
+
+#: src/bin/soleos-applications.rs:209 src/bin/soleos-applications.rs:939
+msgid "Ajouter des applications"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:213
+msgid "Ou commencez par une envie :"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:221 src/bureautique.rs:126 src/main.rs:108
+msgid "Bureautique"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:222
+msgid "Photos"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:223
+msgid "Musique"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:270 src/bureau.rs:708
 msgid "Aucune application ajoutée pour l'instant. Touchez « Ajouter » pour en choisir."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:175
+#: src/bin/soleos-applications.rs:272
 msgid "Clic droit (ou appui long) sur une application : désinstaller."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:208
+#: src/bin/soleos-applications.rs:305
 msgid "sur l'accueil"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:237 src/main.rs:1933
+#: src/bin/soleos-applications.rs:334 src/main.rs:2150
 msgid "Retirer de l'accueil"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:237
+#: src/bin/soleos-applications.rs:334
 msgid "Épingler à l'accueil"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:238
+#: src/bin/soleos-applications.rs:335
 msgid "Désinstaller…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:260
+#: src/bin/soleos-applications.rs:357
 #, soleos-format
 msgid "Désinstaller « {nom} » ?"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:261
+#: src/bin/soleos-applications.rs:358
 msgid "Désinstaller"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:263 src/bin/soleos-applications.rs:667 src/bin/soleos-applications.rs:955 src/bin/soleos-applications.rs:1028
+#: src/bin/soleos-applications.rs:360 src/bin/soleos-applications.rs:791 src/bin/soleos-applications.rs:1108 src/bin/soleos-applications.rs:1181
 msgid "Annuler"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:331
+#: src/bin/soleos-applications.rs:415
+msgid "Retrouvez vos favoris Google"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:420
+msgid "Avec Google Chrome et votre compte Google : vos favoris, mots de passe et extensions, comme sur votre ancien ordinateur. Ensuite, Réglages → Navigateur pour l'ouvrir avec le bouton Internet."
+msgstr ""
+
+#: src/bin/soleos-applications.rs:448
 msgid "Logiciels libres et rapides, écrits en Rust par l'équipe ArtCraft. Encore jeunes : gardez Bureautique pour les documents importants."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:395
+#: src/bin/soleos-applications.rs:486
+msgid "✦ Version complète, avec ses outils"
+msgstr ""
+
+#: src/bin/soleos-applications.rs:519
 msgid "Installation…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:395
+#: src/bin/soleos-applications.rs:519
 msgid "En attente…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:403
+#: src/bin/soleos-applications.rs:527
 msgid "Après installation"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:410 src/bureau.rs:330 src/bureautique.rs:210 src/imprimante_manuelle.rs:305
+#: src/bin/soleos-applications.rs:534 src/bureau.rs:370 src/bureautique.rs:210 src/imprimante_manuelle.rs:305
 msgid "Ouvrir"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:410 src/bin/soleos-applications.rs:954 src/bin/soleos-applications.rs:1030
+#: src/bin/soleos-applications.rs:534 src/bin/soleos-applications.rs:1107 src/bin/soleos-applications.rs:1183
 msgid "Installer"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:453
+#: src/bin/soleos-applications.rs:577
 msgid "Une installation est en cours : la suivante démarrera juste après."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:463
+#: src/bin/soleos-applications.rs:587
 msgid "Téléchargement en cours… La première application peut prendre quelques minutes (éléments communs à télécharger)."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:465
+#: src/bin/soleos-applications.rs:589
 #, soleos-format
 msgid "Téléchargement en cours… ({n} en attente)"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:473
+#: src/bin/soleos-applications.rs:597
 msgid "Installée : elle est dans « Mes applications »."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:499
+#: src/bin/soleos-applications.rs:623
 msgid "Résultats de toute la logithèque Flathub : ces applications ne sont pas vérifiées par SoleOS. Elles ne peuvent pas abîmer le système, mais installez seulement celles que vous connaissez."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:506
+#: src/bin/soleos-applications.rs:630
 msgid "Recherche…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:528
+#: src/bin/soleos-applications.rs:652
 msgid "Aucune application trouvée (ou pas de connexion à Internet)."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:541
+#: src/bin/soleos-applications.rs:665
 msgid "sélection SoleOS"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:561
+#: src/bin/soleos-applications.rs:685
 msgid "Quelle messagerie utilisez-vous ?"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:563
+#: src/bin/soleos-applications.rs:687
 msgid "La tuile « Mail » l'ouvrira directement. Vous en avez plusieurs (par exemple Gmail et Orange) ?\nAjoutez la deuxième ensuite : clic droit (ou appui long) sur la tuile « Mail »."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:568
+#: src/bin/soleos-applications.rs:692
 msgid "Ajouter une messagerie"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:571
+#: src/bin/soleos-applications.rs:695
 #, soleos-format
 msgid "Déjà dans la tuile « Mail » : {noms}. En cliquant sur « Mail », vous choisirez laquelle ouvrir."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:626
+#: src/bin/soleos-applications.rs:750
 msgid "Autre messagerie : adresse du site (ex. webmail.monentreprise.fr)"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:644
+#: src/bin/soleos-applications.rs:768
 msgid "J'utilise le logiciel Thunderbird"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:655
+#: src/bin/soleos-applications.rs:779
 msgid "Installation de Thunderbird… (quelques minutes)"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:709 src/bin/soleos-applications.rs:726 src/main.rs:103
+#: src/bin/soleos-applications.rs:833 src/bin/soleos-applications.rs:850 src/main.rs:108
 msgid "Applications"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:727 src/bin/soleos-applications.rs:1078 src/bin/soleos-installateur.rs:244 src/bin/soleos-installateur.rs:744
+#: src/bin/soleos-applications.rs:851 src/bin/soleos-applications.rs:1231 src/bin/soleos-installateur.rs:262 src/bin/soleos-installateur.rs:703
 msgid "Fermer"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:727
+#: src/bin/soleos-applications.rs:851
 msgid "✕  Retour à l'accueil"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:754 src/bureau.rs:579
+#: src/bin/soleos-applications.rs:880 src/bureau.rs:690
 msgid "Mes applications"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:757
+#: src/bin/soleos-applications.rs:883
 msgid "Chercher parmi des milliers d'applications (VLC, GIMP, Steam…)"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:771
+#: src/bin/soleos-applications.rs:897
 msgid "Mode essai : installez SoleOS sur l'ordinateur pour ajouter des applications."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:773 src/bin/soleos-installateur.rs:760
+#: src/bin/soleos-applications.rs:899 src/bin/soleos-installateur.rs:892
 msgid "Installer SoleOS"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:781
+#: src/bin/soleos-applications.rs:907
 msgid "Une application n'est pas dans la sélection ? Tapez son nom : toute la logithèque Flathub est disponible."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:787
+#: src/bin/soleos-applications.rs:913
 msgid "Depuis un fichier"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:791
+#: src/bin/soleos-applications.rs:917
 msgid "Une application téléchargée sur le site de son éditeur (Steam, Spotify, TeamViewer…) : fichier .deb ou .AppImage. Les .deb s'installent dans un espace Debian séparé, qui ne peut pas abîmer SoleOS."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:797
+#: src/bin/soleos-applications.rs:923
 msgid "Installer un fichier téléchargé…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:809
+#: src/bin/soleos-applications.rs:935
 msgid "Sélection SoleOS : des applications vérifiées, installées en un clic."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:813
-msgid "Ajouter des applications"
-msgstr ""
-
-#: src/bin/soleos-applications.rs:951
+#: src/bin/soleos-applications.rs:1104
 msgid "Installer une application"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:958
+#: src/bin/soleos-applications.rs:1111
 msgid "Applications (.deb, .AppImage)"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:978
+#: src/bin/soleos-applications.rs:1131
 msgid "Installation du paquet dans une fenêtre à part…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:980
+#: src/bin/soleos-applications.rs:1133
 msgid "Ajout…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:983
+#: src/bin/soleos-applications.rs:1136
 #, soleos-format
 msgid "« {nom} » est dans « Mes applications »."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:998
+#: src/bin/soleos-applications.rs:1151
 msgid "Installer un paquet"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1006
+#: src/bin/soleos-applications.rs:1159
 #, soleos-format
 msgid "Installer « {nom} » ?"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1008
+#: src/bin/soleos-applications.rs:1161
 msgid "Ce paquet sera installé dans un espace Debian séparé : il ne peut pas abîmer SoleOS. La première fois, cet espace est téléchargé (environ 50 Mo) : comptez quelques minutes."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1018
+#: src/bin/soleos-applications.rs:1171
 msgid "Ce paquet ne contient pas d'application à afficher (outil en ligne de commande) : il sera utilisable dans la Console avec « distrobox enter soleos-debian »."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1039
+#: src/bin/soleos-applications.rs:1192
 msgid "En mode essai (clé USB), installez d'abord SoleOS sur l'ordinateur."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1045
+#: src/bin/soleos-applications.rs:1198
 msgid "Docker n'a pas besoin d'être installé : SoleOS contient déjà Podman, qui fait la même chose. Dans la Console, tapez simplement les commandes « docker » habituelles (docker run, docker ps…)."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1054
+#: src/bin/soleos-applications.rs:1207
 msgid "Installation en cours…"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1067
+#: src/bin/soleos-applications.rs:1220
 msgid "Installation en cours… la première fois, l'espace Debian se prépare"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1068
+#: src/bin/soleos-applications.rs:1221
 #, soleos-format
 msgid "{m} min {s} s"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1084
+#: src/bin/soleos-applications.rs:1237
 #, soleos-format
 msgid "« {nom} » est installé. Ses applications sont dans « Applications » et dans le menu SoleOS."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1123
+#: src/bin/soleos-applications.rs:1276
 msgid "Pas installée"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1144
+#: src/bin/soleos-applications.rs:1297
 msgid "en mode essai (clé USB), installez d'abord SoleOS sur l'ordinateur."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1150
+#: src/bin/soleos-applications.rs:1303
 msgid "Application ajoutée"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1158
+#: src/bin/soleos-applications.rs:1311
 #, soleos-format
 msgid "« {nom} » a été ajoutée à vos applications."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1159
+#: src/bin/soleos-applications.rs:1312
 msgid "Retrouvez-la dans la tuile « Applications » de l'accueil."
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1161
+#: src/bin/soleos-applications.rs:1314
 #, soleos-format
 msgid "Impossible d'ajouter cette application : {e}"
 msgstr ""
 
-#: src/bin/soleos-applications.rs:1163
+#: src/bin/soleos-applications.rs:1316
 msgid "OK"
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:168 src/bin/soleos-bluetooth.rs:173 src/bin/soleos-bluetooth.rs:180 src/bin/soleos-bluetooth.rs:186
+#: src/bin/soleos-bluetooth.rs:170 src/bin/soleos-bluetooth.rs:175 src/bin/soleos-bluetooth.rs:182 src/bin/soleos-bluetooth.rs:188
 #, soleos-format
 msgid "Tapez {code} sur le clavier « {nom} », puis Entrée."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:264
+#: src/bin/soleos-bluetooth.rs:266
 msgid "Il manque un clavier ou une souris : si c'est un appareil Bluetooth, mettez-le en mode association (souvent un appui long sur son bouton)."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:265
+#: src/bin/soleos-bluetooth.rs:267
 msgid "Il manque un clavier : si c'est un appareil Bluetooth, mettez-le en mode association (souvent un appui long sur son bouton)."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:266
+#: src/bin/soleos-bluetooth.rs:268
 msgid "Il manque une souris : si c'est un appareil Bluetooth, mettez-la en mode association (souvent un appui long sur son bouton)."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:296
+#: src/bin/soleos-bluetooth.rs:298
 #, soleos-format
 msgid "Association de « {nom} »…"
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:308
+#: src/bin/soleos-bluetooth.rs:310
 #, soleos-format
 msgid "« {nom} » est associé."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:312
+#: src/bin/soleos-bluetooth.rs:314
 #, soleos-format
 msgid "L'association de « {nom} » n'a pas abouti : remettez-le en mode association."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:393
+#: src/bin/soleos-bluetooth.rs:395
 msgid "Recherche d'une souris… Souris Bluetooth : mettez-la en mode association."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:394
+#: src/bin/soleos-bluetooth.rs:396
 msgid "Recherche d'un clavier… Clavier Bluetooth : mettez-le en mode association."
 msgstr ""
 
-#: src/bin/soleos-bluetooth.rs:395
+#: src/bin/soleos-bluetooth.rs:397
 msgid "Recherche d'un clavier et d'une souris… Bluetooth : mettez-les en mode association."
 msgstr ""
 
@@ -1184,369 +1241,431 @@ msgstr ""
 msgid "Documents, photos et clés USB, rangés simplement."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:129
+#: src/bin/soleos-installateur.rs:140
 #, soleos-format
 msgid "{n} To"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:131 src/reglages.rs:977
+#: src/bin/soleos-installateur.rs:142 src/reglages.rs:1263 src/reglages.rs:1288
 #, soleos-format
 msgid "{n} Go"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:161
+#: src/bin/soleos-installateur.rs:177
 msgid "Aucun disque trouvé."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:164
+#: src/bin/soleos-installateur.rs:180
 msgid "Le moteur d'installation n'a pas répondu correctement."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:230
+#: src/bin/soleos-installateur.rs:248
 msgid "Recherche du disque de cet ordinateur…"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:237
+#: src/bin/soleos-installateur.rs:255
 msgid "SoleOS ne peut pas s'installer ici"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:240
+#: src/bin/soleos-installateur.rs:258
 msgid "Sur certains ordinateurs (Dell, HP, Lenovo…), le disque n'est visible qu'en mode « AHCI » :\nau démarrage, entrez dans le BIOS (F2 ou Échap) et changez « RAID » en « AHCI » dans le stockage."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:257
+#: src/bin/soleos-installateur.rs:275
 msgid "Avant d'installer SoleOS"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:262
+#: src/bin/soleos-installateur.rs:280
 msgid "SoleOS est gratuit pour les particuliers, les associations, les écoles, les administrations et l'usage interne des entreprises. Toute utilisation commerciale demande une licence de GDH."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:263
+#: src/bin/soleos-installateur.rs:281
 msgid "SoleOS est fourni « tel quel », sans aucune garantie : ni de bon fonctionnement, ni d'adaptation à un usage particulier, ni de compatibilité avec votre matériel."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:264
+#: src/bin/soleos-installateur.rs:282
 msgid "L'installation efface le disque choisi. Sauvegardez vos données avant de continuer."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:265
+#: src/bin/soleos-installateur.rs:283
 msgid "Vous utilisez SoleOS sous votre seule responsabilité. Dans toute la mesure permise par la loi, GDH, son créateur et les contributeurs ne pourront être tenus responsables d'aucun dommage : perte de données, panne, perte d'exploitation, ou problème lié aux logiciels tiers et aux sites visités."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:266
+#: src/bin/soleos-installateur.rs:284
 msgid "« Signaler un problème » ne vaut pas engagement d'assistance ni de délai de correction."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:274
+#: src/bin/soleos-installateur.rs:292
 msgid "Lire la licence complète"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:282
+#: src/bin/soleos-installateur.rs:300
 msgid "J'ai lu et j'accepte ces conditions"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:288
+#: src/bin/soleos-installateur.rs:306
 msgid "Arrêter l'installation"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:319
+#: src/bin/soleos-installateur.rs:337
 #, soleos-format
 msgid "Installer SoleOS{version} sur cet ordinateur"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:324
+#: src/bin/soleos-installateur.rs:342
 msgid "SoleOS va s'installer sur ce disque :"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:328
+#: src/bin/soleos-installateur.rs:346
 #, soleos-format
 msgid "(le plus grand des {n} disques de cet ordinateur)"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:335
+#: src/bin/soleos-installateur.rs:353
 msgid "⚠  Toutes les données de ce disque seront définitivement effacées, y compris Windows et vos fichiers."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:349
+#: src/bin/soleos-installateur.rs:367
 msgid "Effacer et installer SoleOS"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:356
+#: src/bin/soleos-installateur.rs:374
 msgid "Pensez à sauvegarder vos fichiers importants avant de continuer."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:372
+#: src/bin/soleos-installateur.rs:390
 msgid "Démarrage de l'installation…"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:373
+#: src/bin/soleos-installateur.rs:391 src/bin/soleos-installateur.rs:480 src/bin/soleos-installateur.rs:719
 msgid "N'éteignez pas l'ordinateur et ne retirez pas la clé USB."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:380 src/bin/soleos-installateur.rs:786
+#: src/bin/soleos-installateur.rs:399
+msgid "Mettre à jour SoleOS"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:399 src/bin/soleos-installateur.rs:918
 msgid "Réparer SoleOS"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:382
+#: src/bin/soleos-installateur.rs:402
+msgid "Vos fichiers sont protégés. Pour les garder pendant la mise à jour,\ntapez votre code SoleOS (ou votre clé de secours)."
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:404
 msgid "Vos fichiers sont protégés. Pour les garder pendant la réparation,\ntapez votre code SoleOS (ou votre clé de secours)."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:393
+#: src/bin/soleos-installateur.rs:416
 msgid "Afficher ce que je tape"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:405 src/securite.rs:129
-msgid "Pour taper les chiffres : touche Maj (⇧) ou pavé numérique."
+#: src/bin/soleos-installateur.rs:428
+msgid "Le code ne contient que des chiffres : touche Maj (⇧) + la touche du chiffre, ou pavé numérique. Effacez et retapez."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:418 src/bin/soleos-installateur.rs:622
+#: src/bin/soleos-installateur.rs:445 src/bin/soleos-installateur.rs:675
+msgid "Mettre à jour"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:445 src/bin/soleos-installateur.rs:754
 msgid "Réparer"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:426
+#: src/bin/soleos-installateur.rs:454
+msgid "Code oublié et clé de secours perdue : seule une nouvelle installation (tout effacer) reste possible."
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:456
 msgid "Code oublié et clé de secours perdue : seul « Tout effacer » reste possible."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:442 src/bin/soleos-installateur.rs:675
+#: src/bin/soleos-installateur.rs:480 src/bin/soleos-installateur.rs:719
+msgid "Démarrage de la mise à jour…"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:483 src/bin/soleos-installateur.rs:807
 msgid "Démarrage de la réparation…"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:442 src/bin/soleos-installateur.rs:675 src/bin/soleos-installateur.rs:684
+#: src/bin/soleos-installateur.rs:483 src/bin/soleos-installateur.rs:807 src/bin/soleos-installateur.rs:816
 msgid "N'éteignez pas l'ordinateur."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:522
+#: src/bin/soleos-installateur.rs:564
 #, soleos-format
 msgid "Lancement impossible : {e}"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:548
+#: src/bin/soleos-installateur.rs:590
 #, soleos-format
 msgid "Le moteur s'est arrêté de façon inattendue ({code})."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:563 src/bin/soleos-installateur.rs:808
+#: src/bin/soleos-installateur.rs:605 src/bin/soleos-installateur.rs:946
 msgid "Code incorrect. Réessayez, ou tapez votre clé de secours."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:565
+#: src/bin/soleos-installateur.rs:607
 msgid "Trop d'essais : la puce de sécurité patiente quelques minutes. Vous pouvez aussi taper votre clé de secours."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:583
-msgid "SoleOS est remis à neuf !"
+#: src/bin/soleos-installateur.rs:626
+#, soleos-format
+msgid "SoleOS{version} est installé, vos fichiers sont gardés !"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:584
-msgid "Redémarrez l'ordinateur pour l'utiliser."
-msgstr ""
-
-#: src/bin/soleos-installateur.rs:586
-msgid "SoleOS est installé !"
-msgstr ""
-
-#: src/bin/soleos-installateur.rs:587
+#: src/bin/soleos-installateur.rs:627 src/bin/soleos-installateur.rs:633
 msgid "Retirez la clé USB, puis redémarrez l'ordinateur."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:589
+#: src/bin/soleos-installateur.rs:629
+msgid "SoleOS est remis à neuf !"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:630
+msgid "Redémarrez l'ordinateur pour l'utiliser."
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:632
+msgid "SoleOS est installé !"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:635
 msgid "Redémarrer maintenant"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:603 src/bin/soleos-installateur.rs:694
-msgid "Réparer ou réinitialiser SoleOS"
+#: src/bin/soleos-installateur.rs:650
+msgid "SoleOS est déjà installé sur cet ordinateur"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:613
-msgid "⚙  Réparer SoleOS"
+#: src/bin/soleos-installateur.rs:653
+#, soleos-format
+msgid "Version installée : {ancienne}  —  version de la clé : {nouvelle}"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:617
-msgid "Le système est remis à neuf. Vos fichiers, vos applications, vos réglages et vos réseaux Wi-Fi sont conservés.\n\nLe navigateur est remis à zéro (extensions et réglages) ; vos favoris restent."
+#: src/bin/soleos-installateur.rs:666
+msgid "↻  Mettre à jour SoleOS"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:618
+#: src/bin/soleos-installateur.rs:670
+msgid "SoleOS est remplacé par la version de la clé. Tout est gardé : vos fichiers, vos applications, vos mails, votre navigateur (favoris, mots de passe), vos réglages, vos réseaux Wi-Fi, imprimantes et appareils Bluetooth, votre code et votre clé de secours."
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:671 src/bin/soleos-installateur.rs:750
 msgid "Votre code (ou votre clé de secours) vous sera demandé."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:634
-msgid "⚠  Tout effacer"
+#: src/bin/soleos-installateur.rs:687
+msgid "⚠  Effacer et réinstaller"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:636
-msgid "Retour au premier jour : tous vos fichiers, photos, applications, réglages et comptes seront supprimés définitivement.\n\nAucun code n'est demandé : à utiliser aussi si vous avez oublié votre code et perdu votre clé de secours."
+#: src/bin/soleos-installateur.rs:689
+msgid "Nouvelle installation : tout le disque est effacé (fichiers, applications, réglages, comptes)."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:639
-msgid "Tapez EFFACER pour confirmer"
+#: src/bin/soleos-installateur.rs:692
+msgid "Effacer et réinstaller"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:641
-msgid "Tout effacer"
-msgstr ""
-
-#: src/bin/soleos-installateur.rs:647
-msgid "EFFACER"
-msgstr ""
-
-#: src/bin/soleos-installateur.rs:658
+#: src/bin/soleos-installateur.rs:702 src/bin/soleos-installateur.rs:790
 #, soleos-format
 msgid "Disque : {modele}  —  {taille}"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:660
+#: src/bin/soleos-installateur.rs:735 src/bin/soleos-installateur.rs:826 soleos-systeme:261
+msgid "Réparer ou réinitialiser SoleOS"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:745
+msgid "⚙  Réparer SoleOS"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:749
+msgid "Le système est remis à neuf. Vos fichiers, vos applications, vos réglages et vos réseaux Wi-Fi sont conservés.\n\nLe navigateur est remis à zéro (extensions et réglages) ; vos favoris restent."
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:766
+msgid "⚠  Tout effacer"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:768
+msgid "Retour au premier jour : tous vos fichiers, photos, applications, réglages et comptes seront supprimés définitivement.\n\nAucun code n'est demandé : à utiliser aussi si vous avez oublié votre code et perdu votre clé de secours."
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:771
+msgid "Tapez EFFACER pour confirmer"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:773
+msgid "Tout effacer"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:779
+msgid "EFFACER"
+msgstr ""
+
+#: src/bin/soleos-installateur.rs:792
 msgid "Annuler et redémarrer normalement"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:684
+#: src/bin/soleos-installateur.rs:816
 msgid "Démarrage de la réinitialisation…"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:699
+#: src/bin/soleos-installateur.rs:831
 msgid "L'ordinateur va redémarrer sur l'outil de réparation de SoleOS.\nVous pourrez y choisir :"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:702
+#: src/bin/soleos-installateur.rs:834
 msgid "⚙  Réparer — le système est remis à neuf, vos fichiers et vos applications sont conservés"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:703
+#: src/bin/soleos-installateur.rs:835
 msgid "⚠  Tout effacer — retour au premier jour"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:704
+#: src/bin/soleos-installateur.rs:836
 msgid "Pensez à enregistrer vos documents ouverts."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:710
+#: src/bin/soleos-installateur.rs:842
 msgid "Redémarrer vers la réparation"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:729
+#: src/bin/soleos-installateur.rs:861
 msgid "Impossible de préparer l'outil de réparation."
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:738
+#: src/bin/soleos-installateur.rs:870
 msgid "L'opération n'a pas pu se terminer"
 msgstr ""
 
-#: src/bin/soleos-installateur.rs:741
+#: src/bin/soleos-installateur.rs:873
 msgid "Détails : /var/log/soleos-installation.log"
 msgstr ""
 
-#: src/bureau.rs:88 src/bureau.rs:202
+#: src/bureau.rs:88 src/bureau.rs:203
 msgid "Réduire la barre"
 msgstr ""
 
-#: src/bureau.rs:99 src/main.rs:330 src/main.rs:2205 src/main.rs:2441
+#: src/bureau.rs:99 src/main.rs:360 src/main.rs:2437 src/main.rs:2673
 msgid "Réglages"
 msgstr ""
 
-#: src/bureau.rs:199
+#: src/bureau.rs:200
 msgid "Garder la barre affichée"
 msgstr ""
 
-#: src/bureau.rs:288
+#: src/bureau.rs:290 src/bureau.rs:299 src/reglages.rs:139 src/reglages.rs:454
+msgid "Sauvegarde"
+msgstr ""
+
+#: src/bureau.rs:328
 msgid "Corbeille"
 msgstr ""
 
-#: src/bureau.rs:302
+#: src/bureau.rs:342
 msgid "Corbeille (vide)"
 msgstr ""
 
-#: src/bureau.rs:304
+#: src/bureau.rs:344
 #, soleos-format
 msgid "Corbeille : {n} élément(s)"
 msgstr ""
 
-#: src/bureau.rs:339
+#: src/bureau.rs:379
 msgid "Vider la corbeille ? Les éléments seront effacés définitivement."
 msgstr ""
 
-#: src/bureau.rs:348
+#: src/bureau.rs:388
 msgid "Vider"
 msgstr ""
 
-#: src/bureau.rs:366
+#: src/bureau.rs:406
 msgid "Vider la corbeille"
 msgstr ""
 
-#: src/bureau.rs:411
+#: src/bureau.rs:451
 msgid "Rechercher, applications, éteindre (touche Windows)"
 msgstr ""
 
-#: src/bureau.rs:472
+#: src/bureau.rs:512
 msgid "%a %-e %b"
 msgstr ""
 
-#: src/bureau.rs:558
+#: src/bureau.rs:669
 msgid "Rechercher"
 msgstr ""
 
-#: src/bureau.rs:576
+#: src/bureau.rs:687
 msgid "Rechercher une application ou sur le web…"
 msgstr ""
 
-#: src/bureau.rs:616
+#: src/bureau.rs:727
 msgid "Verrouiller"
 msgstr ""
 
-#: src/bureau.rs:617
+#: src/bureau.rs:728
 msgid "Veille"
 msgstr ""
 
-#: src/bureau.rs:618
+#: src/bureau.rs:729
 msgid "Redémarrer"
 msgstr ""
 
-#: src/bureau.rs:619
+#: src/bureau.rs:730
 msgid "Éteindre"
 msgstr ""
 
-#: src/bureau.rs:627
+#: src/bureau.rs:738
 msgid "Capture d'écran"
 msgstr ""
 
-#: src/bureau.rs:638 src/reglages.rs:1025 src/signaler.rs:35
+#: src/bureau.rs:749 src/reglages.rs:1347 src/signaler.rs:35
 msgid "Signaler un problème"
 msgstr ""
 
-#: src/bureau.rs:804
+#: src/bureau.rs:760 src/main.rs:2040 src/main.rs:2042
+msgid "Fermer la session"
+msgstr ""
+
+#: src/bureau.rs:931
 msgid "Ajouter au bureau"
 msgstr ""
 
-#: src/bureau.rs:807
+#: src/bureau.rs:934
 #, soleos-format
 msgid "« {nom} » est sur le bureau"
 msgstr ""
 
-#: src/bureau.rs:807
+#: src/bureau.rs:934
 msgid "Impossible d'ajouter le raccourci"
 msgstr ""
 
-#: src/bureau.rs:816 src/bureau.rs:861 src/main.rs:103 src/main.rs:1592
+#: src/bureau.rs:943 src/bureau.rs:988 src/main.rs:108 src/main.rs:1732
 msgid "Console"
 msgstr ""
 
-#: src/bureau.rs:825
+#: src/bureau.rs:952
 msgid "Console (avancé) — Ctrl + Alt + T"
 msgstr ""
 
-#: src/bureau.rs:845
+#: src/bureau.rs:972
 #, soleos-format
 msgid "Rechercher « {q} » sur le web"
 msgstr ""
 
-#: src/bureau.rs:937 src/main.rs:1415 src/reglages.rs:1304
+#: src/bureau.rs:1064 src/main.rs:1555 src/reglages.rs:1684
 msgid "À gauche"
 msgstr ""
 
-#: src/bureau.rs:938 src/main.rs:1416 src/reglages.rs:1305
+#: src/bureau.rs:1065 src/main.rs:1556 src/reglages.rs:1685
 msgid "À droite"
 msgstr ""
 
-#: src/bureau.rs:939 src/main.rs:1417
+#: src/bureau.rs:1066 src/main.rs:1557
 msgid "Tout l'écran"
 msgstr ""
 
@@ -1556,10 +1675,6 @@ msgstr ""
 
 #: src/bureautique.rs:98
 msgid "hier"
-msgstr ""
-
-#: src/bureautique.rs:126 src/main.rs:103
-msgid "Bureautique"
 msgstr ""
 
 #: src/bureautique.rs:130
@@ -1673,7 +1788,7 @@ msgstr ""
 msgid "Oui, je l'entends"
 msgstr ""
 
-#: src/essai_son.rs:309 src/essai_son.rs:375
+#: src/essai_son.rs:309 src/essai_son.rs:375 src/imprimante_proprietes.rs:214
 msgid "Non"
 msgstr ""
 
@@ -1758,34 +1873,38 @@ msgid "Le relevé n'a pas pu être créé."
 msgstr ""
 
 #: src/fonds.rs:21
-msgid "Soleil"
-msgstr ""
-
-#: src/fonds.rs:22
-msgid "Circuit"
+msgid "Origine"
 msgstr ""
 
 #: src/fonds.rs:23
-msgid "Synapse"
+msgid "Soleil"
 msgstr ""
 
 #: src/fonds.rs:24
-msgid "Onde"
+msgid "Circuit"
 msgstr ""
 
 #: src/fonds.rs:25
-msgid "Aurore"
+msgid "Synapse"
 msgstr ""
 
 #: src/fonds.rs:26
+msgid "Onde"
+msgstr ""
+
+#: src/fonds.rs:27
+msgid "Aurore"
+msgstr ""
+
+#: src/fonds.rs:28
 msgid "Nuit (uni)"
 msgstr ""
 
-#: src/fonds.rs:104 src/navigateur.rs:87
+#: src/fonds.rs:107 src/navigateur.rs:87
 msgid "Dossier personnel introuvable."
 msgstr ""
 
-#: src/fonds.rs:110
+#: src/fonds.rs:113
 msgid "La photo n'a pas pu être copiée."
 msgstr ""
 
@@ -1814,7 +1933,7 @@ msgstr ""
 msgid "Adresse IP ou nom (ex. 192.168.1.20)"
 msgstr ""
 
-#: src/imprimante_manuelle.rs:206
+#: src/imprimante_manuelle.rs:206 src/imprimante_proprietes.rs:207 src/reglages.rs:1147 src/reglages.rs:1760
 msgid "Automatique"
 msgstr ""
 
@@ -1873,6 +1992,87 @@ msgstr ""
 
 #: src/imprimante_manuelle.rs:412
 msgid "Cette imprimante ne fonctionne pas sans pilote, ou ne répond pas. Vérifiez l'adresse, puis choisissez son modèle dans la liste."
+msgstr ""
+
+#: src/imprimante_proprietes.rs:183
+msgid "Papier"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:184 src/imprimante_proprietes.rs:207
+msgid "Couleur"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:185
+msgid "Recto-verso"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:186
+msgid "Qualité"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:205
+msgid "Noir et blanc"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:216
+msgid "Oui (bord long)"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:218
+msgid "Oui (bord court)"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:224
+msgid "Brouillon"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:225 src/reglages.rs:1761
+msgid "Normale"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:226
+msgid "Haute"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:372
+msgid "presque vide"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:374 src/reglages.rs:1259
+msgid "inconnu"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:435
+msgid "Lecture des propriétés…"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:450
+msgid "Niveaux d'encre"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:452
+msgid "Cette imprimante n'indique pas ses niveaux d'encre (ou n'est pas allumée)."
+msgstr ""
+
+#: src/imprimante_proprietes.rs:466
+msgid "Réglages par défaut (pour toutes vos impressions)"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:492
+msgid "Enregistré."
+msgstr ""
+
+#: src/imprimante_proprietes.rs:505
+msgid "Informations"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:513
+#, soleos-format
+msgid "Adresse : {adresse}"
+msgstr ""
+
+#: src/imprimante_proprietes.rs:516
+msgid "Ouvrir la page de l'imprimante (réglages avancés)"
 msgstr ""
 
 #: src/langue.rs:36
@@ -1935,256 +2135,313 @@ msgstr ""
 msgid "Portugais, Brésil"
 msgstr ""
 
-#: src/langue.rs:141 src/reglages.rs:1487
+#: src/langue.rs:146 src/reglages.rs:1942
 msgid "Le réglage n'a pas pu être appliqué."
 msgstr ""
 
-#: src/langue.rs:378
+#: src/langue.rs:383
 msgid "Tapez ici pour essayer le clavier"
 msgstr ""
 
-#: src/langue.rs:469
+#: src/langue.rs:474
 msgid "Choisissez votre langue et votre clavier"
 msgstr ""
 
-#: src/langue.rs:515 src/reglages.rs:311
-msgid "Langue et clavier"
-msgstr ""
-
-#: src/langue.rs:523
+#: src/langue.rs:525
 msgid "Le clavier change tout de suite. Le bureau et les applications passeront dans la nouvelle langue au prochain démarrage de l'ordinateur."
 msgstr ""
 
-#: src/langue.rs:525
+#: src/langue.rs:527
 msgid "L'accueil s'ouvre aussitôt dans la nouvelle langue. Les applications déjà ouvertes la prendront quand vous les rouvrirez."
 msgstr ""
 
-#: src/langue.rs:532
+#: src/langue.rs:534
 msgid "Appliquer"
 msgstr ""
 
-#: src/main.rs:103
+#: src/main.rs:108 src/main.rs:1267 src/main.rs:2416
 msgid "Mail"
 msgstr ""
 
-#: src/main.rs:103
+#: src/main.rs:108
 msgid "Internet"
 msgstr ""
 
-#: src/main.rs:103
+#: src/main.rs:108
 msgid "Fichiers"
 msgstr ""
 
-#: src/main.rs:430 src/main.rs:2186
+#: src/main.rs:331
+msgid "Gardien de sécurité"
+msgstr ""
+
+#: src/main.rs:332
+msgid "C'est moi, garder"
+msgstr ""
+
+#: src/main.rs:333
+msgid "Retirer"
+msgstr ""
+
+#: src/main.rs:471 src/main.rs:2418
 msgid "↻ Mise à jour prête"
 msgstr ""
 
-#: src/main.rs:431 src/main.rs:2188
+#: src/main.rs:471 src/main.rs:2420
 msgid "Elle s'installera toute seule au prochain redémarrage."
 msgstr ""
 
-#: src/main.rs:466 src/main.rs:482 src/main.rs:2414
+#: src/main.rs:475 src/main.rs:3261
+msgid "Redémarrez quand vous voulez"
+msgstr ""
+
+#: src/main.rs:475 src/main.rs:3261
+msgid "Une mise à jour de sécurité est prête depuis plus d'une semaine. Elle s'installera au prochain redémarrage."
+msgstr ""
+
+#: src/main.rs:509 src/main.rs:525 src/main.rs:2646
 msgid "Installer SoleOS sur cet ordinateur"
 msgstr ""
 
-#: src/main.rs:476 src/main.rs:2410
+#: src/main.rs:519 src/main.rs:2642
 msgid "Vous essayez SoleOS depuis la clé USB : rien n'est modifié sur cet ordinateur."
 msgstr ""
 
-#: src/main.rs:491
+#: src/main.rs:534
 msgid "Continuer l'essai"
 msgstr ""
 
-#: src/main.rs:744 src/main.rs:761
+#: src/main.rs:854 src/main.rs:871
 msgid "Ouverture…"
 msgstr ""
 
-#: src/main.rs:826
+#: src/main.rs:936
 msgid "Capture d'écran enregistrée dans Images"
 msgstr ""
 
-#: src/main.rs:999
+#: src/main.rs:1109
 msgid "À droite :"
 msgstr ""
 
-#: src/main.rs:1263
+#: src/main.rs:1262
+#, soleos-format
+msgid "{n} nouveaux mails"
+msgstr ""
+
+#: src/main.rs:1264
+msgid "1 nouveau mail"
+msgstr ""
+
+#: src/main.rs:1403
 msgid "Applis ouvertes"
 msgstr ""
 
-#: src/main.rs:1323
+#: src/main.rs:1463
 #, soleos-format
 msgid "{nom} ({n} fenêtres)"
 msgstr ""
 
-#: src/main.rs:1369
+#: src/main.rs:1509
 msgid "Tout fermer"
 msgstr ""
 
-#: src/main.rs:1405
+#: src/main.rs:1545
 msgid "Y aller"
 msgstr ""
 
-#: src/main.rs:1429
+#: src/main.rs:1569
 #, soleos-format
 msgid "Tout fermer ({n})"
 msgstr ""
 
-#: src/main.rs:1460 src/reglages.rs:481
+#: src/main.rs:1600 src/reglages.rs:617
 #, soleos-format
 msgid "Wi-Fi connecté (signal {q} %)"
 msgstr ""
 
-#: src/main.rs:1461 src/reglages.rs:482
+#: src/main.rs:1601 src/reglages.rs:618
 msgid "Connecté par câble"
 msgstr ""
 
-#: src/main.rs:1462 src/reglages.rs:483
+#: src/main.rs:1602 src/reglages.rs:619
 msgid "Pas de connexion"
 msgstr ""
 
-#: src/main.rs:1482
+#: src/main.rs:1622
 #, soleos-format
 msgid "{info} — cliquer pour choisir un réseau"
 msgstr ""
 
-#: src/main.rs:1506
+#: src/main.rs:1646
 #, soleos-format
 msgid "Batterie : {n}, en charge"
 msgstr ""
 
-#: src/main.rs:1508
+#: src/main.rs:1648
 #, soleos-format
 msgid "Batterie : {n}"
 msgstr ""
 
-#: src/main.rs:1534 src/main.rs:1545 src/reglages.rs:527 src/reglages.rs:536
+#: src/main.rs:1674 src/main.rs:1685 src/reglages.rs:663 src/reglages.rs:672
 msgid "Son coupé"
 msgstr ""
 
-#: src/main.rs:1534 src/main.rs:1545 src/main.rs:2098 src/main.rs:2480
+#: src/main.rs:1674 src/main.rs:1685 src/main.rs:2315 src/main.rs:2712
 msgid "Volume"
 msgstr ""
 
-#: src/main.rs:1538 src/main.rs:1554 src/reglages.rs:531
+#: src/main.rs:1678 src/main.rs:1694 src/reglages.rs:667
 msgid "Rétablir le son"
 msgstr ""
 
-#: src/main.rs:1538 src/main.rs:1554 src/main.rs:2095 src/main.rs:2437
+#: src/main.rs:1678 src/main.rs:1694 src/main.rs:2312 src/main.rs:2669
 msgid "Couper le son"
 msgstr ""
 
-#: src/main.rs:1780
+#: src/main.rs:1954
 msgid "%A %-e %B"
 msgstr ""
 
-#: src/main.rs:1794
+#: src/main.rs:1968
 #, soleos-format
 msgid "Bonjour {prenom}"
 msgstr ""
 
-#: src/main.rs:1796
+#: src/main.rs:1970
 #, soleos-format
 msgid "Bonsoir {prenom}"
 msgstr ""
 
-#: src/main.rs:2032
+#: src/main.rs:2041
+msgid "Toutes les applications ouvertes vont se fermer. Pensez à enregistrer vos documents."
+msgstr ""
+
+#: src/main.rs:2053
+msgid "Redémarrer à la fin"
+msgstr ""
+
+#: src/main.rs:2053
+msgid "Éteindre à la fin"
+msgstr ""
+
+#: src/main.rs:2054
+msgid "Redémarrer quand même"
+msgstr ""
+
+#: src/main.rs:2054
+msgid "Éteindre quand même"
+msgstr ""
+
+#: src/main.rs:2055
+msgid "Une mise à jour se prépare"
+msgstr ""
+
+#: src/main.rs:2056
+msgid "SoleOS prépare une mise à jour en arrière-plan. Vous pouvez éteindre maintenant : elle s'arrête proprement et reprendra plus tard. Ou attendre qu'elle soit prête (quelques minutes)."
+msgstr ""
+
+#: src/main.rs:2249
 msgid "Accueil"
 msgstr ""
 
-#: src/main.rs:2065 src/main.rs:2433
+#: src/main.rs:2282 src/main.rs:2665
 msgid "Réseau"
 msgstr ""
 
-#: src/main.rs:2066 src/main.rs:2122 src/main.rs:2434 src/reglages.rs:507
+#: src/main.rs:2283 src/main.rs:2339 src/main.rs:2666 src/reglages.rs:643
 msgid "Son"
 msgstr ""
 
-#: src/main.rs:2067
+#: src/main.rs:2284
 msgid "Réglages : imprimantes, Bluetooth, écran, code…"
 msgstr ""
 
-#: src/main.rs:2068
+#: src/main.rs:2285
 msgid "Éteindre, redémarrer…"
 msgstr ""
 
-#: src/main.rs:2107 src/reglages.rs:466 src/wifi.rs:231
+#: src/main.rs:2324 src/reglages.rs:602 src/wifi.rs:231
 msgid "Wi-Fi"
 msgstr ""
 
-#: src/main.rs:2112 src/reglages.rs:472
+#: src/main.rs:2329 src/reglages.rs:608
 msgid "Choisir un réseau"
 msgstr ""
 
-#: src/main.rs:2137
+#: src/main.rs:2354
 msgid "Le son ne marche pas ?"
 msgstr ""
 
-#: src/main.rs:2212
+#: src/main.rs:2444
 msgid "Réglages : Wi-Fi, son, Bluetooth, écran, imprimantes, code…"
 msgstr ""
 
-#: src/main.rs:2227
+#: src/main.rs:2459
 msgid "--:--"
 msgstr ""
 
-#: src/main.rs:2248
+#: src/main.rs:2480
 msgid "Rechercher sur le web…"
 msgstr ""
 
-#: src/main.rs:2339
+#: src/main.rs:2571
 msgid "Touche Windows : l'accueil par-dessus les fenêtres  ·  Alt + Tab : changer d'appli  ·  Glisser une fenêtre sur un bord : la moitié de l'écran"
 msgstr ""
 
-#: src/main.rs:2341
+#: src/main.rs:2573
 msgid "Touche Windows ou Ctrl + Alt + A : revenir à l'accueil  ·  Alt + Tab : changer d'appli"
 msgstr ""
 
-#: src/main.rs:2396
+#: src/main.rs:2628
 msgid "Mode réparation de SoleOS"
 msgstr ""
 
-#: src/main.rs:2399
+#: src/main.rs:2631
 msgid "Ouvrir l'outil de réparation"
 msgstr ""
 
-#: src/main.rs:2526
+#: src/main.rs:2758
 msgid "Sauvegarde automatique terminée"
 msgstr ""
 
-#: src/main.rs:2527
+#: src/main.rs:2759
 msgid "La sauvegarde automatique n'a pas pu se faire (Réglages → Sauvegarde)"
 msgstr ""
 
-#: src/main.rs:2828 src/main.rs:2858
+#: src/main.rs:3118 src/main.rs:3148
 msgid "＋  Ajouter une messagerie…"
 msgstr ""
 
-#: src/main.rs:2831
+#: src/main.rs:3121
 #, soleos-format
 msgid "Retirer « {nom} »"
 msgstr ""
 
-#: src/main.rs:2844
+#: src/main.rs:3134
 msgid "Ouvrir quelle messagerie ?"
 msgstr ""
 
-#: src/main.rs:2899
+#: src/main.rs:3189
 msgid "🔒  Verrouiller l'écran"
 msgstr ""
 
-#: src/main.rs:2905
+#: src/main.rs:3196
 msgid "⏻  Éteindre"
 msgstr ""
 
-#: src/main.rs:2908
+#: src/main.rs:3200
 msgid "↻  Redémarrer"
 msgstr ""
 
-#: src/main.rs:2909
+#: src/main.rs:3203
+msgid "⇥  Fermer la session"
+msgstr ""
+
+#: src/main.rs:3204
 msgid "☾  Mettre en veille"
 msgstr ""
 
-#: src/main.rs:2917
+#: src/main.rs:3212
 msgid "⚠  Réparer ou réinitialiser…"
 msgstr ""
 
@@ -2201,24 +2458,32 @@ msgstr ""
 msgid "Navigateur remis à neuf : extensions, notifications des sites et réglages effacés. Favoris, mots de passe et historique sont gardés."
 msgstr ""
 
-#: src/raccourcis.rs:24
+#: src/navigateur.rs:169
+msgid "Chromium (intégré à SoleOS)"
+msgstr ""
+
+#: src/raccourcis.rs:26
 msgid "Bureau"
 msgstr ""
 
-#: src/raccourcis.rs:68 src/raccourcis.rs:289
+#: src/raccourcis.rs:75 src/raccourcis.rs:443
 msgid "Raccourci"
 msgstr ""
 
-#: src/raccourcis.rs:345 src/raccourcis.rs:373 src/raccourcis.rs:382 src/raccourcis.rs:394
+#: src/raccourcis.rs:532 src/raccourcis.rs:599 src/raccourcis.rs:608 src/raccourcis.rs:620
 msgid "Renommer"
 msgstr ""
 
-#: src/raccourcis.rs:355
+#: src/raccourcis.rs:542
 msgid "Retirer du bureau"
 msgstr ""
 
-#: src/raccourcis.rs:359
+#: src/raccourcis.rs:546
 msgid "Mettre à la corbeille"
+msgstr ""
+
+#: src/raccourcis.rs:559
+msgid "Dossier personnel"
 msgstr ""
 
 #: src/reglages.rs:65
@@ -2345,629 +2610,808 @@ msgstr ""
 msgid "Temps universel (UTC)"
 msgstr ""
 
-#: src/reglages.rs:135
-msgid "Luminosité"
+#: src/reglages.rs:127 src/reglages.rs:440
+msgid "Imprimantes et scanner"
 msgstr ""
 
-#: src/reglages.rs:142
-msgid "Mode nuit"
+#: src/reglages.rs:127
+msgid "Imprimer, numériser, suivre les encres."
 msgstr ""
 
-#: src/reglages.rs:143
-msgid "Couleurs plus chaudes, plus reposantes le soir."
+#: src/reglages.rs:128
+msgid "Casques, enceintes, souris et claviers sans fil."
 msgstr ""
 
-#: src/reglages.rs:296
-msgid "Fermer (Échap)"
+#: src/reglages.rs:129
+msgid "Luminosité, mode nuit et deuxième écran."
 msgstr ""
 
-#: src/reglages.rs:307
-msgid "Écran et luminosité"
-msgstr ""
-
-#: src/reglages.rs:308 src/reglages.rs:676
-msgid "Fond d'écran"
-msgstr ""
-
-#: src/reglages.rs:309 src/reglages.rs:1363
+#: src/reglages.rs:130 src/reglages.rs:445
 msgid "Taille d'affichage"
 msgstr ""
 
-#: src/reglages.rs:310 src/reglages.rs:1459
+#: src/reglages.rs:130
+msgid "Agrandit tout l'écran : textes, boutons et fenêtres."
+msgstr ""
+
+#: src/reglages.rs:131 src/reglages.rs:446
 msgid "Date et heure"
 msgstr ""
 
-#: src/reglages.rs:312 src/reglages.rs:1296
-msgid "Rail des applications"
+#: src/reglages.rs:131
+msgid "Réglées toutes seules par Internet."
 msgstr ""
 
-#: src/reglages.rs:313 src/reglages.rs:869
-msgid "Batterie"
-msgstr ""
-
-#: src/reglages.rs:314 src/reglages.rs:1557
+#: src/reglages.rs:132 src/reglages.rs:450
 msgid "Code et verrouillage"
 msgstr ""
 
-#: src/reglages.rs:315 src/reglages.rs:1217
+#: src/reglages.rs:132
+msgid "Vos fichiers protégés quand vous vous absentez."
+msgstr ""
+
+#: src/reglages.rs:133 src/reglages.rs:451
 msgid "Navigateur"
 msgstr ""
 
-#: src/reglages.rs:316
-msgid "Console (avancé)"
+#: src/reglages.rs:133
+msgid "Le navigateur du bouton Internet."
 msgstr ""
 
-#: src/reglages.rs:317 src/reglages.rs:1157
+#: src/reglages.rs:134 src/reglages.rs:444
+msgid "Fond d'écran"
+msgstr ""
+
+#: src/reglages.rs:134
+msgid "Une image de SoleOS ou l'une de vos photos."
+msgstr ""
+
+#: src/reglages.rs:135 src/reglages.rs:449
+msgid "Batterie"
+msgstr ""
+
+#: src/reglages.rs:135
+msgid "SoleOS économise tout seul sur batterie."
+msgstr ""
+
+#: src/reglages.rs:136 src/reglages.rs:447
+msgid "Langue et clavier"
+msgstr ""
+
+#: src/reglages.rs:136
+msgid "La langue de SoleOS et la disposition du clavier."
+msgstr ""
+
+#: src/reglages.rs:137 src/reglages.rs:448
+msgid "Rail des applications"
+msgstr ""
+
+#: src/reglages.rs:137
+msgid "Les applications ouvertes, la batterie et le bouton marche/arrêt."
+msgstr ""
+
+#: src/reglages.rs:138 src/reglages.rs:453
 msgid "Caméra"
 msgstr ""
 
-#: src/reglages.rs:318 src/reglages.rs:1047
-msgid "Sauvegarde"
+#: src/reglages.rs:138
+msgid "La webcam intégrée ou branchée en USB."
 msgstr ""
 
-#: src/reglages.rs:319
+#: src/reglages.rs:139
+msgid "Vos fichiers à l'abri sur une clé ou un disque."
+msgstr ""
+
+#: src/reglages.rs:278 src/reglages.rs:282
+msgid "Luminosité"
+msgstr ""
+
+#: src/reglages.rs:432
+msgid "Fermer (Échap)"
+msgstr ""
+
+#: src/reglages.rs:443
+msgid "Écran et luminosité"
+msgstr ""
+
+#: src/reglages.rs:452
+msgid "Console (avancé)"
+msgstr ""
+
+#: src/reglages.rs:455
 msgid "À propos de SoleOS"
 msgstr ""
 
-#: src/reglages.rs:321
+#: src/reglages.rs:457
 msgid "Réparer ou réinitialiser"
 msgstr ""
 
-#: src/reglages.rs:517
+#: src/reglages.rs:653
 msgid "Plus de réglages"
 msgstr ""
 
-#: src/reglages.rs:582
+#: src/reglages.rs:718
 msgid "‹  Réglages"
 msgstr ""
 
-#: src/reglages.rs:720
+#: src/reglages.rs:862
 msgid "Ma photo"
 msgstr ""
 
-#: src/reglages.rs:732
+#: src/reglages.rs:874
 msgid "Mes images"
 msgstr ""
 
-#: src/reglages.rs:733
+#: src/reglages.rs:875
 msgid "Recherche des photos…"
 msgstr ""
 
-#: src/reglages.rs:754
+#: src/reglages.rs:896
 msgid "Aucune photo dans votre dossier Images."
 msgstr ""
 
-#: src/reglages.rs:778
+#: src/reglages.rs:920
 msgid "Choisir une autre image…"
 msgstr ""
 
-#: src/reglages.rs:798
+#: src/reglages.rs:941
 msgid "Astuce : dans Fichiers, clic droit sur une photo → « Définir comme arrière-plan »."
 msgstr ""
 
-#: src/reglages.rs:818
+#: src/reglages.rs:961
 msgid "Choisir une image de fond"
 msgstr ""
 
-#: src/reglages.rs:880
+#: src/reglages.rs:1089
 msgid "chargeur branché"
 msgstr ""
 
-#: src/reglages.rs:880
+#: src/reglages.rs:1089
 msgid "sur batterie"
 msgstr ""
 
-#: src/reglages.rs:881
+#: src/reglages.rs:1090
 msgid "Pas de batterie détectée"
 msgstr ""
 
-#: src/reglages.rs:885
+#: src/reglages.rs:1097
 #, soleos-format
 msgid "Consommation actuelle : {w} W"
 msgstr ""
 
-#: src/reglages.rs:890
+#: src/reglages.rs:1102
 #, soleos-format
-msgid "Autonomie restante estimée : {h} h {m}"
+msgid "Autonomie restante : environ {m} min"
 msgstr ""
 
-#: src/reglages.rs:896
+#: src/reglages.rs:1104
+#, soleos-format
+msgid "Autonomie restante : environ {h} h"
+msgstr ""
+
+#: src/reglages.rs:1106
+#, soleos-format
+msgid "Autonomie restante : environ {h} h {m}"
+msgstr ""
+
+#: src/reglages.rs:1109
+msgid "Calcul de l'autonomie… (quelques minutes)"
+msgstr ""
+
+#: src/reglages.rs:1113
 msgid "Consommation : non mesurée pendant la charge complète."
 msgstr ""
 
-#: src/reglages.rs:897
+#: src/reglages.rs:1114
 msgid "Consommation : non disponible sur cet ordinateur."
 msgstr ""
 
-#: src/reglages.rs:914
-msgid "Baisser la luminosité sur batterie"
-msgstr ""
-
-#: src/reglages.rs:927
-msgid "Quand le chargeur est débranché, l'écran baisse de 30 % ; il revient à sa luminosité en le rebranchant."
-msgstr ""
-
-#: src/reglages.rs:932
-msgid "Sur batterie, SoleOS passe automatiquement le processeur en mode économie, et le navigateur réduit le travail des onglets en arrière-plan. Les vidéos sont décodées par la carte graphique."
-msgstr ""
-
-#: src/reglages.rs:948
+#: src/reglages.rs:1184
 msgid "Créé par Giuseppe D'Arco"
 msgstr ""
 
-#: src/reglages.rs:949
+#: src/reglages.rs:1184
 msgid "© 2026 GDH"
 msgstr ""
 
-#: src/reglages.rs:951
+#: src/reglages.rs:1186
 msgid "Gratuit pour les particuliers, les associations, les écoles, les administrations et l'usage interne des entreprises. Toute utilisation commerciale demande une licence de GDH. Basé sur Debian 13."
 msgstr ""
 
-#: src/reglages.rs:955
+#: src/reglages.rs:1199
 msgid "Votre vie privée"
 msgstr ""
 
-#: src/reglages.rs:957
+#: src/reglages.rs:1201
 msgid "SoleOS n'envoie aucune donnée sur vous : aucun suivi, aucune publicité, aucun compte obligatoire. Vos fichiers sont chiffrés sur le disque et protégés par votre code."
 msgstr ""
 
-#: src/reglages.rs:960
-msgid "Lire la licence"
-msgstr ""
-
-#: src/reglages.rs:966
-msgid "Cet ordinateur"
-msgstr ""
-
-#: src/reglages.rs:968
+#: src/reglages.rs:1212
 #, soleos-format
 msgid "Utilisateur : {prenom}"
 msgstr ""
 
-#: src/reglages.rs:973
-msgid "inconnu"
+#: src/reglages.rs:1231
+msgid "Changer mon prénom"
 msgstr ""
 
-#: src/reglages.rs:978
+#: src/reglages.rs:1233
+msgid "Changer"
+msgstr ""
+
+#: src/reglages.rs:1242
+msgid "Prénom changé."
+msgstr ""
+
+#: src/reglages.rs:1264
 msgid "inconnue"
 msgstr ""
 
-#: src/reglages.rs:980
-#, soleos-format
-msgid "Processeur : {processeur}"
+#: src/reglages.rs:1284
+msgid "Processeur"
 msgstr ""
 
-#: src/reglages.rs:981
-#, soleos-format
-msgid "Mémoire : {memoire}"
+#: src/reglages.rs:1285
+msgid "Mémoire"
 msgstr ""
 
-#: src/reglages.rs:986
-#, soleos-format
-msgid "Disque : {go} Go ({mo} Mo), libre : {libre_go} Go ({libre_mo} Mo)"
+#: src/reglages.rs:1288
+msgid "Disque"
 msgstr ""
 
-#: src/reglages.rs:999
+#: src/reglages.rs:1293
+#, soleos-format
+msgid "{n} Go libres"
+msgstr ""
+
+#: src/reglages.rs:1306
 #, soleos-format
 msgid ", {d} pouces"
 msgstr ""
 
-#: src/reglages.rs:1004
+#: src/reglages.rs:1311
 #, soleos-format
 msgid "{l} × {h}{pouces}, affichage à {z} %"
 msgstr ""
 
-#: src/reglages.rs:1019
+#: src/reglages.rs:1326
 #, soleos-format
 msgid "Noyau Linux : {v}"
 msgstr ""
 
-#: src/reglages.rs:1049
+#: src/reglages.rs:1344
+msgid "Lire la licence"
+msgstr ""
+
+#: src/reglages.rs:1374
 msgid "Vos Documents, Images, Musique, Vidéos, Téléchargements et Bureau sont copiés sur une clé USB, un disque ou un dossier du NAS. Rien n'est jamais effacé dans la sauvegarde : un fichier supprimé par erreur s'y retrouve."
 msgstr ""
 
-#: src/reglages.rs:1058
+#: src/reglages.rs:1383
 #, soleos-format
 msgid "Destination : {d}"
 msgstr ""
 
-#: src/reglages.rs:1059
+#: src/reglages.rs:1384 src/sauvegarde.rs:473 src/sauvegarde_app.rs:172 src/sauvegarde_app.rs:245
 msgid "Aucune destination choisie."
 msgstr ""
 
-#: src/reglages.rs:1065
+#: src/reglages.rs:1390
 msgid "Choisir la destination…"
 msgstr ""
 
-#: src/reglages.rs:1070
+#: src/reglages.rs:1395
 msgid "Chaque semaine, automatiquement (quand la destination est branchée)"
 msgstr ""
 
-#: src/reglages.rs:1088
+#: src/reglages.rs:1413
 #, soleos-format
 msgid "Dernière sauvegarde : {t}"
 msgstr ""
 
-#: src/reglages.rs:1089
+#: src/reglages.rs:1414 src/sauvegarde.rs:474 src/sauvegarde_app.rs:249
 msgid "Aucune sauvegarde pour l'instant."
 msgstr ""
 
-#: src/reglages.rs:1097
+#: src/reglages.rs:1422
 msgid "Sauvegarder maintenant"
 msgstr ""
 
-#: src/reglages.rs:1098
+#: src/reglages.rs:1423
 msgid "Ouvrir la sauvegarde (restaurer)"
 msgstr ""
 
-#: src/reglages.rs:1109
+#: src/reglages.rs:1434 src/sauvegarde_app.rs:208
 msgid "Où ranger la sauvegarde ?"
 msgstr ""
 
-#: src/reglages.rs:1134
+#: src/reglages.rs:1459 src/sauvegarde_app.rs:108
 msgid "Choisissez d'abord une destination."
 msgstr ""
 
-#: src/reglages.rs:1138
+#: src/reglages.rs:1463 src/sauvegarde_app.rs:115
 msgid "Sauvegarde en cours… vous pouvez continuer à travailler."
 msgstr ""
 
-#: src/reglages.rs:1144
+#: src/reglages.rs:1469 src/sauvegarde_app.rs:137
 msgid "Sauvegarde terminée."
 msgstr ""
 
-#: src/reglages.rs:1147
+#: src/reglages.rs:1472 src/sauvegarde_app.rs:138
 #, soleos-format
 msgid "La sauvegarde n'a pas pu se faire : {e}"
 msgstr ""
 
-#: src/reglages.rs:1176
-msgid "Aucune caméra détectée. Une webcam USB fonctionne dès qu'on la branche."
-msgstr ""
-
-#: src/reglages.rs:1179
-#, soleos-format
-msgid "{nom} : prête (pilote standard)"
-msgstr ""
-
-#: src/reglages.rs:1181
+#: src/reglages.rs:1510
 msgid "Tester la caméra"
 msgstr ""
 
-#: src/reglages.rs:1188
+#: src/reglages.rs:1519
 msgid "Ouverture de l'application Caméra…"
 msgstr ""
 
-#: src/reglages.rs:1202
+#: src/reglages.rs:1533
 msgid "L'application Caméra n'a pas pu être installée (connexion à Internet ?)."
 msgstr ""
 
-#: src/reglages.rs:1210
+#: src/reglages.rs:1544
 msgid "Les applications (navigateur, visio) demandent la permission avant d'utiliser la caméra."
 msgstr ""
 
-#: src/reglages.rs:1223
+#: src/reglages.rs:1567
+msgid "intégré à SoleOS"
+msgstr ""
+
+#: src/reglages.rs:1567
+msgid "installé depuis Applications"
+msgstr ""
+
+#: src/reglages.rs:1580
+msgid "Navigateur du bouton Internet"
+msgstr ""
+
+#: src/reglages.rs:1585
+msgid "Vous préférez Google Chrome, Firefox ou Edge ? Installez-le depuis « Applications » : il apparaîtra ici."
+msgstr ""
+
+#: src/reglages.rs:1597
 #, soleos-format
 msgid "{n} extensions installées"
 msgstr ""
 
-#: src/reglages.rs:1225
+#: src/reglages.rs:1599
 #, soleos-format
 msgid "{n} extension installée"
 msgstr ""
 
-#: src/reglages.rs:1231
+#: src/reglages.rs:1605
 #, soleos-format
 msgid "{n} sites autorisés à envoyer des notifications"
 msgstr ""
 
-#: src/reglages.rs:1233
+#: src/reglages.rs:1607
 #, soleos-format
 msgid "{n} site autorisé à envoyer des notifications"
 msgstr ""
 
-#: src/reglages.rs:1241
+#: src/reglages.rs:1615
 #, soleos-format
 msgid "{constat}. Si vous ne les reconnaissez pas, ils peuvent afficher des publicités."
 msgstr ""
 
-#: src/reglages.rs:1242
+#: src/reglages.rs:1616
 msgid " et "
 msgstr ""
 
-#: src/reglages.rs:1251
+#: src/reglages.rs:1626
 msgid "Des publicités ou des pages s'ouvrent toutes seules ? Le navigateur peut être remis à neuf : extensions, notifications des sites, page d'accueil et moteur de recherche sont effacés. Vos favoris, mots de passe et historique sont gardés."
 msgstr ""
 
-#: src/reglages.rs:1256
+#: src/reglages.rs:1633
 msgid "Remettre le navigateur à neuf"
 msgstr ""
 
-#: src/reglages.rs:1265
+#: src/reglages.rs:1648
 msgid "Fermeture du navigateur et remise à neuf…"
 msgstr ""
 
-#: src/reglages.rs:1297
-msgid "Les applications ouvertes, la batterie et le bouton marche/arrêt."
+#: src/reglages.rs:1684
+msgid "comme à l'origine"
 msgstr ""
 
-#: src/reglages.rs:1299
-msgid "Position"
+#: src/reglages.rs:1685
+msgid "le long du bord droit"
 msgstr ""
 
-#: src/reglages.rs:1306
+#: src/reglages.rs:1686
 msgid "En bas"
 msgstr ""
 
-#: src/reglages.rs:1330
-msgid "Masquer quand une application occupe l'écran"
+#: src/reglages.rs:1686
+msgid "comme une barre des tâches"
 msgstr ""
 
-#: src/reglages.rs:1348
-msgid "Le rail se replie en une fine languette contre le bord de l'écran : approchez la souris pour le faire revenir. En plein écran (vidéo, présentation), il disparaît complètement."
+#: src/reglages.rs:1760
+msgid "selon l'écran"
 msgstr ""
 
-#: src/reglages.rs:1364
-msgid "Agrandit tout l'écran : textes, boutons et fenêtres."
+#: src/reglages.rs:1762
+msgid "Grande"
 msgstr ""
 
-#: src/reglages.rs:1369
-msgid "Mode grand confort"
+#: src/reglages.rs:1763
+msgid "Très grande"
 msgstr ""
 
-#: src/reglages.rs:1370
-msgid "Textes plus grands et curseur plus visible, dans toutes les applications."
+#: src/reglages.rs:1764
+msgid "Maximale"
 msgstr ""
 
-#: src/reglages.rs:1384
-msgid "Automatique (selon l'écran)"
-msgstr ""
-
-#: src/reglages.rs:1385
-msgid "Normale (100 %)"
-msgstr ""
-
-#: src/reglages.rs:1386
-msgid "Grande (125 %)"
-msgstr ""
-
-#: src/reglages.rs:1387
-msgid "Très grande (150 %)"
-msgstr ""
-
-#: src/reglages.rs:1388
-msgid "Maximale (200 %)"
-msgstr ""
-
-#: src/reglages.rs:1415
+#: src/reglages.rs:1804
 msgid "Personnalisée"
 msgstr ""
 
-#: src/reglages.rs:1420
+#: src/reglages.rs:1809
 msgid "−"
 msgstr ""
 
-#: src/reglages.rs:1421
+#: src/reglages.rs:1810
 msgid "+"
 msgstr ""
 
-#: src/reglages.rs:1461
-msgid "%A %e %B %Y, %H:%M"
+#: src/reglages.rs:1845
+msgid "Résolution de l'écran"
 msgstr ""
 
-#: src/reglages.rs:1495
-msgid "Réglage automatique (par Internet)"
+#: src/reglages.rs:1850
+#, soleos-format
+msgid "{res} (d'origine, la plus nette)"
 msgstr ""
 
-#: src/reglages.rs:1513
+#: src/reglages.rs:1856
+msgid "D'origine"
+msgstr ""
+
+#: src/reglages.rs:1873
+msgid "Garder cette résolution ? Retour à la précédente dans 15 secondes."
+msgstr ""
+
+#: src/reglages.rs:1876
+msgid "Garder"
+msgstr ""
+
+#: src/reglages.rs:1914
+msgid "%A %e %B %Y"
+msgstr ""
+
+#: src/reglages.rs:1971
 msgid "Année-mois-jour heure:minutes"
 msgstr ""
 
-#: src/reglages.rs:1514
+#: src/reglages.rs:1972
 msgid "Régler"
 msgstr ""
 
-#: src/reglages.rs:1523
-msgid "Fuseau horaire"
-msgstr ""
-
-#: src/reglages.rs:1560
-msgid "Verrouiller l'écran après"
-msgstr ""
-
-#: src/reglages.rs:1565
+#: src/reglages.rs:2032
 msgid "5 min"
 msgstr ""
 
-#: src/reglages.rs:1565
+#: src/reglages.rs:2032
 msgid "10 min"
 msgstr ""
 
-#: src/reglages.rs:1565
+#: src/reglages.rs:2032
 msgid "30 min"
 msgstr ""
 
-#: src/reglages.rs:1565
+#: src/reglages.rs:2032
 msgid "1 h"
 msgstr ""
 
-#: src/reglages.rs:1565
+#: src/reglages.rs:2032
 msgid "Jamais"
 msgstr ""
 
-#: src/reglages.rs:1582
-msgid "L'écran se verrouille aussi quand l'ordinateur se met en veille (capot fermé). Raccourci : touche Windows + L."
+#: src/reglages.rs:2053
+msgid "Verrouiller maintenant"
 msgstr ""
 
-#: src/reglages.rs:1586
-msgid "🔒  Verrouiller maintenant"
-msgstr ""
-
-#: src/reglages.rs:1602
+#: src/reglages.rs:2082
 msgid "Essai depuis la clé USB : le code se choisit après l'installation de SoleOS."
 msgstr ""
 
-#: src/reglages.rs:1604
+#: src/reglages.rs:2084
 msgid "Les fichiers de cet ordinateur ne sont pas chiffrés (SoleOS installé avant la version 9). « Réparer → Tout effacer » active la protection."
 msgstr ""
 
-#: src/reglages.rs:1611
+#: src/reglages.rs:2090
 msgid "Le code se choisit dans l'assistant de bienvenue."
 msgstr ""
 
-#: src/reglages.rs:1612
+#: src/reglages.rs:2091
 msgid "Ouvrir l'assistant"
 msgstr ""
 
-#: src/reglages.rs:1629
+#: src/reglages.rs:2109
 msgid "Vos fichiers sont chiffrés. Ils s'ouvrent au démarrage avec votre code (protégé par la puce de sécurité de l'ordinateur)."
 msgstr ""
 
-#: src/reglages.rs:1630
+#: src/reglages.rs:2110
 msgid "Vos fichiers sont chiffrés. Ils s'ouvrent au démarrage avec votre mot de passe."
 msgstr ""
 
-#: src/reglages.rs:1639
+#: src/reglages.rs:2121
 msgid "Changer mon code…"
 msgstr ""
 
-#: src/reglages.rs:1639
+#: src/reglages.rs:2121
 msgid "Changer mon mot de passe…"
 msgstr ""
 
-#: src/reglages.rs:1656
+#: src/reglages.rs:2138
 msgid "Code actuel (ou clé de secours)"
 msgstr ""
 
-#: src/reglages.rs:1656
+#: src/reglages.rs:2138
 msgid "Mot de passe actuel (ou clé de secours)"
 msgstr ""
 
-#: src/reglages.rs:1657
+#: src/reglages.rs:2139
 msgid "Nouveau code (6 chiffres)"
 msgstr ""
 
-#: src/reglages.rs:1657
+#: src/reglages.rs:2139
 msgid "Nouveau mot de passe (8 caractères ou plus)"
 msgstr ""
 
-#: src/reglages.rs:1660
+#: src/reglages.rs:2142
 msgid "Enregistrer"
 msgstr ""
 
-#: src/reglages.rs:1670
+#: src/reglages.rs:2152
 msgid "Tapez d'abord votre code actuel."
 msgstr ""
 
-#: src/reglages.rs:1670
+#: src/reglages.rs:2152
 msgid "Tapez d'abord votre mot de passe actuel."
 msgstr ""
 
-#: src/reglages.rs:1677 src/reglages.rs:1678
+#: src/reglages.rs:2159 src/reglages.rs:2160
 msgid "Le nouveau code doit contenir exactement 6 chiffres."
 msgstr ""
 
-#: src/reglages.rs:1687
+#: src/reglages.rs:2169
 msgid "Le nouveau mot de passe doit contenir au moins 8 caractères."
 msgstr ""
 
-#: src/reglages.rs:1691
+#: src/reglages.rs:2173
 msgid "Les deux nouveaux ne sont pas identiques."
 msgstr ""
 
-#: src/reglages.rs:1694
+#: src/reglages.rs:2176
 msgid "Enregistrement…"
 msgstr ""
 
-#: src/reglages.rs:1711
+#: src/reglages.rs:2193
 msgid "Nouveau code enregistré. Il servira dès le prochain démarrage."
 msgstr ""
 
-#: src/reglages.rs:1712
+#: src/reglages.rs:2194
 msgid "Nouveau mot de passe enregistré. Il servira dès le prochain démarrage."
 msgstr ""
 
-#: src/reglages.rs:1734
+#: src/reglages.rs:2216
 msgid "Nouvelle clé de secours…"
 msgstr ""
 
-#: src/reglages.rs:1744
+#: src/reglages.rs:2226
 msgid "Si vous avez perdu votre papier, ou si quelqu'un a pu le voir : la clé actuelle ne fonctionnera plus."
 msgstr ""
 
-#: src/reglages.rs:1747
+#: src/reglages.rs:2229
 msgid "Votre code"
 msgstr ""
 
-#: src/reglages.rs:1747
+#: src/reglages.rs:2229
 msgid "Votre mot de passe"
 msgstr ""
 
-#: src/reglages.rs:1748
+#: src/reglages.rs:2230
 msgid "Créer une nouvelle clé"
 msgstr ""
 
-#: src/reglages.rs:1766
+#: src/reglages.rs:2248
 msgid "Création…"
 msgstr ""
 
-#: src/reglages.rs:1776
+#: src/reglages.rs:2258
 msgid "Voici votre nouvelle clé de secours. Écrivez-la sur papier et rangez-la en lieu sûr :"
 msgstr ""
 
-#: src/reglages.rs:1780
+#: src/reglages.rs:2262
 msgid "La clé n'a pas pu être créée."
 msgstr ""
 
-#: src/reglages.rs:1844
+#: src/reglages.rs:2326
 msgid "récent"
 msgstr ""
 
-#: src/reglages.rs:1844
+#: src/reglages.rs:2326
 msgid "stable"
 msgstr ""
 
-#: src/reglages.rs:1845
+#: src/reglages.rs:2327
 #, soleos-format
 msgid "Noyau Linux : {v} ({genre})"
 msgstr ""
 
-#: src/reglages.rs:1850
+#: src/reglages.rs:2332
 msgid "Le noyau récent sera essayé au prochain démarrage."
 msgstr ""
 
-#: src/reglages.rs:1851
+#: src/reglages.rs:2333
 #, soleos-format
 msgid "Revenir au noyau stable ({v})"
 msgstr ""
 
-#: src/reglages.rs:1853
+#: src/reglages.rs:2335
 msgid "Ordinateur très récent (Wi-Fi, son ou affichage qui marchent mal) ? Essayez le noyau récent : s'il ne démarre pas bien, SoleOS revient tout seul au noyau stable."
 msgstr ""
 
-#: src/reglages.rs:1854
+#: src/reglages.rs:2336
 #, soleos-format
 msgid "Essayer le noyau récent ({v})"
 msgstr ""
 
-#: src/reglages.rs:1872
+#: src/reglages.rs:2354
 msgid "Redémarrez l'ordinateur pour appliquer ce choix."
 msgstr ""
 
-#: src/reglages.rs:1872
+#: src/reglages.rs:2354
 msgid "Ce choix n'a pas pu être enregistré."
 msgstr ""
 
-#: src/sauvegarde.rs:64
+#: src/sauvegarde.rs:77
 msgid "%A %-e %B à %H:%M"
 msgstr ""
 
-#: src/sauvegarde.rs:105
+#: src/sauvegarde.rs:161 src/sauvegarde_app.rs:522
 msgid "Une sauvegarde est déjà en cours."
 msgstr ""
 
-#: src/sauvegarde.rs:113
+#: src/sauvegarde.rs:177 src/sauvegarde_app.rs:247
 msgid "La destination n'est pas disponible (clé débranchée ou NAS non ouvert ?)."
+msgstr ""
+
+#: src/sauvegarde.rs:449
+msgid "Aujourd'hui"
+msgstr ""
+
+#: src/sauvegarde.rs:450
+msgid "Hier"
+msgstr ""
+
+#: src/sauvegarde.rs:451
+#, soleos-format
+msgid "Il y a {n} jours"
+msgstr ""
+
+#: src/sauvegarde.rs:452
+msgid "le %-e %B"
+msgstr ""
+
+#: src/sauvegarde.rs:478
+#, soleos-format
+msgid "Pas de sauvegarde depuis {n} jours"
+msgstr ""
+
+#: src/sauvegarde.rs:487
+#, soleos-format
+msgid "{jour} à {heure}"
+msgstr ""
+
+#: src/sauvegarde.rs:490
+#, soleos-format
+msgid "Tout est à l'abri : dernière sauvegarde {quand}, sur « {nom} »"
+msgstr ""
+
+#: src/sauvegarde_app.rs:131
+#, soleos-format
+msgid "Sauvegarde en cours… {p} % · vous pouvez continuer à travailler"
+msgstr ""
+
+#: src/sauvegarde_app.rs:168
+msgid "Pas branchée en ce moment : branchez-la pour sauvegarder."
+msgstr ""
+
+#: src/sauvegarde_app.rs:173
+msgid "Une clé USB, un disque externe ou un dossier du NAS."
+msgstr ""
+
+#: src/sauvegarde_app.rs:177
+msgid "Changer…"
+msgstr ""
+
+#: src/sauvegarde_app.rs:177
+msgid "Choisir…"
+msgstr ""
+
+#: src/sauvegarde_app.rs:184
+msgid "⚠  C'est la clé d'installation de SoleOS : si vous y copiez une nouvelle version, la sauvegarde sera effacée. Choisissez plutôt une autre clé ou un disque."
+msgstr ""
+
+#: src/sauvegarde_app.rs:193
+msgid "Chaque semaine, automatiquement"
+msgstr ""
+
+#: src/sauvegarde_app.rs:194
+msgid "Quand la destination est branchée. Rien à faire."
+msgstr ""
+
+#: src/sauvegarde_app.rs:222
+msgid "Destination enregistrée."
+msgstr ""
+
+#: src/sauvegarde_app.rs:298
+msgid "Lecture de la sauvegarde…"
+msgstr ""
+
+#: src/sauvegarde_app.rs:315
+msgid "Vos fichiers tels qu'ils étaient :"
+msgstr ""
+
+#: src/sauvegarde_app.rs:333
+msgid "‹ Dossier parent"
+msgstr ""
+
+#: src/sauvegarde_app.rs:373
+msgid "Reprendre"
+msgstr ""
+
+#: src/sauvegarde_app.rs:385
+#, soleos-format
+msgid "… et {n} autres fichiers (ouvrez la sauvegarde dans Fichiers pour tout voir)."
+msgstr ""
+
+#: src/sauvegarde_app.rs:392
+msgid "sauvegarde"
+msgstr ""
+
+#: src/sauvegarde_app.rs:395
+#, soleos-format
+msgid "Repris : {f}"
+msgstr ""
+
+#: src/sauvegarde_app.rs:437
+msgid "Sauvegarder"
+msgstr ""
+
+#: src/sauvegarde_app.rs:437
+msgid "maintenant"
+msgstr ""
+
+#: src/sauvegarde_app.rs:438
+msgid "Restaurer"
+msgstr ""
+
+#: src/sauvegarde_app.rs:438
+msgid "reprendre un fichier"
+msgstr ""
+
+#: src/sauvegarde_app.rs:452
+msgid "Destination et fréquence"
+msgstr ""
+
+#: src/sauvegarde_app.rs:466
+msgid "Vos Documents, Images, Musique, Vidéos, Téléchargements et Bureau sont copiés sur une clé USB, un disque ou un dossier du NAS. Rien n'est jamais effacé dans la sauvegarde, et les anciennes versions de vos fichiers sont gardées 3 mois."
+msgstr ""
+
+#: src/sauvegarde_app.rs:476
+msgid "‹ Retour"
+msgstr ""
+
+#: src/sauvegarde_app.rs:495
+msgid "« Reprendre » remet le fichier dans votre dossier ; s'il y est déjà, la copie porte la date, par exemple « Devis (hier).docx »."
 msgstr ""
 
 #: src/securite.rs:66
@@ -2977,6 +3421,10 @@ msgstr ""
 
 #: src/securite.rs:85
 msgid "L'opération a échoué."
+msgstr ""
+
+#: src/securite.rs:129
+msgid "Pour taper les chiffres : touche Maj (⇧) ou pavé numérique."
 msgstr ""
 
 #: src/signaler.rs:40
@@ -3126,5 +3574,391 @@ msgstr ""
 
 #: src/wifi.rs:558
 msgid "Mot de passe incorrect. Réessayez."
+msgstr ""
+
+#: soleos-installer:126
+msgid "Aucun disque interne d'au moins 32 Go n'a été trouvé."
+msgstr ""
+
+#: soleos-installer:139 soleos-installer:166
+msgid "Aucun SoleOS installé n'a été trouvé sur cet ordinateur."
+msgstr ""
+
+#: soleos-installer:196 soleos-installer:198
+msgid "Le chiffrement des données a échoué."
+msgstr ""
+
+#: soleos-installer:200
+msgid "Ouverture des données chiffrées impossible."
+msgstr ""
+
+#: soleos-installer:245
+msgid "Impossible de trouver le système SoleOS d'origine."
+msgstr ""
+
+#: soleos-installer:247
+msgid "Lecture du système d'origine impossible."
+msgstr ""
+
+#: soleos-installer:257
+msgid "Montage du système impossible."
+msgstr ""
+
+#: soleos-installer:290
+msgid "La copie des fichiers a échoué."
+msgstr ""
+
+#: soleos-installer:298
+msgid "Montage des données impossible."
+msgstr ""
+
+#: soleos-installer:346 soleos-installer:427
+msgid "Noyau introuvable."
+msgstr ""
+
+#: soleos-installer:368 soleos-installer:372
+msgid "Création du compte impossible."
+msgstr ""
+
+#: soleos-installer:407
+msgid "Le système de la clé est incomplet (protection du démarrage). Utilisez une autre clé."
+msgstr ""
+
+#: soleos-installer:424
+msgid "Préparation du démarrage impossible (initramfs)."
+msgstr ""
+
+#: soleos-installer:433
+msgid "Montage de la partition de démarrage impossible."
+msgstr ""
+
+#: soleos-installer:464
+msgid "Montage EFI impossible."
+msgstr ""
+
+#: soleos-installer:470
+msgid "Installation du démarrage (UEFI) impossible."
+msgstr ""
+
+#: soleos-installer:479
+msgid "Installation du démarrage (BIOS) impossible."
+msgstr ""
+
+#: soleos-installer:486
+msgid "Écriture du menu de démarrage impossible."
+msgstr ""
+
+#: soleos-installer:494
+msgid "Menu de démarrage incomplet."
+msgstr ""
+
+#: soleos-installer:499
+msgid "Montage de la copie d'origine impossible."
+msgstr ""
+
+#: soleos-installer:516
+msgid "Fichiers d'origine introuvables sur la clé."
+msgstr ""
+
+#: soleos-installer:517 soleos-installer:518
+msgid "Copie d'origine impossible."
+msgstr ""
+
+#: soleos-installer:519
+msgid "Copie d'origine impossible (espace ?)."
+msgstr ""
+
+#: soleos-installer:531
+msgid "Ce disque est celui de la clé ou du système en cours : opération refusée."
+msgstr ""
+
+#: soleos-installer:539
+msgid "L'installation doit être lancée en administrateur."
+msgstr ""
+
+#: soleos-installer:540
+#, soleos-format
+msgid "Disque introuvable : {disque}"
+msgstr ""
+
+#: soleos-installer:546
+msgid "Ce disque est trop petit (32 Go au minimum)."
+msgstr ""
+
+#: soleos-installer:551
+msgid "Préparation du disque"
+msgstr ""
+
+#: soleos-installer:554
+msgid "Le disque n'a pas pu être effacé."
+msgstr ""
+
+#: soleos-installer:564
+msgid "Le partitionnement a échoué."
+msgstr ""
+
+#: soleos-installer:571
+msgid "Les nouvelles partitions ne sont pas apparues."
+msgstr ""
+
+#: soleos-installer:574
+msgid "Formatage EFI impossible."
+msgstr ""
+
+#: soleos-installer:577
+msgid "Formatage impossible (démarrage)."
+msgstr ""
+
+#: soleos-installer:578
+msgid "Formatage impossible (A)."
+msgstr ""
+
+#: soleos-installer:579
+msgid "Formatage impossible (B)."
+msgstr ""
+
+#: soleos-installer:580
+msgid "Formatage impossible (usine)."
+msgstr ""
+
+#: soleos-installer:582
+msgid "Formatage impossible (données)."
+msgstr ""
+
+#: soleos-installer:586
+msgid "Copie de SoleOS sur l'ordinateur"
+msgstr ""
+
+#: soleos-installer:591
+msgid "Création de la copie de secours"
+msgstr ""
+
+#: soleos-installer:596 soleos-installer:682
+msgid "Installation du démarrage"
+msgstr ""
+
+#: soleos-installer:602 soleos-installer:693
+msgid "Finalisation"
+msgstr ""
+
+#: soleos-installer:615
+msgid "La réparation doit être lancée en administrateur."
+msgstr ""
+
+#: soleos-installer:616 soleos-installer:710
+msgid "Mode de réparation inconnu."
+msgstr ""
+
+#: soleos-installer:623
+msgid "Ce disque ne contient pas un SoleOS complet."
+msgstr ""
+
+#: soleos-installer:638
+msgid "Préparation"
+msgstr ""
+
+#: soleos-installer:652 soleos-installer:653
+msgid "Remise à neuf du système impossible."
+msgstr ""
+
+#: soleos-installer:655
+msgid "Effacement des données"
+msgstr ""
+
+#: soleos-installer:659
+msgid "Effacement des données impossible."
+msgstr ""
+
+#: soleos-installer:665
+msgid "Mise à jour de SoleOS"
+msgstr ""
+
+#: soleos-installer:665
+msgid "Remise à neuf de SoleOS"
+msgstr ""
+
+#: soleos-installer:670
+msgid "Remise à zéro du navigateur"
+msgstr ""
+
+#: soleos-installer:690
+msgid "Mise à jour de la copie de secours"
+msgstr ""
+
+#: soleos-installer:708 soleos-installer:712
+msgid "Disque non précisé"
+msgstr ""
+
+#: soleos-installer:709
+msgid "Mode ou disque non précisé"
+msgstr ""
+
+#: soleos-securite:185
+msgid "Aucun clavier trouvé. Clavier Bluetooth : appuyez sur une touche, ou mettez-le en mode association."
+msgstr ""
+
+#: soleos-securite:224
+msgid "Entrez votre code"
+msgstr ""
+
+#: soleos-securite:224
+msgid "Entrez votre mot de passe"
+msgstr ""
+
+#: soleos-securite:231 soleos-securite:247
+msgid "Code incorrect. Pour taper les chiffres : touche Maj (⇧) ou pavé numérique."
+msgstr ""
+
+#: soleos-securite:233
+msgid "Vérification…"
+msgstr ""
+
+#: soleos-securite:249
+msgid "Trop d'essais : patientez quelques minutes, ou tapez votre clé de secours."
+msgstr ""
+
+#: soleos-securite:251
+msgid "Code incorrect. Code oublié ? Tapez votre clé de secours à la place."
+msgstr ""
+
+#: soleos-securite:253
+msgid "Mot de passe incorrect. Mot de passe oublié ? Tapez votre clé de secours à la place."
+msgstr ""
+
+#: soleos-securite:255
+msgid "Code incorrect, réessayez."
+msgstr ""
+
+#: soleos-securite:257
+msgid "Mot de passe incorrect, réessayez."
+msgstr ""
+
+#: soleos-securite:292
+msgid "Les données ne sont pas chiffrées sur cet ordinateur."
+msgstr ""
+
+#: soleos-securite:293
+msgid "Les données ne sont pas ouvertes."
+msgstr ""
+
+#: soleos-securite:294
+msgid "Clé interne introuvable."
+msgstr ""
+
+#: soleos-securite:297
+msgid "Partition des données introuvable."
+msgstr ""
+
+#: soleos-securite:342
+msgid "L'ancien code n'a pas pu être retiré."
+msgstr ""
+
+#: soleos-securite:349
+msgid "La puce de sécurité est bloquée après trop d'essais de code. Réessayez dans quelques minutes (ou plus tard)."
+msgstr ""
+
+#: soleos-securite:350
+msgid "La puce de sécurité n'a pas accepté le code."
+msgstr ""
+
+#: soleos-securite:363
+msgid "Impossible de remplacer l'ancien mot de passe."
+msgstr ""
+
+#: soleos-securite:369
+msgid "Le mot de passe n'a pas pu être enregistré."
+msgstr ""
+
+#: soleos-securite:401
+#, soleos-format
+msgid "Le code doit contenir exactement {n} chiffres."
+msgstr ""
+
+#: soleos-securite:404
+#, soleos-format
+msgid "Le mot de passe doit contenir au moins {n} caractères."
+msgstr ""
+
+#: soleos-securite:411
+msgid "La clé de secours existe déjà (Réglages → Nouvelle clé de secours)."
+msgstr ""
+
+#: soleos-securite:418
+msgid "Impossible de remplacer l'ancienne clé de secours."
+msgstr ""
+
+#: soleos-securite:430
+msgid "Compte introuvable."
+msgstr ""
+
+#: soleos-securite:432
+msgid "Tapez votre prénom."
+msgstr ""
+
+#: soleos-securite:434
+msgid "Le prénom n'a pas pu être changé."
+msgstr ""
+
+#: soleos-securite:442
+msgid "Pour changer de code, utilisez Réglages → Changer mon code."
+msgstr ""
+
+#: soleos-securite:445
+msgid "La clé de secours doit d'abord être créée."
+msgstr ""
+
+#: soleos-securite:462 soleos-securite:476
+msgid "Aucun code n'est encore choisi."
+msgstr ""
+
+#: soleos-securite:464
+msgid "Code actuel incorrect."
+msgstr ""
+
+#: soleos-securite:478
+msgid "Code incorrect."
+msgstr ""
+
+#: soleos-securite:511
+msgid "Partition non précisée."
+msgstr ""
+
+#: soleos-systeme:251
+msgid "SoleOS (autre version)"
+msgstr ""
+
+#: soleos-systeme:320
+msgid "Langue inconnue."
+msgstr ""
+
+#: soleos-systeme:321
+msgid "Clavier inconnu."
+msgstr ""
+
+#: construire-iso-soleos.sh:1089
+msgid "Démarrage automatique retiré"
+msgstr ""
+
+#: construire-iso-soleos.sh:1089
+#, soleos-format
+msgid "Il ne se lancera plus. Il est gardé de côté dans {dossier}."
+msgstr ""
+
+#: construire-iso-soleos.sh:1109
+msgid "Démarrage automatique modifié"
+msgstr ""
+
+#: construire-iso-soleos.sh:1109
+#, soleos-format
+msgid "« {nom} » a changé : il se lance à l'ouverture de la session. Si vous n'y êtes pour rien, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)."
+msgstr ""
+
+#: construire-iso-soleos.sh:1111
+msgid "Nouveau démarrage automatique"
+msgstr ""
+
+#: construire-iso-soleos.sh:1111
+#, soleos-format
+msgid "« {nom} » se lancera désormais à l'ouverture de la session. Si vous ne l'avez pas installé vous-même, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)."
 msgstr ""
 

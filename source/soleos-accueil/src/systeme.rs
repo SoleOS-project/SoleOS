@@ -157,9 +157,30 @@ fn lire_nombre(p: &std::path::Path, nom: &str) -> Option<f64> {
     fs::read_to_string(p.join(nom)).ok()?.trim().parse().ok()
 }
 
-/// Consommation (en watts) et autonomie restante estimée (en heures, sur batterie)
-pub fn consommation() -> Option<(f64, Option<f64>)> {
-    for source in fs::read_dir("/sys/class/power_supply").ok()?.flatten() {
+/// Autonomie restante, telle qu'on peut l'afficher honnêtement
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Autonomie {
+    /// Sur secteur, ou batterie pleine
+    Aucune,
+    /// Sur batterie, mais pas encore assez de mesures (moins de 2 minutes)
+    Calcul,
+    /// Heures restantes (moyenne des 10 dernières minutes, avec marge de prudence)
+    Heures(f64),
+}
+
+/// Fenêtre de la moyenne et minimum de recul avant d'annoncer une autonomie
+const FENETRE_CONSO: u64 = 600;
+const RECUL_MIN_CONSO: u64 = 110;
+/// Beaucoup de batteries se surestiment (Chuwi : 60 Wh annoncés pour 55 Wh réels)
+const MARGE_BATTERIE: f64 = 0.9;
+
+fn historique_conso() -> Option<std::path::PathBuf> {
+    std::env::var_os("XDG_RUNTIME_DIR").map(|d| std::path::PathBuf::from(d).join("soleos-consommation"))
+}
+
+/// Mesure instantanée : (watts, en décharge, énergie restante en Wh)
+fn mesure_dans(dossier: &std::path::Path) -> Option<(f64, bool, Option<f64>)> {
+    for source in fs::read_dir(dossier).ok()?.flatten() {
         let p = source.path();
         if fs::read_to_string(p.join("type")).unwrap_or_default().trim() != "Battery" {
             continue;
@@ -172,18 +193,85 @@ pub fn consommation() -> Option<(f64, Option<f64>)> {
         let watts = lire_nombre(&p, "power_now")
             .map(|w| w / 1e6)
             .or_else(|| Some(lire_nombre(&p, "current_now")? / 1e6 * tension?))?;
-        if watts <= 0.0 {
-            return Some((0.0, None));
-        }
         let decharge = fs::read_to_string(p.join("status")).map(|s| s.trim() == "Discharging").unwrap_or(false);
-        // Énergie restante : energy_now (µWh), sinon charge_now (µAh) × tension
+        // Énergie restante : energy_now (µWh), sinon charge_now (µAh) × tension NOMINALE
+        // (la tension du moment est plus haute que la nominale : elle gonflait la réserve)
+        let nominale = lire_nombre(&p, "voltage_min_design").map(|v| v / 1e6).filter(|v| *v > 1.0).or(tension);
         let energie = lire_nombre(&p, "energy_now")
             .map(|e| e / 1e6)
-            .or_else(|| Some(lire_nombre(&p, "charge_now")? / 1e6 * tension?));
-        let heures = if decharge { energie.map(|e| e / watts).filter(|h| *h < 48.0) } else { None };
-        return Some((watts, heures));
+            .or_else(|| Some(lire_nombre(&p, "charge_now")? / 1e6 * nominale?))
+            .map(|e| e * MARGE_BATTERIE);
+        return Some((watts.max(0.0), decharge, energie));
     }
     None
+}
+
+fn maintenant_s() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+/// Mesures gardées « instant watts », celles des 10 dernières minutes seulement
+fn lire_historique(fichier: &std::path::Path, maintenant: u64) -> Vec<(u64, f64)> {
+    fs::read_to_string(fichier)
+        .unwrap_or_default()
+        .lines()
+        .filter_map(|l| {
+            let (t, w) = l.split_once(' ')?;
+            Some((t.parse().ok()?, w.parse().ok()?))
+        })
+        .filter(|(t, _)| *t <= maintenant && maintenant - *t <= FENETRE_CONSO)
+        .collect()
+}
+
+/// Appelée toutes les 30 secondes par le bureau : garde la consommation des 10 dernières minutes
+/// (fichier en mémoire, effacé dès que le chargeur est branché)
+pub fn noter_consommation() {
+    let Some(f) = historique_conso() else { return };
+    noter_consommation_dans(std::path::Path::new("/sys/class/power_supply"), &f, maintenant_s());
+}
+
+fn noter_consommation_dans(sys: &std::path::Path, fichier: &std::path::Path, maintenant: u64) {
+    match mesure_dans(sys) {
+        Some((w, true, _)) if w > 0.05 => {
+            let mut h = lire_historique(fichier, maintenant);
+            h.push((maintenant, w));
+            let texte: String = h.iter().map(|(t, w)| format!("{t} {w:.3}\n")).collect();
+            let _ = fs::write(fichier, texte);
+        }
+        _ => {
+            let _ = fs::remove_file(fichier);
+        }
+    }
+}
+
+/// Consommation instantanée (en watts) et autonomie restante
+pub fn consommation() -> Option<(f64, Autonomie)> {
+    let f = historique_conso().unwrap_or_default();
+    consommation_dans(std::path::Path::new("/sys/class/power_supply"), &f, maintenant_s())
+}
+
+fn consommation_dans(sys: &std::path::Path, fichier: &std::path::Path, maintenant: u64) -> Option<(f64, Autonomie)> {
+    let (watts, decharge, energie) = mesure_dans(sys)?;
+    if watts <= 0.05 || !decharge {
+        return Some((watts, Autonomie::Aucune));
+    }
+    let Some(energie) = energie else { return Some((watts, Autonomie::Aucune)) };
+    let h = lire_historique(fichier, maintenant);
+    let recul = h.first().map(|(t, _)| maintenant - t).unwrap_or(0);
+    if recul < RECUL_MIN_CONSO {
+        return Some((watts, Autonomie::Calcul));
+    }
+    let moyenne = (h.iter().map(|(_, w)| w).sum::<f64>() + watts) / (h.len() as f64 + 1.0);
+    let heures = energie / moyenne;
+    Some((watts, if heures < 48.0 { Autonomie::Heures(heures) } else { Autonomie::Aucune }))
+}
+
+/// Arrondi honnête : au quart d'heure au-delà d'une heure, à 5 minutes en dessous
+pub fn arrondir_autonomie(heures: f64) -> (u32, u32) {
+    let minutes = (heures * 60.0).max(0.0);
+    let pas = if minutes >= 60.0 { 15.0 } else { 5.0 };
+    let m = ((minutes / pas).round() * pas).max(5.0) as u32;
+    (m / 60, m % 60)
 }
 
 fn fichier_option_luminosite() -> Option<std::path::PathBuf> {
@@ -345,7 +433,57 @@ pub fn choisir_grand_confort(oui: bool) {
 
 #[cfg(test)]
 mod tests_batterie {
-    use super::batterie_dans;
+    fn fausse_batterie(nom: &str, statut: &str, courant: u32) -> std::path::PathBuf {
+        let d = std::env::temp_dir().join(format!("soleos-conso-{nom}"));
+        let _ = std::fs::remove_dir_all(&d);
+        let b = d.join("BAT0");
+        std::fs::create_dir_all(&b).unwrap();
+        for (f, v) in [("type", "Battery"), ("status", statut), ("charge_now", "4104000"), ("charge_full", "5195000"),
+            ("voltage_now", "12301000"), ("voltage_min_design", "11550000"), ("current_now", &courant.to_string())] {
+            std::fs::write(b.join(f), v).unwrap();
+        }
+        d
+    }
+
+    #[test]
+    fn autonomie_realiste_chuwi() {
+        // Chiffres réels du Chuwi (1er décembre 2026) : 7 h 41 affichées avant, pour 55 Wh réels
+        let d = fausse_batterie("chuwi", "Discharging", 482000);
+        let h = d.join("historique");
+        let _ = std::fs::remove_file(&h);
+        // Pas encore de recul : « Calcul de l'autonomie… »
+        assert_eq!(consommation_dans(&d, &h, 1000).unwrap().1, Autonomie::Calcul);
+        // 10 minutes : 5 min à 6 W puis 5 min à 12 W (navigateur, vidéo)
+        for i in 0..20u64 {
+            let ma = if i < 10 { 482000 } else { 975000 };
+            std::fs::write(d.join("BAT0/current_now"), ma.to_string()).unwrap();
+            noter_consommation_dans(&d, &h, 1000 + i * 30);
+        }
+        let (w, a) = consommation_dans(&d, &h, 1000 + 20 * 30).unwrap();
+        assert!(w > 11.0);
+        let Autonomie::Heures(x) = a else { panic!("{a:?}") };
+        // 4,104 Ah × 11,55 V × 0,9 = 42,7 Wh (≈ 55 Wh × 78 %) ; moyenne ≈ 9,1 W → ≈ 4 h 40
+        assert!(x > 4.2 && x < 5.0, "{x}");
+        assert_eq!(arrondir_autonomie(x), (4, 45));
+        // Chargeur branché : plus d'autonomie, historique effacé
+        std::fs::write(d.join("BAT0/status"), "Charging").unwrap();
+        noter_consommation_dans(&d, &h, 2000);
+        assert!(!h.exists());
+        assert_eq!(consommation_dans(&d, &h, 2000).unwrap().1, Autonomie::Aucune);
+        // Mesures trop anciennes (veille) : oubliées
+        std::fs::write(d.join("BAT0/status"), "Discharging").unwrap();
+        std::fs::write(&h, "100 6.0\n").unwrap();
+        assert_eq!(consommation_dans(&d, &h, 5000).unwrap().1, Autonomie::Calcul);
+    }
+
+    #[test]
+    fn arrondi_autonomie() {
+        assert_eq!(arrondir_autonomie(7.0 + 41.0 / 60.0), (7, 45));
+        assert_eq!(arrondir_autonomie(0.4), (0, 25));
+        assert_eq!(arrondir_autonomie(0.01), (0, 5));
+    }
+
+    use super::*;
     use std::fs;
 
     fn source(d: &std::path::Path, nom: &str, fichiers: &[(&str, &str)]) {

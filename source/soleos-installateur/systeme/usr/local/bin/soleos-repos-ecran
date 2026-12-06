@@ -1,0 +1,39 @@
+#!/bin/sh
+# SoleOS (v1.3) : écran au repos sur batterie.
+#   soleos-repos-ecran baisser   luminosité ramenée à 40 % de l'actuelle (jamais sous 5 %)
+#   soleos-repos-ecran remettre  luminosité d'avant, tout de suite
+#   soleos-repos-ecran veille    mise en veille (après 20 minutes sans rien faire)
+# Sur secteur : rien. Aucune question, aucun réglage à faire.
+F="${XDG_RUNTIME_DIR:-/tmp}/soleos-luminosite-repos"
+sur_batterie() {
+  s=0; b=0
+  for d in "${SOLEOS_SYS_ALIM:-/sys/class/power_supply}"/*; do
+    [ -f "$d/type" ] || continue
+    case "$(cat "$d/type")" in
+      Mains|USB|USB_C|USB_PD) [ "$(cat "$d/online" 2>/dev/null)" = 1 ] && s=1 ;;
+      Battery) [ "$(cat "$d/scope" 2>/dev/null)" = Device ] || b=1 ;;
+    esac
+  done
+  [ "$b" = 1 ] && [ "$s" = 0 ]
+}
+case "${1:-}" in
+  baisser)
+    sur_batterie || exit 0
+    l="$(brightnessctl -m 2>/dev/null | head -1)"; [ -n "$l" ] || exit 0
+    actuel="$(echo "$l" | cut -d, -f3)"; max="$(echo "$l" | cut -d, -f5)"
+    [ -n "$actuel" ] && [ -n "$max" ] && [ "$max" -gt 0 ] || exit 0
+    cible=$((actuel * 40 / 100)); mini=$((max * 5 / 100)); [ "$mini" -lt 1 ] && mini=1
+    [ "$cible" -lt "$mini" ] && cible=$mini
+    [ "$cible" -lt "$actuel" ] || exit 0
+    echo "$actuel" > "$F"
+    brightnessctl -q set "$cible" ;;
+  veille)
+    sur_batterie || exit 0
+    systemctl suspend ;;
+  remettre)
+    [ -f "$F" ] || exit 0
+    v="$(cat "$F")"; rm -f "$F"
+    case "$v" in ''|*[!0-9]*) exit 0 ;; esac
+    brightnessctl -q set "$v" ;;
+esac
+exit 0

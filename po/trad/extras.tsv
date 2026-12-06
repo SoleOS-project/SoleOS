@@ -239,3 +239,118 @@ Le système de la clé est incomplet (protection du démarrage). Utilisez une au
 Le code ne contient que des chiffres : touche Maj (⇧) + la touche du chiffre, ou pavé numérique. Effacez et retapez.	The code contains only digits: Shift (⇧) + the digit key, or the numeric keypad. Clear it and type it again.	Il codice contiene solo cifre: tasto Maiusc (⇧) + il tasto della cifra, oppure il tastierino numerico. Cancella e riscrivi.	El código solo contiene números: tecla Mayús (⇧) + la tecla del número, o el teclado numérico. Bórralo y vuelve a escribirlo.	Der Code besteht nur aus Ziffern: Umschalttaste (⇧) + Zifferntaste oder Ziffernblock. Löschen und neu eingeben.	密码只包含数字：按 Shift (⇧) + 数字键，或使用数字小键盘。请清除后重新输入。
 Mail est fermé : les nouveaux mails ne sont pas signalés. Cliquez pour l'ouvrir.	Mail is closed: new emails are not shown. Click to open it.	Mail è chiuso: le nuove mail non vengono segnalate. Clicca per aprirlo.	Mail está cerrado: los correos nuevos no se avisan. Haz clic para abrirlo.	Mail ist geschlossen: Neue E-Mails werden nicht angezeigt. Zum Öffnen klicken.	邮件已关闭：不会提示新邮件。点击打开。
 Origine	Origin	Origine	Origen	Ursprung	起源
+Propriétés	Properties	Proprietà	Propiedades	Eigenschaften	属性
+Papier	Paper	Carta	Papel	Papier	纸张
+Couleur	Colour	Colore	Color	Farbe	彩色
+Recto-verso	Two-sided	Fronte-retro	Doble cara	Beidseitig	双面
+Qualité	Quality	Qualità	Calidad	Qualität	质量
+Noir et blanc	Black and white	Bianco e nero	Blanco y negro	Schwarzweiß	黑白
+Oui (bord long)	Yes (long edge)	Sì (lato lungo)	Sí (borde largo)	Ja (lange Kante)	是（长边）
+Oui (bord court)	Yes (short edge)	Sì (lato corto)	Sí (borde corto)	Ja (kurze Kante)	是（短边）
+Brouillon	Draft	Bozza	Borrador	Entwurf	草稿
+Normale	Normal	Normale	Normal	Normal	普通
+Haute	High	Alta	Alta	Hoch	高
+presque vide	almost empty	quasi vuoto	casi vacío	fast leer	即将用完
+Lecture des propriétés…	Reading properties…	Lettura delle proprietà…	Leyendo las propiedades…	Eigenschaften werden gelesen…	正在读取属性…
+Niveaux d'encre	Ink levels	Livelli d'inchiostro	Niveles de tinta	Füllstände	墨水量
+Cette imprimante n'indique pas ses niveaux d'encre (ou n'est pas allumée).	This printer does not report its ink levels (or is not switched on).	Questa stampante non indica i livelli d'inchiostro (o non è accesa).	Esta impresora no indica sus niveles de tinta (o no está encendida).	Dieser Drucker meldet keine Füllstände (oder ist nicht eingeschaltet).	此打印机不报告墨水量（或未开机）。
+Réglages par défaut (pour toutes vos impressions)	Default settings (for all your printing)	Impostazioni predefinite (per tutte le stampe)	Ajustes predeterminados (para todas sus impresiones)	Standardeinstellungen (für alle Ausdrucke)	默认设置（用于所有打印）
+Enregistré.	Saved.	Salvato.	Guardado.	Gespeichert.	已保存。
+Informations	Information	Informazioni	Información	Informationen	信息
+Modèle : {modele}	Model: {modele}	Modello: {modele}	Modelo: {modele}	Modell: {modele}	型号：{modele}
+Adresse : {adresse}	Address: {adresse}	Indirizzo: {adresse}	Dirección: {adresse}	Adresse: {adresse}	地址：{adresse}
+Page web de l'imprimante (réglages avancés)	Printer web page (advanced settings)	Pagina web della stampante (impostazioni avanzate)	Página web de la impresora (ajustes avanzados)	Webseite des Druckers (erweiterte Einstellungen)	打印机网页（高级设置）
+Dossier personnel	Home folder	Cartella personale	Carpeta personal	Persönlicher Ordner	个人文件夹
+Aujourd'hui	Today	Oggi	Hoy	Heute	今天
+Hier	Yesterday	Ieri	Ayer	Gestern	昨天
+Il y a {n} jours	{n} days ago	{n} giorni fa	Hace {n} días	Vor {n} Tagen	{n} 天前
+le %-e %B	%B %-e	%-e %B	%-e de %B	%-e. %B	%-m月%-d日
+Pas de sauvegarde depuis {n} jours	No backup for {n} days	Nessun backup da {n} giorni	Sin copia de seguridad desde hace {n} días	Seit {n} Tagen keine Sicherung	已有 {n} 天没有备份
+{jour} à {heure}	{jour} at {heure}	{jour} alle {heure}	{jour} a las {heure}	{jour} um {heure}	{jour} {heure}
+Tout est à l'abri : dernière sauvegarde {quand}, sur « {nom} »	Everything is safe: last backup {quand}, on “{nom}”	Tutto è al sicuro: ultimo backup {quand}, su «{nom}»	Todo está a salvo: última copia {quand}, en «{nom}»	Alles ist gesichert: letzte Sicherung {quand}, auf „{nom}“	一切安全：最近一次备份 {quand}，位于“{nom}”
+Sauvegarde en cours… {p} % · vous pouvez continuer à travailler	Backing up… {p} % · you can keep working	Backup in corso… {p} % · puoi continuare a lavorare	Copia en curso… {p} % · puede seguir trabajando	Sicherung läuft… {p} % · Sie können weiterarbeiten	正在备份… {p} % · 您可以继续工作
+Lecture de la sauvegarde…	Reading the backup…	Lettura del backup…	Leyendo la copia de seguridad…	Sicherung wird gelesen…	正在读取备份…
+Vos fichiers tels qu'ils étaient :	Your files as they were:	I tuoi file com'erano:	Sus archivos tal como estaban:	Ihre Dateien, wie sie waren:	您的文件当时的样子：
+‹ Dossier parent	‹ Parent folder	‹ Cartella superiore	‹ Carpeta superior	‹ Übergeordneter Ordner	‹ 上级文件夹
+Reprendre	Restore	Recupera	Recuperar	Zurückholen	恢复
+… et {n} autres fichiers (ouvrez la sauvegarde dans Fichiers pour tout voir).	… and {n} more files (open the backup in Files to see everything).	… e altri {n} file (apri il backup in File per vedere tutto).	… y {n} archivos más (abra la copia en Archivos para verlo todo).	… und {n} weitere Dateien (öffnen Sie die Sicherung in Dateien, um alles zu sehen).	… 以及另外 {n} 个文件（在“文件”中打开备份以查看全部）。
+sauvegarde	backup	backup	copia	Sicherung	备份
+Repris : {f}	Restored: {f}	Recuperato: {f}	Recuperado: {f}	Zurückgeholt: {f}	已恢复：{f}
+Sauvegarder	Back up	Esegui backup	Hacer copia	Sichern	备份
+maintenant	now	ora	ahora	jetzt	立即
+Restaurer	Restore	Ripristina	Restaurar	Wiederherstellen	恢复
+reprendre un fichier	get a file back	recupera un file	recuperar un archivo	eine Datei zurückholen	找回文件
+Où et quand ?	Where and when?	Dove e quando?	¿Dónde y cuándo?	Wo und wann?	位置和时间？
+Vos Documents, Images, Musique, Vidéos, Téléchargements et Bureau sont copiés sur une clé USB, un disque ou un dossier du NAS. Rien n'est jamais effacé dans la sauvegarde, et les anciennes versions de vos fichiers sont gardées 3 mois.	Your Documents, Pictures, Music, Videos, Downloads and Desktop are copied to a USB stick, a disk or a NAS folder. Nothing is ever deleted from the backup, and older versions of your files are kept for 3 months.	Documenti, Immagini, Musica, Video, Download e Scrivania vengono copiati su una chiavetta USB, un disco o una cartella del NAS. Nel backup non viene mai cancellato nulla e le versioni precedenti dei file sono conservate per 3 mesi.	Sus Documentos, Imágenes, Música, Vídeos, Descargas y Escritorio se copian en un USB, un disco o una carpeta del NAS. Nunca se borra nada de la copia, y las versiones anteriores de sus archivos se guardan 3 meses.	Ihre Dokumente, Bilder, Musik, Videos, Downloads und der Schreibtisch werden auf einen USB-Stick, eine Festplatte oder einen NAS-Ordner kopiert. Aus der Sicherung wird nie etwas gelöscht, und ältere Versionen Ihrer Dateien werden 3 Monate lang aufbewahrt.	您的文档、图片、音乐、视频、下载和桌面会复制到 U 盘、硬盘或 NAS 文件夹。备份中的内容永不删除，文件的旧版本会保留 3 个月。
+‹ Retour	‹ Back	‹ Indietro	‹ Volver	‹ Zurück	‹ 返回
+« Reprendre » remet le fichier dans votre dossier ; s'il y est déjà, la copie porte la date, par exemple « Devis (hier).docx ».	“Restore” puts the file back in your folder; if it's already there, the copy is named with the date, for example “Quote (yesterday).docx”.	«Recupera» rimette il file nella tua cartella; se c'è già, la copia porta la data, ad esempio «Preventivo (ieri).docx».	«Recuperar» devuelve el archivo a su carpeta; si ya está, la copia lleva la fecha, por ejemplo «Presupuesto (ayer).docx».	„Zurückholen“ legt die Datei wieder in Ihren Ordner; ist sie schon da, trägt die Kopie das Datum, zum Beispiel „Angebot (gestern).docx“.	“恢复”会把文件放回您的文件夹；如果已存在，副本名称会带上日期，例如“报价（昨天）.docx”。
+Démarrage automatique modifié	Startup program changed	Avvio automatico modificato	Inicio automático modificado	Autostart geändert	自动启动项已更改
+Nouveau démarrage automatique	New startup program	Nuovo avvio automatico	Nuevo inicio automático	Neues Autostart-Programm	新的自动启动项
+« {nom} » a changé : il se lance à l'ouverture de la session. Si vous n'y êtes pour rien, demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème).	“{nom}” has changed: it starts when you log in. If you didn't do this, ask for help (Settings → About SoleOS → Report a problem).	«{nom}» è cambiato: si avvia all'apertura della sessione. Se non sei stato tu, chiedi aiuto (Impostazioni → Informazioni su SoleOS → Segnala un problema).	«{nom}» ha cambiado: se inicia al abrir la sesión. Si no ha sido usted, pida ayuda (Ajustes → Acerca de SoleOS → Informar de un problema).	„{nom}“ wurde geändert: Es startet bei der Anmeldung. Wenn Sie das nicht waren, holen Sie sich Hilfe (Einstellungen → Über SoleOS → Problem melden).	“{nom}”已更改：它会在登录时启动。如果不是您所为，请寻求帮助（设置 → 关于 SoleOS → 报告问题）。
+« {nom} » se lancera désormais à l'ouverture de la session. Si vous ne l'avez pas installé vous-même, demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème).	“{nom}” will now start when you log in. If you didn't install it yourself, ask for help (Settings → About SoleOS → Report a problem).	«{nom}» ora si avvierà all'apertura della sessione. Se non l'hai installato tu, chiedi aiuto (Impostazioni → Informazioni su SoleOS → Segnala un problema).	«{nom}» se iniciará ahora al abrir la sesión. Si no lo ha instalado usted, pida ayuda (Ajustes → Acerca de SoleOS → Informar de un problema).	„{nom}“ startet ab jetzt bei der Anmeldung. Wenn Sie es nicht selbst installiert haben, holen Sie sich Hilfe (Einstellungen → Über SoleOS → Problem melden).	“{nom}”今后会在登录时启动。如果不是您自己安装的，请寻求帮助（设置 → 关于 SoleOS → 报告问题）。
+Redémarrez quand vous voulez	Restart whenever you like	Riavvia quando vuoi	Reinicie cuando quiera	Starten Sie neu, wann Sie möchten	请在方便时重启
+Une mise à jour de sécurité est prête depuis plus d'une semaine. Elle s'installera au prochain redémarrage.	A security update has been ready for over a week. It will be installed at the next restart.	Un aggiornamento di sicurezza è pronto da più di una settimana. Verrà installato al prossimo riavvio.	Hay una actualización de seguridad lista desde hace más de una semana. Se instalará en el próximo reinicio.	Ein Sicherheitsupdate liegt seit über einer Woche bereit. Es wird beim nächsten Neustart installiert.	一项安全更新已准备好超过一周，将在下次重启时安装。
+C'est moi, garder	That was me, keep it	Sono stato io, mantieni	He sido yo, conservar	Das war ich, behalten	是我做的，保留
+Retirer	Remove	Rimuovi	Quitar	Entfernen	移除
+Démarrage automatique retiré	Startup program removed	Avvio automatico rimosso	Inicio automático quitado	Autostart entfernt	已移除自动启动项
+Il ne se lancera plus. Il est gardé de côté dans {dossier}.	It will no longer start. It has been set aside in {dossier}.	Non si avvierà più. È stato messo da parte in {dossier}.	Ya no se iniciará. Se ha guardado aparte en {dossier}.	Es startet nicht mehr. Es wurde in {dossier} beiseitegelegt.	它不会再启动，已另存于 {dossier}。
+« {nom} » a changé : il se lance à l'ouverture de la session. Si vous n'y êtes pour rien, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème).	“{nom}” has changed: it starts when you log in. If you didn't do this, choose “Remove” and ask for help (Settings → About SoleOS → Report a problem).	«{nom}» è cambiato: si avvia all'apertura della sessione. Se non sei stato tu, scegli «Rimuovi» e chiedi aiuto (Impostazioni → Informazioni su SoleOS → Segnala un problema).	«{nom}» ha cambiado: se inicia al abrir la sesión. Si no ha sido usted, elija «Quitar» y pida ayuda (Ajustes → Acerca de SoleOS → Informar de un problema).	„{nom}“ wurde geändert: Es startet bei der Anmeldung. Wenn Sie das nicht waren, wählen Sie „Entfernen“ und holen Sie sich Hilfe (Einstellungen → Über SoleOS → Problem melden).	“{nom}”已更改：它会在登录时启动。如果不是您所为，请选择“移除”并寻求帮助（设置 → 关于 SoleOS → 报告问题）。
+« {nom} » se lancera désormais à l'ouverture de la session. Si vous ne l'avez pas installé vous-même, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème).	“{nom}” will now start when you log in. If you didn't install it yourself, choose “Remove” and ask for help (Settings → About SoleOS → Report a problem).	«{nom}» ora si avvierà all'apertura della sessione. Se non l'hai installato tu, scegli «Rimuovi» e chiedi aiuto (Impostazioni → Informazioni su SoleOS → Segnala un problema).	«{nom}» se iniciará ahora al abrir la sesión. Si no lo ha instalado usted, elija «Quitar» y pida ayuda (Ajustes → Acerca de SoleOS → Informar de un problema).	„{nom}“ startet ab jetzt bei der Anmeldung. Wenn Sie es nicht selbst installiert haben, wählen Sie „Entfernen“ und holen Sie sich Hilfe (Einstellungen → Über SoleOS → Problem melden).	“{nom}”今后会在登录时启动。如果不是您自己安装的，请选择“移除”并寻求帮助（设置 → 关于 SoleOS → 报告问题）。
+Une clé USB, un disque externe ou un dossier du NAS.	A USB stick, an external disk or a NAS folder.	Una chiavetta USB, un disco esterno o una cartella del NAS.	Un USB, un disco externo o una carpeta del NAS.	Ein USB-Stick, eine externe Festplatte oder ein NAS-Ordner.	U 盘、外接硬盘或 NAS 文件夹。
+Changer…	Change…	Cambia…	Cambiar…	Ändern…	更改…
+Choisir…	Choose…	Scegli…	Elegir…	Auswählen…	选择…
+⚠  C'est la clé d'installation de SoleOS : si vous y copiez une nouvelle version, la sauvegarde sera effacée. Choisissez plutôt une autre clé ou un disque.	⚠  This is the SoleOS installation stick: if you copy a new version onto it, the backup will be erased. Choose another stick or a disk instead.	⚠  È la chiavetta di installazione di SoleOS: se ci copi una nuova versione, il backup verrà cancellato. Scegli piuttosto un'altra chiavetta o un disco.	⚠  Es el USB de instalación de SoleOS: si copia en él una nueva versión, la copia se borrará. Elija mejor otro USB o un disco.	⚠  Das ist der SoleOS-Installationsstick: Wenn Sie eine neue Version darauf kopieren, wird die Sicherung gelöscht. Wählen Sie lieber einen anderen Stick oder eine Festplatte.	⚠  这是 SoleOS 安装 U 盘：如果向其中写入新版本，备份将被清除。请改用其他 U 盘或硬盘。
+Chaque semaine, automatiquement	Every week, automatically	Ogni settimana, automaticamente	Cada semana, automáticamente	Jede Woche, automatisch	每周自动
+Quand la destination est branchée. Rien à faire.	When the destination is plugged in. Nothing to do.	Quando la destinazione è collegata. Nient'altro da fare.	Cuando el destino está conectado. No hay que hacer nada.	Wenn das Ziel angeschlossen ist. Nichts weiter zu tun.	目标设备接入时自动进行，无需操作。
+Destination enregistrée.	Destination saved.	Destinazione salvata.	Destino guardado.	Ziel gespeichert.	已保存目标位置。
+Pas de connexion à Internet : réessayez plus tard.	No Internet connection: please try again later.	Nessuna connessione a Internet: riprova più tardi.	Sin conexión a Internet: inténtelo más tarde.	Keine Internetverbindung: bitte später erneut versuchen.	没有网络连接：请稍后再试。
+L'installation de {nom} a échoué. Détail : {detail}	The installation of {nom} failed. Details: {detail}	L'installazione di {nom} non è riuscita. Dettagli: {detail}	La instalación de {nom} ha fallado. Detalle: {detail}	Die Installation von {nom} ist fehlgeschlagen. Details: {detail}	{nom} 安装失败。详情：{detail}
+✦ Version complète, avec ses outils	✦ Full version, with its tools	✦ Versione completa, con i suoi strumenti	✦ Versión completa, con sus herramientas	✦ Vollversion, mit ihren Werkzeugen	✦ 完整版，附带工具
+Ouvrir la page de l'imprimante (réglages avancés)	Open the printer's page (advanced settings)	Apri la pagina della stampante (impostazioni avanzate)	Abrir la página de la impresora (ajustes avanzados)	Druckerseite öffnen (erweiterte Einstellungen)	打开打印机页面（高级设置）
+Autonomie restante : environ {m} min	Remaining battery time: about {m} min	Autonomia residua: circa {m} min	Autonomía restante: unos {m} min	Verbleibende Laufzeit: etwa {m} Min.	剩余续航：约 {m} 分钟
+Autonomie restante : environ {h} h	Remaining battery time: about {h} h	Autonomia residua: circa {h} h	Autonomía restante: unas {h} h	Verbleibende Laufzeit: etwa {h} Std.	剩余续航：约 {h} 小时
+Autonomie restante : environ {h} h {m}	Remaining battery time: about {h} h {m}	Autonomia residua: circa {h} h {m}	Autonomía restante: unas {h} h {m}	Verbleibende Laufzeit: etwa {h} Std. {m}	剩余续航：约 {h} 小时 {m} 分钟
+Calcul de l'autonomie… (quelques minutes)	Estimating battery time… (a few minutes)	Calcolo dell'autonomia… (qualche minuto)	Calculando la autonomía… (unos minutos)	Laufzeit wird berechnet … (einige Minuten)	正在估算续航…（需要几分钟）
+Rechercher les imprimantes à proximité	Search for nearby printers	Cerca stampanti nelle vicinanze	Buscar impresoras cercanas	Drucker in der Nähe suchen	搜索附近的打印机
+Cherche les imprimantes branchées en USB ou sur le même réseau	Looks for printers connected by USB or on the same network	Cerca le stampanti collegate via USB o sulla stessa rete	Busca impresoras conectadas por USB o en la misma red	Sucht per USB oder im selben Netzwerk angeschlossene Drucker	搜索通过 USB 连接或在同一网络中的打印机
+Recherche en cours (quelques secondes)…	Searching (a few seconds)…	Ricerca in corso (qualche secondo)…	Buscando (unos segundos)…	Suche läuft (einige Sekunden) …	正在搜索（几秒钟）…
+Aucune autre imprimante à proximité.	No other printer nearby.	Nessun'altra stampante nelle vicinanze.	No hay otras impresoras cerca.	Kein weiterer Drucker in der Nähe.	附近没有其他打印机。
+Aucune imprimante ajoutée. Allumez-la et branchez-la (USB) ou reliez-la au même réseau : elle apparaîtra ci-dessous.	No printer added yet. Turn it on and plug it in (USB) or connect it to the same network: it will appear below.	Nessuna stampante aggiunta. Accendila e collegala (USB) o alla stessa rete: apparirà qui sotto.	Ninguna impresora añadida. Enciéndala y conéctela (USB) o a la misma red: aparecerá abajo.	Noch kein Drucker hinzugefügt. Schalten Sie ihn ein und schließen Sie ihn an (USB) oder verbinden Sie ihn mit demselben Netzwerk: Er erscheint unten.	尚未添加打印机。请打开打印机并通过 USB 连接或连接到同一网络：它会显示在下方。
+Page de test déjà envoyée : regardez l'imprimante (elle peut mettre un moment).	Test page already sent: check the printer (it may take a moment).	Pagina di prova già inviata: controlla la stampante (può volerci un momento).	Página de prueba ya enviada: mire la impresora (puede tardar un momento).	Testseite bereits gesendet: Schauen Sie zum Drucker (es kann einen Moment dauern).	测试页已发送：请查看打印机（可能需要一点时间）。
+Envoi…	Sending…	Invio…	Enviando…	Wird gesendet …	正在发送…
+✓ Envoyée	✓ Sent	✓ Inviata	✓ Enviada	✓ Gesendet	✓ 已发送
+Page de test envoyée à l'imprimante.	Test page sent to the printer.	Pagina di prova inviata alla stampante.	Página de prueba enviada a la impresora.	Testseite an den Drucker gesendet.	测试页已发送到打印机。
+Pas branchée en ce moment : branchez-la pour sauvegarder.	Not plugged in right now: plug it in to back up.	Non collegata in questo momento: collegala per fare il backup.	No conectada en este momento: conéctela para hacer la copia.	Gerade nicht angeschlossen: zum Sichern anschließen.	当前未连接：请连接后再备份。
+Destination et fréquence	Destination and frequency	Destinazione e frequenza	Destino y frecuencia	Ziel und Häufigkeit	位置和频率
+Vos applications arriveront ici	Your apps will appear here	Le tue applicazioni appariranno qui	Tus aplicaciones aparecerán aquí	Ihre Apps erscheinen hier	你的应用将显示在这里
+Choisissez-les dans la sélection SoleOS : vérifiées, installées en un clic, sans rien risquer.	Pick them from the SoleOS selection: checked, installed in one click, with no risk.	Sceglile nella selezione SoleOS: verificate, installate con un clic, senza rischi.	Elígelas en la selección de SoleOS: verificadas, instaladas con un clic, sin riesgos.	Wählen Sie sie aus der SoleOS-Auswahl: geprüft, mit einem Klick installiert, ohne Risiko.	从 SoleOS 精选中挑选：经过检查，一键安装，没有风险。
+Ou commencez par une envie :	Or start with something you'd like to do:	Oppure inizia da un desiderio:	O empieza por lo que te apetece:	Oder beginnen Sie mit einer Idee:	或者从一个想法开始：
+Photos	Photos	Foto	Fotos	Fotos	照片
+Musique	Music	Musica	Música	Musik	音乐
+Gardien de sécurité	Security guard	Guardiano di sicurezza	Guardián de seguridad	Sicherheitswächter	安全守护
+Imprimer, numériser, suivre les encres.	Print, scan, keep an eye on ink.	Stampare, scansionare, controllare l'inchiostro.	Imprimir, escanear, vigilar la tinta.	Drucken, scannen, Tinte im Blick behalten.	打印、扫描、查看墨水。
+Casques, enceintes, souris et claviers sans fil.	Wireless headphones, speakers, mice and keyboards.	Cuffie, altoparlanti, mouse e tastiere senza fili.	Auriculares, altavoces, ratones y teclados inalámbricos.	Kabellose Kopfhörer, Lautsprecher, Mäuse und Tastaturen.	无线耳机、音箱、鼠标和键盘。
+Luminosité, mode nuit et deuxième écran.	Brightness, night mode and second screen.	Luminosità, modalità notte e secondo schermo.	Brillo, modo noche y segunda pantalla.	Helligkeit, Nachtmodus und zweiter Bildschirm.	亮度、夜间模式和第二屏幕。
+Réglées toutes seules par Internet.	Set automatically over the Internet.	Impostate da sole tramite Internet.	Ajustadas solas por Internet.	Automatisch über das Internet eingestellt.	通过互联网自动设置。
+Vos fichiers protégés quand vous vous absentez.	Your files protected while you're away.	I tuoi file protetti quando ti allontani.	Tus archivos protegidos cuando te ausentas.	Ihre Dateien geschützt, wenn Sie nicht da sind.	离开时保护你的文件。
+Le navigateur du bouton Internet.	The browser behind the Internet button.	Il browser del pulsante Internet.	El navegador del botón Internet.	Der Browser hinter der Internet-Taste.	“互联网”按钮使用的浏览器。
+Une image de SoleOS ou l'une de vos photos.	A SoleOS picture or one of your photos.	Un'immagine di SoleOS o una delle tue foto.	Una imagen de SoleOS o una de tus fotos.	Ein SoleOS-Bild oder eines Ihrer Fotos.	SoleOS 图片或你的照片。
+SoleOS économise tout seul sur batterie.	SoleOS saves power by itself on battery.	SoleOS risparmia da solo a batteria.	SoleOS ahorra solo con batería.	SoleOS spart im Akkubetrieb von selbst.	使用电池时 SoleOS 会自动省电。
+La langue de SoleOS et la disposition du clavier.	SoleOS's language and keyboard layout.	La lingua di SoleOS e il layout della tastiera.	El idioma de SoleOS y la distribución del teclado.	Die Sprache von SoleOS und das Tastaturlayout.	SoleOS 的语言和键盘布局。
+La webcam intégrée ou branchée en USB.	The built-in or USB webcam.	La webcam integrata o collegata via USB.	La webcam integrada o conectada por USB.	Die eingebaute oder per USB angeschlossene Webcam.	内置或 USB 网络摄像头。
+Vos fichiers à l'abri sur une clé ou un disque.	Your files kept safe on a USB stick or a drive.	I tuoi file al sicuro su una chiavetta o un disco.	Tus archivos a salvo en una memoria o un disco.	Ihre Dateien sicher auf einem Stick oder einer Festplatte.	把你的文件安全保存在 U 盘或硬盘上。
+Processeur	Processor	Processore	Procesador	Prozessor	处理器
+Mémoire	Memory	Memoria	Memoria	Arbeitsspeicher	内存
+Disque	Disk	Disco	Disco	Festplatte	磁盘
+{n} Go libres	{n} GB free	{n} GB liberi	{n} GB libres	{n} GB frei	剩余 {n} GB
+intégré à SoleOS	built into SoleOS	integrato in SoleOS	integrado en SoleOS	in SoleOS integriert	SoleOS 内置
+installé depuis Applications	installed from Applications	installato da Applicazioni	instalado desde Aplicaciones	aus „Apps“ installiert	从“应用”安装
+comme à l'origine	as originally	come all'origine	como al principio	wie ursprünglich	默认位置
+le long du bord droit	along the right edge	lungo il bordo destro	a lo largo del borde derecho	am rechten Rand	沿右侧边缘
+comme une barre des tâches	like a taskbar	come una barra delle applicazioni	como una barra de tareas	wie eine Taskleiste	像任务栏一样
+selon l'écran	depending on the screen	secondo lo schermo	según la pantalla	je nach Bildschirm	根据屏幕
+Grande	Large	Grande	Grande	Groß	大
+Très grande	Very large	Molto grande	Muy grande	Sehr groß	特大
+Maximale	Maximum	Massima	Máxima	Maximal	最大
+%A %e %B %Y	%A %e %B %Y	%A %e %B %Y	%A %e de %B de %Y	%A, %e. %B %Y	%Y年%B%e日 %A
+Verrouiller maintenant	Lock now	Blocca ora	Bloquear ahora	Jetzt sperren	立即锁定

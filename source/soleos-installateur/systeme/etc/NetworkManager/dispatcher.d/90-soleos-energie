@@ -1,0 +1,6 @@
+#!/bin/sh
+# SoleOS (v1.3) : à chaque connexion Wi-Fi, l'économie d'énergie de la carte est réappliquée
+# (sur batterie : activée ; sur secteur : désactivée). Voir /usr/local/sbin/soleos-energie.
+[ "$2" = up ] || exit 0
+[ -d "/sys/class/net/$1/wireless" ] || exit 0
+exec /usr/local/sbin/soleos-energie

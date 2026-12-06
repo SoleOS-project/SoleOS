@@ -1,0 +1,129 @@
+#!/bin/bash
+# =====================================================================
+#  SoleOS (v1.3) – gardien des démarrages automatiques
+#  © 2026 GDH – créé par Giuseppe D'Arco – LicenseRef-SoleOS
+#
+#  Un programme malveillant lancé par l'utilisateur ne peut pas toucher au système (lecture
+#  seule, pas d'administrateur), mais il peut se cacher dans le dossier personnel pour se
+#  relancer à chaque ouverture de session. Ce gardien prévient l'utilisateur quand un
+#  démarrage automatique apparaît ou change. Il ne bloque rien et ne tourne pas en
+#  permanence : lancé à l'ouverture de la session et quand ces dossiers changent
+#  (soleos-gardien.path). Première fois : l'existant est noté, sans alerte.
+#  Journal : ~/.cache/soleos/gardien.log (repris par soleos-diagnostic).
+#  (v1.3) L'alerte propose « C'est moi » ou « Retirer » : le démarrage automatique est alors
+#  mis de côté (quarantaine, rien n'est effacé) :
+#    soleos-gardien-demarrage --retirer <fichier>
+# =====================================================================
+set -uo pipefail
+SOLEOS_LANGUE_CODE="${SOLEOS_LANGUE_CODE:-$(cat /run/soleos/langue 2>/dev/null || true)}"
+t() {
+  local m="$1" loc="" lang=""; shift
+  case "$SOLEOS_LANGUE_CODE" in
+    en) loc=en_US.UTF-8 lang=en ;; it) loc=it_IT.UTF-8 lang=it ;; es) loc=es_ES.UTF-8 lang=es ;;
+    de) loc=de_DE.UTF-8 lang=de ;; zh) loc=zh_CN.UTF-8 lang=zh_CN ;;
+  esac
+  if [ -n "$loc" ] && command -v gettext >/dev/null 2>&1; then
+    m="$(LC_ALL="$loc" LANGUAGE="$lang" TEXTDOMAIN=soleos gettext -- "$m" 2>/dev/null || printf '%s' "$m")"
+  fi
+  while [ $# -ge 2 ]; do m="${m//\{$1\}/$2}"; shift 2; done
+  printf '%s' "$m"
+}
+
+ETAT="${XDG_STATE_HOME:-$HOME/.local/state}/soleos/gardien-demarrage"
+JOURNAL="${XDG_CACHE_HOME:-$HOME/.cache}/soleos/gardien.log"
+C="${XDG_CONFIG_HOME:-$HOME/.config}"
+mkdir -p "$(dirname "$ETAT")" "$(dirname "$JOURNAL")"
+
+# Empreinte de chaque endroit d'où un programme peut se lancer tout seul
+releve() {
+  local f
+  for f in "$C"/autostart/* "$C"/labwc/autostart "$C"/environment.d/* \
+           "$HOME"/.bashrc "$HOME"/.profile "$HOME"/.bash_profile "$HOME"/.bash_login "$HOME"/.xprofile "$HOME"/.xsessionrc; do
+    [ -f "$f" ] && printf '%s\t%s\n' "$f" "$(sha256sum < "$f" | cut -c1-16)"
+  done
+  # Services de l'utilisateur (fichiers et liens d'activation)
+  [ -d "$C/systemd/user" ] && find "$C/systemd/user" -mindepth 1 \( -type f -o -type l \) 2>/dev/null | sort | while read -r f; do
+    printf '%s\t%s\n' "$f" "$( { readlink "$f"; [ -f "$f" ] && cat "$f"; } 2>/dev/null | sha256sum | cut -c1-16)"
+  done
+  # Environnement de la session : seul le clavier y est écrit par SoleOS
+  f="$C/labwc/environment"
+  [ -f "$f" ] && grep -v '^\(XKB_DEFAULT_[A-Z]*=\|#\|$\)' "$f" | grep -q . \
+    && printf '%s\t%s\n' "$f" "$(grep -v '^XKB_DEFAULT_' "$f" | sha256sum | cut -c1-16)"
+  true
+}
+
+# Nom lisible : « Name= » d'un lanceur, sinon le nom du fichier
+nom_de() {
+  local n=""
+  case "$1" in *.desktop) n="$(sed -n 's/^Name=//p' "$1" 2>/dev/null | head -1)" ;; esac
+  printf '%s' "${n:-$(basename "$1")}"
+}
+
+notifier() {  # titre texte
+  gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify "SoleOS" 0 "dialog-warning" "$1" "$2" "[]" "{}" 0 >/dev/null 2>&1 \
+    || notify-send -i dialog-warning "$1" "$2" 2>/dev/null || true
+}
+
+prevenir() {  # titre texte fichier : fenêtre « C'est moi » / « Retirer » (sinon une simple bulle)
+  printf '%s %s : %s\n' "$(date '+%F %T')" "$1" "$2" >> "$JOURNAL"
+  soleos-accueil --alerte-demarrage "$3" "$1" "$2" 2>/dev/null || notifier "$1" "$2"
+}
+
+# Met de côté un démarrage automatique (dans ~/.local/share/soleos/quarantaine/<date>/…,
+# même chemin qu'avant : on peut le remettre à la main). Fichiers indispensables (.bashrc,
+# .profile) : remplacés par ceux d'origine ; environnement : seul le clavier est gardé.
+retirer() {
+  local f="$1" q rel unite l
+  case "$f" in "$HOME"/*) ;; *) echo "Hors du dossier personnel : $f" >&2; return 1 ;; esac
+  [ -e "$f" ] || [ -L "$f" ] || return 0
+  rel="${f#"$HOME"/}"
+  q="${XDG_DATA_HOME:-$HOME/.local/share}/soleos/quarantaine/$(date +%Y-%m-%d_%H%M%S)"
+  mkdir -p "$q/$(dirname "$rel")" || return 1
+  case "$f" in
+    "$HOME"/.bashrc|"$HOME"/.profile)
+      cp -a "$f" "$q/$rel" || return 1
+      cp "/etc/skel/$(basename "$f")" "$f" 2>/dev/null || : > "$f" ;;
+    "$C"/labwc/environment)
+      cp -a "$f" "$q/$rel" || return 1
+      grep '^XKB_DEFAULT_' "$q/$rel" > "$f" ;;
+    "$C"/systemd/user/*)
+      unite="$(basename "$f")"
+      systemctl --user disable --now "$unite" >/dev/null 2>&1
+      # Liens d'activation vers ce service (…/default.target.wants/x.service)
+      find "$C/systemd/user" -type l -name "$unite" 2>/dev/null | while read -r l; do
+        mkdir -p "$q/$(dirname "${l#"$HOME"/}")" && mv "$l" "$q/${l#"$HOME"/}"
+      done
+      [ -e "$f" ] || [ -L "$f" ] && mv "$f" "$q/$rel" ;;
+    *) mv "$f" "$q/$rel" ;;
+  esac
+  printf '%s retiré (quarantaine) : %s → %s\n' "$(date '+%F %T')" "$f" "$q" >> "$JOURNAL"
+  # L'état suit (pas de nouvelle alerte pour ce retrait)
+  releve | sort > "$ETAT"
+  notifier "$(t "Démarrage automatique retiré")" "$(t "Il ne se lancera plus. Il est gardé de côté dans {dossier}." dossier "$q")"
+}
+
+if [ "${1:-}" = --retirer ]; then
+  [ -n "${2:-}" ] || exit 1
+  retirer "$2"; exit $?
+fi
+
+actuel="$(releve | sort)"
+if [ ! -f "$ETAT" ]; then
+  printf '%s\n' "$actuel" > "$ETAT"; exit 0
+fi
+ancien="$(cat "$ETAT")"
+printf '%s\n' "$actuel" > "$ETAT"
+# Nouveaux ou modifiés (les retraits ne sont pas signalés)
+nouveaux="$(comm -13 <(printf '%s\n' "$ancien" | sort) <(printf '%s\n' "$actuel" | sort) | cut -f1)"
+[ -n "$nouveaux" ] || exit 0
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  if printf '%s\n' "$ancien" | cut -f1 | grep -qxF "$f"; then
+    prevenir "$(t "Démarrage automatique modifié")" "$(t "« {nom} » a changé : il se lance à l'ouverture de la session. Si vous n'y êtes pour rien, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)." nom "$(nom_de "$f")")" "$f"
+  else
+    prevenir "$(t "Nouveau démarrage automatique")" "$(t "« {nom} » se lancera désormais à l'ouverture de la session. Si vous ne l'avez pas installé vous-même, choisissez « Retirer » et demandez de l'aide (Réglages → À propos de SoleOS → Signaler un problème)." nom "$(nom_de "$f")")" "$f"
+  fi
+  printf '    %s\n' "$f" >> "$JOURNAL"
+done <<< "$nouveaux"
+exit 0

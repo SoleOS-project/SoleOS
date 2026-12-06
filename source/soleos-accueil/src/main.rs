@@ -24,9 +24,12 @@ mod signaler;
 mod raccourcis;
 mod sauvegarde;
 mod imprimante_manuelle;
+mod imprimante_proprietes;
+mod sauvegarde_app;
 mod fenetres;
 mod fonds;
 mod icones;
+mod icones_types;
 mod navigateur;
 mod plasma;
 mod portail;
@@ -310,6 +313,31 @@ popover .cle-secours {
 /// Recopie les règles « popover … » en « .feuille … » (même apparence dans le panneau des Réglages)
 /// Réglages SoleOS dans une fenêtre ordinaire (bureau Plasma, bouton « Réglages » de la barre
 /// magique). Une seule fenêtre : un second lancement la ramène devant.
+/// (v1.3) Fenêtre d'alerte du gardien des démarrages automatiques (soleos-gardien-demarrage)
+fn alerte_demarrage(fichier: String, titre: String, texte: String) -> glib::ExitCode {
+    let app = gtk::Application::builder().application_id("fr.soleos.Gardien").flags(gtk::gio::ApplicationFlags::NON_UNIQUE).build();
+    app.connect_startup(|_| {
+        theme::charger();
+        let style = gtk::CssProvider::new();
+        #[allow(deprecated)]
+        style.load_from_data(&format!("{STYLE}\n{STYLE_V12}\n{}\n{}", bureau::STYLE, raccourcis::STYLE));
+        if let Some(ecran) = gdk::Display::default() {
+            gtk::style_context_add_provider_for_display(&ecran, &style, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
+        }
+    });
+    app.connect_activate(move |app| {
+        let f = fichier.clone();
+        // (v1.3) Alerte avec bandeau et bouclier ; le titre transmis devient le grand titre
+        dialogue::choisir_alerte(app, &tr("Gardien de sécurité"), &titre, &texte, vec![
+            dialogue::Choix { texte: tr("C'est moi, garder"), style: "secondaire", action: Box::new(|| {}) },
+            dialogue::Choix { texte: tr("Retirer"), style: "danger", action: Box::new(move || {
+                let _ = std::process::Command::new("soleos-gardien-demarrage").args(["--retirer", &f]).status();
+            }) },
+        ]);
+    });
+    app.run_with_args(&["soleos-accueil"])
+}
+
 fn fenetre_reglages(page: Option<String>) -> glib::ExitCode {
     let app = gtk::Application::builder().application_id("fr.soleos.Reglages").build();
     app.connect_startup(|_| {
@@ -427,11 +455,24 @@ fn demarrage_plasma() -> glib::ExitCode {
             // Mise à jour préparée : on prévient une fois (elle s'installe au prochain redémarrage)
             let app_maj = app.clone();
             let prevenu = Rc::new(Cell::new(false));
+            // (v1.3) Mise à jour prête depuis plus de 7 jours (ordinateur jamais redémarré, seulement
+            // mis en veille) : un rappel discret par jour, les correctifs de sécurité attendent
+            let rappel = Rc::new(Cell::new(0i64));
             glib::timeout_add_seconds_local(30, move || {
-                if std::path::Path::new("/run/soleos/maj-prete").exists() && !prevenu.replace(true) {
-                    let n = gtk::gio::Notification::new(&tr("↻ Mise à jour prête"));
-                    n.set_body(Some(&tr("Elle s'installera toute seule au prochain redémarrage.")));
-                    app_maj.send_notification(Some("maj"), &n);
+                // (v1.3) Consommation des 10 dernières minutes, pour une autonomie réaliste (Réglages → Batterie)
+                crate::systeme::noter_consommation();
+                let f = std::path::Path::new("/run/soleos/maj-prete");
+                let maintenant = glib::real_time() / 1_000_000;
+                let age = std::fs::metadata(f).ok().and_then(|m| m.modified().ok()).and_then(|t| t.elapsed().ok()).map(|d| d.as_secs() as i64);
+                let ancienne = age.is_some_and(|a| a > 7 * 86400);
+                if f.exists() && !ancienne && !prevenu.replace(true) {
+                    // (v1.3) bulle SoleOS directe : la notification de GApplication n'apparaissait pas
+                    // (le serveur de notifications est dans ce même programme)
+                    let _ = bureau::bulle_notification(&app_maj, "SoleOS", &tr("↻ Mise à jour prête"), &tr("Elle s'installera toute seule au prochain redémarrage."), 8000, || {});
+                }
+                if ancienne && maintenant - rappel.get() > 86400 {
+                    rappel.set(maintenant);
+                    let _ = bureau::bulle_notification(&app_maj, "SoleOS", &tr("Redémarrez quand vous voulez"), &tr("Une mise à jour de sécurité est prête depuis plus d'une semaine. Elle s'installera au prochain redémarrage."), 10000, || {});
                 }
                 glib::ControlFlow::Continue
             });
@@ -607,6 +648,67 @@ button.carte-reglage.carte-danger .nom-reglage { color: #FECACA; }
 button.icone-reglages-bureau, button.icone-reglages-bureau:hover, button.icone-reglages-bureau:active { background: none; border: none; box-shadow: none; padding: 4px; }
 button.icone-reglages-bureau:hover image.icone-bureau { box-shadow: 0 0 0 3px alpha(#FFC23D, 0.5), 0 10px 26px alpha(#FFC23D, 0.3); }
 image.icone-bureau { border-radius: 22px; box-shadow: 0 10px 26px alpha(#FFC23D, 0.25); }
+/* (v1.3) « Plus beau » : en-tête des pages des Réglages, cartes, rangées, vignettes */
+.entete-page { margin: 4px 0 10px 0; }
+.titre-page { font-family: "Inter", sans-serif; font-size: 24px; font-weight: 800; color: #E9ECF5; }
+.sous-titre-page { font-size: 14px; color: #A7B0C8; }
+.carte-page { background: #141A2E; border: 1px solid #2A3352; border-radius: 16px; padding: 4px 18px; margin: 4px 0; }
+.carte-page > .rangee { padding: 12px 0; border-bottom: 1px solid #2A3352; }
+.carte-page > .rangee:last-child, .carte-page > .rangee.dernier { border-bottom: none; }
+.carte-page > .bloc-carte { padding: 14px 0; }
+.titre-rangee { font-size: 15px; font-weight: 600; color: #E9ECF5; }
+.carte-page switch, .entete-page switch { background: #2A3352; border: none; border-radius: 999px; }
+.carte-page switch:checked { background: #FFC23D; }
+.carte-page switch slider { background: #E9ECF5; border: none; box-shadow: none; border-radius: 999px; min-width: 22px; min-height: 22px; }
+.carte-page switch:checked slider { background: #0B2A5B; }
+.carte-page scale trough { background-color: #2A3352; min-height: 8px; border-radius: 4px; border: none; }
+.carte-page scale highlight { background-color: #FFC23D; border-radius: 4px; }
+.carte-page scale slider { background-color: #E9ECF5; min-width: 20px; min-height: 20px; border-radius: 10px; border: none; box-shadow: none; }
+.carte-page .onglets togglebutton:checked, .carte-page .onglets button:checked { background: #FFC23D; color: #0B1020; }
+.carte-page .onglets togglebutton:checked label { color: #0B1020; }
+.carte-recherche { background: #141A2E; border: 1px solid #2A3352; border-radius: 16px; padding: 12px 18px; }
+.carte-recherche switch { background: #2A3352; border: none; border-radius: 999px; }
+.carte-recherche switch:checked { background: #FFC23D; }
+.carte-recherche switch slider { background: #E9ECF5; border: none; box-shadow: none; border-radius: 999px; min-width: 22px; min-height: 22px; }
+.carte-recherche switch:checked slider { background: #0B2A5B; }
+.carte-alerte { background: #141A2E; border: 1px solid alpha(#F59E0B, 0.45); border-radius: 20px; box-shadow: 0 24px 60px alpha(black, 0.5); }
+.alerte-bandeau { background: alpha(#F59E0B, 0.15); border-radius: 19px 19px 0 0; padding: 18px 22px; }
+.surtitre-alerte { font-size: 12px; font-weight: 800; color: #FBBF24; letter-spacing: 1px; }
+.titre-alerte { font-size: 19px; font-weight: 800; color: #E9ECF5; }
+.corps-alerte { padding: 18px 22px 20px 22px; }
+.carte-programme { background: #0F1530; border: 1px solid #2A3352; border-radius: 12px; padding: 10px 14px; }
+.texte-alerte { color: #CFD5E6; font-size: 14px; }
+button.pilule.danger { background: #DC2626; border-color: #DC2626; color: white; }
+button.pilule.danger label { color: white; }
+button.pilule.secondaire label { color: #E9ECF5; }
+.chiffre-grand { font-size: 42px; font-weight: 800; color: #E9ECF5; }
+.texte-fort { font-size: 15px; color: #D4D9E8; }
+label.pastille-or, .pastille-or { background: #FFC23D; color: #0B1020; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; }
+label.pastille-verte, .pastille-verte { background: alpha(#22C55E, 0.16); color: #4ADE80; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+.pastille-version { color: #FFC23D; border: 2px solid #FFC23D; border-radius: 999px; padding: 1px 12px; font-size: 14px; font-weight: 700; }
+.encadre-vert { background: alpha(#16A34A, 0.14); border: 1px solid alpha(#22C55E, 0.35); border-radius: 14px; padding: 12px 16px; }
+.encadre-vert label { color: #D1FAE5; }
+.encadre-orange { background: alpha(#F59E0B, 0.13); border: 1px solid alpha(#F59E0B, 0.4); border-radius: 14px; padding: 12px 16px; }
+.encadre-orange label { color: #FDE68A; }
+.tuile-info { background: #141A2E; border: 1px solid #2A3352; border-radius: 14px; padding: 14px; }
+.tuile-info .valeur { font-size: 16px; font-weight: 700; color: #E9ECF5; }
+.carte-visite { background: #141A2E; border: 1px solid #2A3352; border-radius: 18px; padding: 20px 22px; }
+.nom-visite { font-family: "Inter", sans-serif; font-size: 30px; font-weight: 800; color: #E9ECF5; }
+levelbar.jauge trough { background: #2A3352; border-radius: 4px; min-height: 8px; border: none; }
+levelbar.jauge block.filled, levelbar.jauge block.filled.low, levelbar.jauge block.filled.high, levelbar.jauge block.filled.full { background: #F59E0B; border: none; border-radius: 4px; }
+levelbar.jauge block.empty { background: none; border: none; }
+button.vignette { background: #141A2E; border: 1px solid #2A3352; border-radius: 14px; padding: 0; box-shadow: none; }
+button.vignette:hover { border-color: #3A4570; background: #1A2138; }
+button.vignette.choisie { border: 2px solid #FFC23D; }
+.vignette .apercu { background: #0B1020; border-radius: 13px 13px 0 0; min-height: 84px; }
+.vignette .nom-vignette { font-size: 14px; font-weight: 700; color: #E9ECF5; }
+.vignette .detail-vignette { font-size: 12px; color: #A7B0C8; }
+.vide-illustre { padding: 18px 0; }
+.titre-vide { font-size: 18px; font-weight: 700; color: #E9ECF5; }
+button.pilule { background: #1F2847; border: 1px solid #2F3A60; border-radius: 999px; padding: 8px 18px; color: #E9ECF5; box-shadow: none; font-weight: 600; }
+button.pilule:hover { background: #283259; }
+button.pilule.principal { background: #FFC23D; border-color: #FFC23D; color: #0B1020; }
+button.pilule.principal label { color: #0B1020; }
 "#;
 
 /// Les éléments de la barre d'état mis à jour régulièrement.
@@ -1688,6 +1790,18 @@ fn icone_fenetre(f: &Fenetre, installees: &[applis::Installee]) -> gtk::Image {
             return icones::image(icone, 32);
         }
     }
+    // (v1.3) Fenêtres propres à SoleOS : leur icône SoleOS (et non un carré gris)
+    match id.as_str() {
+        "fr.soleos.sauvegarde" => return icones::image("sauvegarde", 32),
+        "fr.soleos.reglages" => return icones::image("reglages-tuile", 32),
+        "fr.soleos.gardien" => return icones::image("cadenas", 32),
+        _ => {}
+    }
+    // (v1.3) Navigateurs installés depuis la boutique : leur vrai logo. Chromium, l'« Internet »
+    // de SoleOS, garde l'icône de la barre magique.
+    if let Some(i) = icone_navigateur(&id, installees) {
+        return i;
+    }
     // Applis SoleOS : les mêmes icônes colorées que la barre magique (v13.1)
     if let Some(a) = APPLIS.iter().chain(std::iter::once(&CONSOLE)).find(|a| correspond(a, f)) {
         let icone = match a.icone {
@@ -1720,6 +1834,28 @@ fn icone_fenetre(f: &Fenetre, installees: &[applis::Installee]) -> gtk::Image {
         }
     }
     icones::image("appli", 32)
+}
+
+/// Logo d'un navigateur autre que Chromium (Chrome, Firefox, Edge, Brave), d'après sa fenêtre
+fn navigateur_de_fenetre(id: &str) -> Option<&'static str> {
+    if id.starts_with("chrome-") || id.starts_with("crx_") || id.contains("chromium") {
+        return None;
+    }
+    const NAVIGATEURS: [(&str, &str); 6] = [
+        ("microsoft-edge", "com.microsoft.Edge"),
+        ("msedge", "com.microsoft.Edge"),
+        ("brave", "com.brave.Browser"),
+        ("firefox", "org.mozilla.firefox"),
+        ("google-chrome", "com.google.Chrome"),
+        ("chrome", "com.google.Chrome"),
+    ];
+    NAVIGATEURS.iter().find(|(m, _)| id.contains(m)).map(|(_, f)| *f)
+}
+
+fn icone_navigateur(id: &str, installees: &[applis::Installee]) -> Option<gtk::Image> {
+    let flatpak = navigateur_de_fenetre(id)?;
+    let fichier = installees.iter().find(|a| a.id == flatpak).and_then(|a| a.icone.clone());
+    icones::appli(fichier.as_deref(), &[flatpak, id], 32)
 }
 
 /// Icône déclarée dans le lanceur « <id>.desktop » (dossiers d'applications du système et de l'utilisateur)
@@ -1904,7 +2040,9 @@ pub(crate) fn fermer_session(app: &gtk::Application) {
     dialogue::choisir(app, &tr("Fermer la session"),
         &tr("Toutes les applications ouvertes vont se fermer. Pensez à enregistrer vos documents."),
         vec![dialogue::Choix { texte: tr("Fermer la session"), style: "principal",
-            action: Box::new(|| lancer(&["labwc", "--exit"])) }]);
+            // (v1.3) Toute la session est fermée (programmes lancés avec elle compris), puis la
+            // connexion automatique ouvre une session neuve ; ancienne méthode en secours
+            action: Box::new(|| lancer(&["sh", "-c", "loginctl terminate-session \"$XDG_SESSION_ID\" 2>/dev/null || labwc --exit"])) }]);
 }
 
 pub(crate) fn arreter_ordinateur(app: &gtk::Application, quoi: &'static str) {
@@ -3111,6 +3249,26 @@ fn construire(app: &gtk::Application, suivi: Option<(Gestionnaire, async_channel
         None => glib::ControlFlow::Break,
     });
 
+    // (v1.3) Mise à jour de sécurité prête depuis plus de 7 jours (ordinateur jamais redémarré,
+    // seulement mis en veille) : un rappel discret par jour (contrôle toutes les 10 minutes)
+    if let Some(app_rappel) = fenetre.application() {
+        let dernier = Rc::new(Cell::new(0i64));
+        let verifier = move || {
+            let age = std::fs::metadata("/run/soleos/maj-prete").ok().and_then(|m| m.modified().ok()).and_then(|t| t.elapsed().ok()).map(|d| d.as_secs() as i64);
+            let maintenant = glib::real_time() / 1_000_000;
+            if age.is_some_and(|a| a > 7 * 86400) && maintenant - dernier.get() > 86400 {
+                dernier.set(maintenant);
+                let _ = bureau::bulle_notification(&app_rappel, "SoleOS", &tr("Redémarrez quand vous voulez"), &tr("Une mise à jour de sécurité est prête depuis plus d'une semaine. Elle s'installera au prochain redémarrage."), 10000, || {});
+            }
+        };
+        let premier = verifier.clone();
+        glib::timeout_add_seconds_local_once(std::env::var("SOLEOS_TEST_RAPPEL").map(|_| 5).unwrap_or(120), move || premier());
+        glib::timeout_add_seconds_local(600, move || {
+            verifier();
+            glib::ControlFlow::Continue
+        });
+    }
+
     // Taille de départ = celle de l'écran (au cas où le plein écran tarderait)
     if let Some((l, h)) = taille_ecran(&fenetre) {
         fenetre.set_default_size(l, h);
@@ -3241,6 +3399,17 @@ fn main() -> glib::ExitCode {
         Some("--langue") => return langue::lancer_choix(),
         // Bureau Plasma (v13) : les Réglages SoleOS dans leur fenêtre (« --reglages [page] »)
         Some("--reglages") => return fenetre_reglages(args.get(2).cloned()),
+        // (v1.3) Icônes des fichiers au logo du logiciel choisi par l'utilisateur (comme Windows)
+        Some("--icones-types") => {
+            for t in icones_types::mettre_a_jour(&applis::maison()) {
+                println!("{t}");
+            }
+            return glib::ExitCode::SUCCESS;
+        }
+        // (v1.3) Petite app « Sauvegarde » (barre magique)
+        Some("--sauvegarde") => return sauvegarde_app::lancer(),
+        // (v1.3) Alerte du gardien des démarrages automatiques : « C'est moi » / « Retirer »
+        Some("--alerte-demarrage") if args.len() >= 5 => return alerte_demarrage(args[2].clone(), args[3].clone(), args[4].clone()),
         // Bureau Plasma (v13) : ce que l'accueil faisait à l'ouverture de la session
         Some("--demarrage") => return demarrage_plasma(),
         // Assistance : liste des fenêtres ouvertes (identifiant d'appli et titre)
@@ -3326,4 +3495,21 @@ fn main() -> glib::ExitCode {
     });
 
     app.run()
+}
+
+#[cfg(test)]
+mod tests_navigateurs {
+    use super::navigateur_de_fenetre;
+
+    #[test]
+    fn logo_des_navigateurs() {
+        assert_eq!(navigateur_de_fenetre("google-chrome"), Some("com.google.Chrome"));
+        assert_eq!(navigateur_de_fenetre("org.mozilla.firefox"), Some("org.mozilla.firefox"));
+        assert_eq!(navigateur_de_fenetre("microsoft-edge"), Some("com.microsoft.Edge"));
+        assert_eq!(navigateur_de_fenetre("brave-browser"), Some("com.brave.Browser"));
+        // Chromium (« Internet » de SoleOS) et sites ouverts comme des applications : inchangés
+        assert_eq!(navigateur_de_fenetre("chromium"), None);
+        assert_eq!(navigateur_de_fenetre("chrome-fmpnliohjhemenmnlpbfagaolkdacoja-default"), None);
+        assert_eq!(navigateur_de_fenetre("foot"), None);
+    }
 }

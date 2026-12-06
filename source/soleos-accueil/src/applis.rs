@@ -530,6 +530,12 @@ pub fn installees() -> Vec<Installee> {
 }
 
 pub fn est_installee(id: &str) -> bool {
+    // (v1.3) Recette : installée dans la boîte Debian, ses lanceurs sont dans « Mes applications »
+    if let Some(r) = recette(id) {
+        if r.lanceurs.iter().any(|l| dossier_lanceurs().join(format!("{}-{l}.desktop", conteneur())).exists()) {
+            return true;
+        }
+    }
     if let Some(code) = code_craft(id) {
         return infos_appimages().join(code).exists() && dossier_appimages().join(format!("{code}.AppImage")).exists();
     }
@@ -585,6 +591,10 @@ pub fn rafraichir_catalogue() {
 pub fn installer(id: &str) -> Result<(), String> {
     if let Some(code) = code_craft(id) {
         return installer_craft(code);
+    }
+    // (v1.3) Outils techniques : la version complète, dans la boîte Debian, avec ses outils
+    if let Some(r) = recette(id) {
+        return installer_recette(&r);
     }
     preparer_depot()?;
     flatpak(&["--user", "install", "-y", "--noninteractive", DEPOT, id])
@@ -738,6 +748,11 @@ pub fn analyser_recherche(sortie: &str) -> Vec<Resultat> {
         }
         v.push(Resultat { id, nom: c[0].trim().to_string(), description: c[1].trim().to_string() });
     }
+    // (v1.3) Modules d'une autre application (« io.dbeaver.DBeaverCommunity.Client.pgsql » :
+    // client PostgreSQL de DBeaver Flathub) : pas de vraies applications, et inutiles à côté
+    // de la version complète de SoleOS. On les reconnaît à l'identifiant de leur application.
+    let parents: Vec<String> = v.iter().map(|r| r.id.clone()).chain(toutes_recettes().into_iter().map(|r| r.id)).collect();
+    v.retain(|r| !parents.iter().any(|p| r.id.len() > p.len() + 1 && r.id.starts_with(p.as_str()) && r.id.as_bytes()[p.len()] == b'.'));
     v.truncate(40);
     v
 }
@@ -888,6 +903,168 @@ pub fn preparer_conteneur() -> Result<(), String> {
     distrobox(&["enter", conteneur(), "--", "true"]).map(|_| ()).map_err(|e| trv("Démarrage de l'espace Debian impossible. Détail : {detail}", &[("detail", e.lines().last().unwrap_or(""))]))
 }
 
+// =====================================================================
+//  (v1.3) Recettes : outils techniques qui appellent d'autres programmes (DBeaver → pg_dump,
+//  VS Code → git, Python…). La version Flatpak, isolée, ne les voit pas ; la recette installe la
+//  version Debian complète dans la boîte, avec ses outils, sans poser de question.
+//  Liste : /usr/share/soleos/recettes.txt
+//    identifiant boutique | nom | adresse du .deb (ou vide) | paquets Debian en plus | lanceurs
+// =====================================================================
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Recette {
+    pub id: String,
+    pub nom: String,
+    pub url: String,
+    pub paquets: Vec<String>,
+    pub lanceurs: Vec<String>,
+}
+
+pub fn analyser_recettes(texte: &str) -> Vec<Recette> {
+    texte
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .filter_map(|l| {
+            let c: Vec<&str> = l.split('|').map(str::trim).collect();
+            (c.len() >= 5 && !c[0].is_empty()).then(|| Recette {
+                id: c[0].to_string(),
+                nom: c[1].to_string(),
+                url: c[2].to_string(),
+                paquets: c[3].split_whitespace().map(String::from).collect(),
+                lanceurs: c[4].split_whitespace().map(String::from).collect(),
+            })
+        })
+        .collect()
+}
+
+pub fn recette(id: &str) -> Option<Recette> {
+    let f = std::env::var("SOLEOS_RECETTES").unwrap_or_else(|_| "/usr/share/soleos/recettes.txt".into());
+    analyser_recettes(&std::fs::read_to_string(f).ok()?).into_iter().find(|r| r.id == id)
+}
+
+pub fn toutes_recettes() -> Vec<Recette> {
+    let f = std::env::var("SOLEOS_RECETTES").unwrap_or_else(|_| "/usr/share/soleos/recettes.txt".into());
+    analyser_recettes(&std::fs::read_to_string(f).unwrap_or_default())
+}
+
+/// (v1.3) Lanceur d'une application de l'espace Debian, rendu propre pour tout SoleOS (menu,
+/// « Ouvrir avec », icônes des fichiers) : vrai nom (« DBeaver » et non « dbeaver-ce (on
+/// soleos-debian) ») et icône au chemin du système (« /home/… » et non « /run/host/home/… »)
+pub fn lanceur_repare(texte: &str, nom_recette: Option<&str>, existe: &dyn Fn(&Path) -> bool) -> Option<String> {
+    let mut change = false;
+    let mut dans_entree = false;
+    let lignes: Vec<String> = texte
+        .lines()
+        .map(|l| {
+            if l.starts_with('[') {
+                dans_entree = l.trim() == "[Desktop Entry]";
+            }
+            if !dans_entree {
+                return l.to_string();
+            }
+            if let Some(i) = l.strip_prefix("Icon=/run/host/") {
+                let hote = format!("/{i}");
+                if existe(Path::new(&hote)) {
+                    change = true;
+                    return format!("Icon={hote}");
+                }
+            }
+            if let (Some(n), Some(_)) = (nom_recette, l.strip_prefix("Name=")) {
+                if l != format!("Name={n}") {
+                    change = true;
+                    return format!("Name={n}");
+                }
+            }
+            l.to_string()
+        })
+        .collect();
+    change.then(|| lignes.join("\n") + "\n")
+}
+
+/// Répare les lanceurs de l'espace Debian (après une installation, et à l'ouverture de la session)
+pub fn reparer_lanceurs() {
+    let dossier = dossier_lanceurs();
+    let prefixe = format!("{}-", conteneur());
+    let recettes = toutes_recettes();
+    let Ok(liste) = std::fs::read_dir(&dossier) else { return };
+    let mut change = false;
+    for e in liste.flatten() {
+        let n = e.file_name().to_string_lossy().to_string();
+        let Some(stem) = n.strip_prefix(&prefixe).and_then(|s| s.strip_suffix(".desktop")) else { continue };
+        let Ok(texte) = std::fs::read_to_string(e.path()) else { continue };
+        if !texte.contains("distrobox") {
+            continue;
+        }
+        let nom = recettes.iter().find(|r| r.lanceurs.iter().any(|l| l == stem)).map(|r| r.nom.as_str());
+        if let Some(t) = lanceur_repare(&texte, nom, &|p| p.exists()) {
+            change |= std::fs::write(e.path(), t).is_ok();
+        }
+    }
+    if change {
+        let _ = Command::new("update-desktop-database").arg(&dossier).status();
+    }
+}
+
+/// Les commandes de la recette, dans l'ordre (pour l'installation et les tests)
+pub fn etapes_recette(r: &Recette, deb: &str) -> Vec<Vec<String>> {
+    let boite = |args: &[&str]| -> Vec<String> {
+        let mut v: Vec<String> = ["enter", conteneur(), "--"].iter().map(|x| x.to_string()).collect();
+        v.extend(args.iter().map(|x| x.to_string()));
+        v
+    };
+    let mut e = vec![boite(&["sudo", "apt-get", "update", "-q"])];
+    let mut paquets: Vec<&str> = vec!["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "-q", "curl", "ca-certificates"];
+    paquets.extend(r.paquets.iter().map(String::as_str));
+    e.push(boite(&paquets));
+    if !r.url.is_empty() {
+        e.push(boite(&["curl", "-fL", "--retry", "3", "-o", deb, &r.url]));
+        e.push(boite(&["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "-q", deb]));
+    }
+    for l in &r.lanceurs {
+        e.push(boite(&["distrobox-export", "--app", l]));
+    }
+    e
+}
+
+/// Identifiant à ouvrir pour une application de la boutique (suite Craft, recette, Flatpak)
+pub fn id_ouverture(id: &str) -> String {
+    if let Some(code) = code_craft(id) {
+        return code.to_string();
+    }
+    if let Some(r) = recette(id) {
+        if let Some(l) = r.lanceurs.iter().find(|l| dossier_lanceurs().join(format!("{}-{l}.desktop", conteneur())).exists()) {
+            return format!("{}-{l}", conteneur());
+        }
+    }
+    id.to_string()
+}
+
+fn installer_recette(r: &Recette) -> Result<(), String> {
+    preparer_conteneur()?;
+    let dossier = maison().join(".cache/soleos/paquets");
+    std::fs::create_dir_all(&dossier).map_err(|e| e.to_string())?;
+    let deb = dossier.join(format!("{}.deb", r.id)).to_string_lossy().to_string();
+    for etape in etapes_recette(r, &deb) {
+        let args: Vec<&str> = etape.iter().map(String::as_str).collect();
+        let export = args.contains(&"distrobox-export");
+        if let Err(e) = distrobox(&args) {
+            if !export {
+                let _ = std::fs::remove_file(&deb);
+                return Err(if e.contains("Could not resolve") || e.contains("Temporary failure") || e.contains("curl: (6)") {
+                    tr("Pas de connexion à Internet : réessayez plus tard.")
+                } else {
+                    trv("L'installation de {nom} a échoué. Détail : {detail}", &[("nom", &r.nom), ("detail", e.lines().last().unwrap_or(""))])
+                });
+            }
+        }
+    }
+    let _ = std::fs::remove_file(&deb);
+    reparer_lanceurs();
+    let _ = Command::new("update-desktop-database").arg(dossier_lanceurs()).status();
+    Ok(())
+}
+
 /// Nom et lanceurs (.desktop) contenus dans un paquet .deb
 pub fn contenu_deb(fichier: &Path) -> (String, Vec<String>) {
     let nom = Command::new("dpkg-deb")
@@ -963,11 +1140,20 @@ pub fn normaliser_adresse(texte: &str) -> Option<String> {
 
 /// Icône d'un raccourci du navigateur (rangée dans ~/.local/share/icons)
 fn icone_theme_utilisateur(nom: &str) -> Option<PathBuf> {
+    icone_dans(&maison(), nom)
+}
+
+pub(crate) fn icone_dans(maison: &std::path::Path, nom: &str) -> Option<PathBuf> {
     let mut nom = nom.to_string();
     if nom.starts_with('/') {
         let p = PathBuf::from(&nom);
         if p.exists() {
             return Some(p);
+        }
+        // (v1.3) Lanceur exporté de l'espace Debian : chemin vu de l'intérieur de la boîte
+        // (« /run/host/home/… ») ; le même fichier existe à « /home/… »
+        if let Some(hote) = nom.strip_prefix("/run/host").map(PathBuf::from).filter(|h| h.is_absolute() && h.exists()) {
+            return Some(hote);
         }
         // (v1.2) Chrome de la boutique écrit un chemin interne qui n'existe pas toujours :
         // on cherche la même image, par son nom, dans les icônes de l'utilisateur
@@ -977,8 +1163,8 @@ fn icone_theme_utilisateur(nom: &str) -> Option<PathBuf> {
         }
     }
     let bases = [
-        maison().join(".local/share/icons/hicolor"),
-        maison().join(".local/share/flatpak/exports/share/icons/hicolor"),
+        maison.join(".local/share/icons/hicolor"),
+        maison.join(".local/share/flatpak/exports/share/icons/hicolor"),
         PathBuf::from("/var/lib/flatpak/exports/share/icons/hicolor"),
     ];
     for base in &bases {
@@ -987,6 +1173,27 @@ fn icone_theme_utilisateur(nom: &str) -> Option<PathBuf> {
             if f.exists() {
                 return Some(f);
             }
+        }
+        // (v1.3) icônes vectorielles
+        let f = base.join("scalable/apps").join(format!("{nom}.svg"));
+        if f.exists() {
+            return Some(f);
+        }
+    }
+    // (v1.3) Applications de la boîte Debian dont l'icône était dans « pixmaps » (DBeaver…) :
+    // Distrobox la range directement dans ~/.local/share/icons
+    for ext in ["png", "svg", "xpm"] {
+        let f = maison.join(".local/share/icons").join(format!("{nom}.{ext}"));
+        if f.exists() {
+            return Some(f);
+        }
+    }
+    // (v1.3) Dernier recours : le thème d'icônes de SoleOS (Papirus connaît DBeaver, VS Code…),
+    // plutôt qu'une icône grise
+    for taille in ["128x128", "64x64", "48x48"] {
+        let f = Path::new("/usr/share/icons/Papirus").join(taille).join("apps").join(format!("{nom}.svg"));
+        if f.exists() {
+            return Some(f);
         }
     }
     None
@@ -1188,6 +1395,63 @@ mod tests_sites {
 #[cfg(test)]
 mod tests_lanceurs {
     use super::*;
+    #[test]
+    fn recherche_sans_modules() {
+        let sortie = "PostgreSQL Client\tPostgreSQL client for DBeaver Community\tio.dbeaver.DBeaverCommunity.Client.pgsql\tflathub\n\
+                      MariaDB Client\tMariaDB client for DBeaver Community\tio.dbeaver.DBeaverCommunity.Client.mariadb\tflathub\n\
+                      DBeaver Community\tFree Universal Database Tool\tio.dbeaver.DBeaverCommunity\tflathub\n\
+                      GIMP\tImage editor\torg.gimp.GIMP\tflathub\n";
+        let ids: Vec<String> = analyser_recherche(sortie).into_iter().map(|r| r.id).collect();
+        assert_eq!(ids, vec!["io.dbeaver.DBeaverCommunity", "org.gimp.GIMP"]);
+    }
+
+    #[test]
+    fn lanceur_de_la_boite_repare() {
+        // Lanceur réel du Chuwi (2 décembre 2026) : nom « dbeaver-ce », icône grise
+        let t = "[Desktop Entry]\nName=dbeaver-ce (on soleos-debian)\nExec=/usr/bin/distrobox-enter  -n soleos-debian  --   env NO_AT_BRIDGE=1 /usr/share/dbeaver-ce/dbeaver  %U \nIcon=/run/host/home/soleos/.local/share/dbeaver-ce/dbeaver.png\n[Desktop Action x]\nName=Autre\n";
+        let r = lanceur_repare(t, Some("DBeaver"), &|p| p == Path::new("/home/soleos/.local/share/dbeaver-ce/dbeaver.png")).unwrap();
+        assert!(r.contains("\nName=DBeaver\n"), "{r}");
+        assert!(r.contains("\nIcon=/home/soleos/.local/share/dbeaver-ce/dbeaver.png\n"), "{r}");
+        assert!(r.contains("Name=Autre"), "les autres sections ne bougent pas");
+        assert_eq!(lanceur_repare(&r, Some("DBeaver"), &|_| true), None, "déjà propre : rien à réécrire");
+        // Icône introuvable sur le système : on laisse tel quel
+        assert_eq!(lanceur_repare("[Desktop Entry]\nIcon=/run/host/x.png\n", None, &|_| false), None);
+    }
+
+    #[test]
+    fn recettes() {
+        let r = analyser_recettes("# commentaire\nio.dbeaver.DBeaverCommunity | DBeaver | https://dbeaver.io/files/dbeaver-ce_latest_amd64.deb | postgresql-client-17 sqlite3 | dbeaver-ce\n\nmauvaise ligne\n");
+        assert_eq!(r.len(), 1);
+        assert_eq!(r[0].paquets, vec!["postgresql-client-17", "sqlite3"]);
+        let e = etapes_recette(&r[0], "/home/x/.cache/soleos/paquets/d.deb");
+        let lignes: Vec<String> = e.iter().map(|v| v[3..].join(" ")).collect();
+        assert_eq!(lignes, vec![
+            "sudo apt-get update -q".to_string(),
+            "sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -q curl ca-certificates postgresql-client-17 sqlite3".into(),
+            "curl -fL --retry 3 -o /home/x/.cache/soleos/paquets/d.deb https://dbeaver.io/files/dbeaver-ce_latest_amd64.deb".into(),
+            "sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -q /home/x/.cache/soleos/paquets/d.deb".into(),
+            "distrobox-export --app dbeaver-ce".into(),
+        ]);
+        assert!(e.iter().all(|v| v[0] == "enter" && v[2] == "--"));
+    }
+    #[test]
+    fn icone_appli_de_la_boite() {
+        let m = std::env::temp_dir().join(format!("soleos-icones-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&m);
+        std::fs::create_dir_all(m.join(".local/share/icons/hicolor/48x48/apps")).unwrap();
+        std::fs::create_dir_all(m.join(".local/share/icons/hicolor/scalable/apps")).unwrap();
+        std::fs::write(m.join(".local/share/icons/dbeaver.png"), b"x").unwrap();
+        std::fs::write(m.join(".local/share/icons/hicolor/48x48/apps/gimp.png"), b"x").unwrap();
+        std::fs::write(m.join(".local/share/icons/hicolor/scalable/apps/inkscape.svg"), b"x").unwrap();
+        // DBeaver (.deb) : icône de « pixmaps » rangée par Distrobox dans ~/.local/share/icons
+        assert_eq!(icone_dans(&m, "dbeaver"), Some(m.join(".local/share/icons/dbeaver.png")));
+        // Chemin interne à la boîte (n'existe pas ici) : retrouvée par son nom
+        assert_eq!(icone_dans(&m, "/usr/share/pixmaps/dbeaver.png"), Some(m.join(".local/share/icons/dbeaver.png")));
+        assert_eq!(icone_dans(&m, "gimp"), Some(m.join(".local/share/icons/hicolor/48x48/apps/gimp.png")));
+        assert_eq!(icone_dans(&m, "inkscape"), Some(m.join(".local/share/icons/hicolor/scalable/apps/inkscape.svg")));
+        assert_eq!(icone_dans(&m, "inconnue"), None);
+        let _ = std::fs::remove_dir_all(&m);
+    }
     #[test]
     fn adapte_vlc_mais_pas_un_navigateur() {
         let vlc = "[Desktop Entry]\nName=VLC\nExec=/usr/bin/flatpak run --command=/app/bin/vlc --file-forwarding org.videolan.VLC --started-from-file @@u %U @@\nMimeType=video/mp4;audio/mpeg;\n";
